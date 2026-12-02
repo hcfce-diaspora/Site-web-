@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import PageHero from "../components/PageHero";
-import { GALERIE } from "../lib/content";
+import { useGalerie } from "../lib/data";
 import { SITE } from "../lib/site";
 
 export default function Galerie() {
+  const GALERIE = useGalerie();
   const [open, setOpen] = useState<number | null>(null);
   const dlg = useRef<HTMLDialogElement>(null);
   useEffect(() => {

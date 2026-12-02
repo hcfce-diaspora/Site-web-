@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
-import { BUREAU, DEPARTEMENTS } from "../lib/content";
+import { useBureau, useDepartements } from "../lib/data";
 import Presentation from "../components/Presentation";
 
 export default function Departements() {
+  const BUREAU = useBureau();
+  const DEPARTEMENTS = useDepartements();
   return (
     <>
       <PageHero eyebrow="Nos missions" title="Des pôles au service de l'action">

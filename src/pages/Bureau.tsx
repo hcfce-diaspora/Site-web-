@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
-import { BUREAU } from "../lib/content";
+import { useBureau } from "../lib/data";
 import Presentation from "../components/Presentation";
 
 export default function Bureau() {
+  const BUREAU = useBureau();
   return (
     <>
       <PageHero eyebrow="Bureau exécutif 2026" title="Les femmes qui font vivre le Haut Conseil">
@@ -17,6 +18,7 @@ export default function Bureau() {
           eyebrow: `Bureau exécutif 2026 · ${String(i + 1).padStart(2, "0")}`,
           title: b.nom,
           subtitle: b.fonction,
+          text: b.biographie,
           accent: ["var(--yellow)", "var(--magenta)", "var(--blue-light)", "var(--green)"][i % 4],
         }))}
       />

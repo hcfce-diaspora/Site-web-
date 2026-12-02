@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { can3D } from "../hooks/use3DCapable";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import { useReveal } from "../hooks/useReveal";
-import { BUREAU, EVENEMENTS } from "../lib/content";
+import { useBureau, useEvenements } from "../lib/data";
 import Presentation from "../components/Presentation";
 
 // La 3D est chargée à part : le texte s'affiche immédiatement, le globe arrive ensuite.
@@ -46,6 +46,8 @@ function shouldPlayIntro() {
 }
 
 export default function Home() {
+  const BUREAU = useBureau();
+  const EVENEMENTS = useEvenements();
   const [with3D] = useState(can3D);
   const [intro, setIntro] = useState(shouldPlayIntro);
   const root = useRef<HTMLDivElement>(null);

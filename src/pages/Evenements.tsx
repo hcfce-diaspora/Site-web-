@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
-import { EVENEMENTS } from "../lib/content";
+import { useEvenements } from "../lib/data";
 
 const fmt = (d: string, opts: Intl.DateTimeFormatOptions) => new Date(`${d}T12:00:00`).toLocaleDateString("fr-FR", opts);
 
@@ -12,6 +12,7 @@ function statut(debut: string, fin: string) {
 }
 
 export default function Evenements() {
+  const EVENEMENTS = useEvenements();
   const list = [...EVENEMENTS].sort((a, b) => a.debut.localeCompare(b.debut));
   return (
     <>

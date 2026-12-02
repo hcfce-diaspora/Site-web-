@@ -467,3 +467,13 @@ h2.reveal { transform: perspective(1000px) translate3d(0, 40px, 0) rotateX(35deg
 .faq summary::after { content: "+"; color: var(--yellow); font-size: 1.4rem; line-height: 1; transition: transform 0.3s; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { margin: 0 0 1.2rem; color: var(--muted); }
+
+/* Formulaires reliés à la base */
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form .consent { display: flex; gap: 0.7rem; align-items: flex-start; color: var(--text); font-size: 0.9rem; }
+.form .consent input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--yellow); }
+.form button:disabled { opacity: 0.6; cursor: wait; }
+.form-error { margin: 1rem 0 0; color: #ff7a9c; font-size: 0.9rem; }
+.form-error a { color: var(--yellow); }
+.form-done { text-align: center; padding: 2rem 1rem; animation: fadeUp 0.7s ease-out both; }
+.form-done-icon { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; font-size: 2rem; color: var(--night); background: linear-gradient(135deg, var(--yellow), var(--magenta)); box-shadow: 0 0 40px rgba(255,182,0,0.4); margin-bottom: 1rem; }

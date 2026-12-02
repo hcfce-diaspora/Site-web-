@@ -55,6 +55,7 @@ export default function Adherer() {
           <h2>Votre demande d'adhésion</h2>
           <MailForm
             subject={(v) => `Demande d'adhésion — ${v.prenom ?? ""} ${v.nom ?? ""}`.trim()}
+            table="demandes_adhesion"
             submitLabel="Envoyer ma demande"
             fields={[
               { name: "prenom", label: "Prénom", required: true, autoComplete: "given-name" },
@@ -65,7 +66,7 @@ export default function Adherer() {
               { name: "secteur", label: "Secteur d'activité", required: true },
               { name: "ville", label: "Ville et pays d'activité", required: true },
               { name: "attentes", label: "Vos attentes", type: "select", required: true, options: ["Réseau", "Accompagnement", "Événements", "Visibilité", "Tout cela à la fois"] },
-              { name: "site", label: "Site professionnel (facultatif)", type: "url" },
+              { name: "site_web", label: "Site professionnel (facultatif)", type: "url" },
               { name: "message", label: "Quelques mots sur vous", type: "textarea" },
             ]}
             notice={<>Vos informations servent uniquement à traiter votre demande. Voir la <a href="/confidentialite">politique de confidentialité</a>.</>}

@@ -34,6 +34,7 @@ export default function Contact() {
           <h2>Envoyer un message</h2>
           <MailForm
             subject={(v) => `[${v.objet ?? "Contact"}] ${v.nom ?? ""}`.trim()}
+            table="messages_contact"
             submitLabel="Envoyer"
             fields={[
               { name: "nom", label: "Nom et prénom", required: true, autoComplete: "name" },
