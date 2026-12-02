@@ -27,7 +27,7 @@
    insert into public.administrateurs (user_id, nom, role)
    select id, 'Carole', 'super_admin' from auth.users where email = 'ADRESSE_DE_CAROLE';
    ```
-5. **Vercel** : Settings → Environment Variables → `VITE_SUPABASE_URL` = `https://xldurcvebtyzeeubjyfr.supabase.co` et `VITE_SUPABASE_ANON_KEY` = clé **anon public** (Project Settings → API). Puis Deployments → Redeploy.
+5. **Vercel** : Settings → Environment Variables → `NEXT_PUBLIC_SUPABASE_URL` = `https://xldurcvebtyzeeubjyfr.supabase.co` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` = clé **publishable** (Project Settings → API Keys). Puis Deployments → Redeploy.
 6. **Test** : envoyer un message depuis la page Contact du site → il apparaît dans Table Editor → `messages_contact`.
 
 La clé `service_role` ne doit jamais être copiée dans Vercel, dans le code ou dans un message.

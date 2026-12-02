@@ -43,8 +43,8 @@ npm run build        # prépare la version de production dans dist/
 
 | Nom | Où la trouver |
 |---|---|
-| `VITE_SUPABASE_URL` | Supabase → Project Settings → API → Project URL |
-| `VITE_SUPABASE_ANON_KEY` | Supabase → Project Settings → API → clé `anon` (publique) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API → Project URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys → clé « publishable » (publique) |
 
 La clé `service_role` ne doit **jamais** être ajoutée ici : elle contourne toutes les règles de sécurité.
 

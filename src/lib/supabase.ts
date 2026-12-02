@@ -1,7 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+const env = import.meta.env;
+// Noms acceptés : ceux déclarés dans Vercel (NEXT_PUBLIC_…) ou leurs équivalents VITE_….
+const url = (env.NEXT_PUBLIC_SUPABASE_URL || env.VITE_SUPABASE_URL) as string | undefined;
+// Clé publique : nouvelle « publishable key » (sb_publishable_…) ou ancienne clé « anon ».
+const anonKey = (env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY) as string | undefined;
 
 /** Supabase est-il configuré (variables présentes dans Vercel ou .env.local) ? */
 export const supabaseActif = Boolean(url && anonKey);
