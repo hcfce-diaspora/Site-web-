@@ -26,8 +26,9 @@ export default function MailForm({ fields, subject, submitLabel, notice, table }
     const body = fields.map((f) => `${f.label} : ${data[f.name] || "—"}`).join("\n");
     setMailto(`mailto:${SITE.email}?subject=${encodeURIComponent(subject(data))}&body=${encodeURIComponent(body)}`);
     if (!supabaseActif) {
-      window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject(data))}&body=${encodeURIComponent(body)}`;
-      setEtat("ok");
+      // Base non reliée (clés absentes au moment de la construction du site) : on ne force pas l'ouverture de la messagerie.
+      console.warn("[HCFCED] Formulaire non relié : NEXT_PUBLIC_SUPABASE_URL ou NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY manquante lors du déploiement.");
+      setEtat("erreur");
       return;
     }
     setEtat("envoi");
