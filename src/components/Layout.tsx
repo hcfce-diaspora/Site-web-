@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { SITE } from "../lib/site";
 import { SocialIcon } from "./SocialIcon";
+import JoinTransition from "./JoinTransition";
 
 const NAV = [
   ["/le-hcfced", "Le HCFCED"],
@@ -56,6 +57,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </nav>
       </header>
 
+      <JoinTransition />
       <main id="contenu">{children}</main>
 
       <footer className="footer">
