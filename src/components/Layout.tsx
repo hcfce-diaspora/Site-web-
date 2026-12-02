@@ -15,7 +15,9 @@ const NAV = [
 export default function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
   // Menu mobile ouvert : la page ne défile plus derrière, la touche Échap le ferme.
   useEffect(() => {
     document.body.classList.toggle("menu-open", open);

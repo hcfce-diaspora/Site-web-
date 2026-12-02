@@ -19,7 +19,11 @@ const PAGES: { path: string; title: string; intro: string }[] = [
 
 export default function App() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  // Accolades obligatoires : dans les navigateurs récents, scrollTo renvoie une promesse,
+  // que React prendrait pour une fonction de nettoyage (cause du blocage au changement de page).
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return (
     <Layout>
       <Routes>
