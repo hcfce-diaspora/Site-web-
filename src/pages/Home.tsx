@@ -30,24 +30,64 @@ function Tilt({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Entrée cinématographique : une seule fois par visite, jamais si les animations sont réduites. */
+function shouldPlayIntro() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  try {
+    if (sessionStorage.getItem("hcfced-intro")) return false;
+    sessionStorage.setItem("hcfced-intro", "1");
+  } catch {
+    /* stockage indisponible : on joue l'entrée */
+  }
+  return true;
+}
+
+function Intro({ onDone }: { onDone: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const tl = gsap.timeline({ onComplete: onDone });
+    tl.from(".intro-letter", { y: 40, opacity: 0, duration: 0.7, stagger: 0.07, ease: "power3.out" })
+      .from(".intro-line", { scaleX: 0, duration: 0.7, ease: "power2.inOut" }, "-=0.3")
+      .from(".intro-tag", { opacity: 0, y: 10, duration: 0.5 }, "-=0.2")
+      .to(ref.current, { opacity: 0, duration: 0.8, delay: 0.5, ease: "power2.in" });
+    return () => {
+      tl.kill();
+    };
+  }, [onDone]);
+  return (
+    <div ref={ref} className="intro" aria-hidden="true">
+      <div className="intro-word">
+        {"HCFCED".split("").map((l, i) => (
+          <span key={i} className="intro-letter">{l}</span>
+        ))}
+      </div>
+      <div className="intro-line" />
+      <p className="intro-tag">La force d'un réseau, l'audace des femmes</p>
+    </div>
+  );
+}
+
 export default function Home() {
   const [with3D] = useState(can3D);
+  const [intro, setIntro] = useState(shouldPlayIntro);
   const root = useRef<HTMLDivElement>(null);
   useScrollProgress();
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      gsap.from(".hero > *", { y: 30, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out" });
+      gsap.from(".hero > *", { y: 30, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out", delay: intro ? 2.6 : 0.2 });
       gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) =>
         gsap.from(el, { y: 50, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } }),
       );
     }, root);
     return () => ctx.revert();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <div ref={root}>
+      {intro && <Intro onDone={() => setIntro(false)} />}
       <div className="scene" aria-hidden="true">
         {with3D ? (
           <Suspense fallback={<div className="orb" />}>
