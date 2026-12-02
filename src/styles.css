@@ -412,21 +412,27 @@ h2.reveal { transform: perspective(1000px) translate3d(0, 40px, 0) rotateX(35deg
 }
 .pres-head { padding-bottom: 0; }
 
-/* Bouton « Adhérer » vivant : reflet qui passe, halo qui respire, flèche qui glisse */
-.btn[href="/adherer"] { position: relative; overflow: hidden; isolation: isolate; animation: joinGlow 3.2s ease-in-out infinite; }
-.btn[href="/adherer"]::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.75) 48%, transparent 66%);
-  transform: translateX(-130%); animation: joinShine 4.2s ease-in-out infinite;
+/* Bouton « Adhérer » : transparent, bordure lumineuse aux couleurs du logo qui tourne, halo qui respire */
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.btn.btn-gold[href="/adherer"], .btn[href="/adherer"] {
+  position: relative; isolation: isolate; background: rgba(6, 16, 38, 0.35); color: #fff !important;
+  border: 0; box-shadow: none; backdrop-filter: blur(6px); animation: joinGlow 3.2s ease-in-out infinite;
 }
-.btn[href="/adherer"]::after { content: "→"; display: inline-block; margin-left: 0.45em; transition: transform 0.3s cubic-bezier(.2,.8,.2,1); }
-.btn[href="/adherer"]:hover { transform: translateY(-3px) scale(1.04); }
+.btn[href="/adherer"]::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 2px;
+  background: conic-gradient(from var(--ang), #ffb600, #d0145a, #4f8fe8, #5aa61c, #ffb600);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: joinSpin 4s linear infinite;
+}
+.btn[href="/adherer"]::after { content: "→"; display: inline-block; margin-left: 0.45em; color: var(--yellow); transition: transform 0.3s cubic-bezier(.2,.8,.2,1); }
+.btn[href="/adherer"]:hover { transform: translateY(-3px) scale(1.04); background: rgba(255, 182, 0, 0.1); }
 .btn[href="/adherer"]:hover::after { transform: translateX(5px); }
 .btn[href="/adherer"]:active { transform: scale(0.96); }
-@keyframes joinShine { 0%, 55% { transform: translateX(-130%); } 80%, 100% { transform: translateX(130%); } }
+@keyframes joinSpin { to { --ang: 360deg; } }
 @keyframes joinGlow {
-  0%, 100% { box-shadow: 0 8px 30px rgba(255, 182, 0, 0.3), 0 0 0 0 rgba(255, 182, 0, 0.45); }
-  50% { box-shadow: 0 10px 40px rgba(255, 182, 0, 0.5), 0 0 0 10px rgba(255, 182, 0, 0); }
+  0%, 100% { box-shadow: 0 0 18px rgba(255, 182, 0, 0.25), 0 0 0 0 rgba(208, 20, 90, 0.35); }
+  50% { box-shadow: 0 0 34px rgba(208, 20, 90, 0.4), 0 0 0 9px rgba(208, 20, 90, 0); }
 }
 
 /* Transition immersive vers l'adhésion */
