@@ -9,12 +9,16 @@ export default function PageHero({ eyebrow, title, children, image }: { eyebrow:
         <span className="o2" />
         <span className="o3" />
       </div>
-      {image && <img className="page-hero-img" src={image} alt="" fetchPriority="high" />}
       <div className="page-hero-text">
         <p className="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         {children && <div className="lead">{children}</div>}
       </div>
+      {image && (
+        <figure className="panorama">
+          <img src={image} alt="Les membres du HCFCED" fetchPriority="high" />
+        </figure>
+      )}
     </section>
   );
 }

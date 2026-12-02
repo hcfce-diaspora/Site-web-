@@ -182,8 +182,14 @@ body.menu-open { overflow: hidden; }
 }
 
 /* Apparitions au défilement (sans bibliothèque) */
-.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1); }
-.reveal.in { opacity: 1; transform: none; }
+/* Chaque élément « se découvre » : il monte du fond en se redressant, net, avec un léger décalage entre voisins */
+.reveal {
+  opacity: 0; transform: perspective(1000px) translate3d(0, 70px, -80px) rotateX(18deg) scale(0.96); filter: blur(6px);
+  transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1), filter 0.9s ease-out;
+  transition-delay: calc(var(--ri, 0) * 110ms);
+}
+.reveal.in { opacity: 1; transform: none; filter: none; }
+h2.reveal { transform: perspective(1000px) translate3d(0, 40px, 0) rotateX(35deg); transform-origin: 50% 100%; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 .hero > * { animation: fadeUp 0.9s cubic-bezier(.2,.7,.2,1) both; }
 .hero > *:nth-child(2) { animation-delay: 0.1s; }
@@ -227,11 +233,15 @@ body.menu-open { overflow: hidden; }
 .page-hero { position: relative; overflow: hidden; padding: 10rem clamp(1.2rem, 6vw, 6rem) 4rem; min-height: 56vh; display: flex; align-items: flex-end; }
 .page-hero-text { position: relative; max-width: 52rem; animation: fadeUp 0.9s cubic-bezier(.2,.7,.2,1) both; }
 .page-hero h1 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); }
-.page-hero.has-image { min-height: 78vh; }
-.page-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; transform: scale(1.06); animation: heroZoom 14s ease-out both; }
-.page-hero.has-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,16,38,0.35), rgba(6,16,38,0.4) 40%, var(--night) 100%); }
-.page-hero.has-image .page-hero-text { z-index: 1; }
-@keyframes heroZoom { from { transform: scale(1.18); } to { transform: scale(1.04); } }
+.page-hero.has-image { flex-direction: column; align-items: stretch; gap: 2.5rem; min-height: 0; }
+/* Photo de groupe affichée à sa taille réelle (nette), avec une entrée en 3D */
+.panorama { position: relative; margin: 0; perspective: 1400px; }
+.panorama img {
+  display: block; width: 100%; max-width: 1408px; height: auto; margin: 0 auto; border-radius: 24px; border: 1px solid var(--line);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.55), 0 0 80px rgba(31,95,180,0.35);
+  transform-origin: 50% 100%; animation: panoIn 1.4s cubic-bezier(.2,.8,.2,1) 0.2s both;
+}
+@keyframes panoIn { from { opacity: 0; transform: rotateX(28deg) translateY(80px) scale(0.92); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
 .orbs span { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.55; animation: float 16s ease-in-out infinite alternate; }
 .orbs .o1 { width: 38vw; height: 38vw; right: -8vw; top: -10vw; background: radial-gradient(circle, var(--blue), transparent 70%); }
 .orbs .o2 { width: 26vw; height: 26vw; right: 18vw; top: 14vw; background: radial-gradient(circle, var(--magenta), transparent 70%); animation-delay: -6s; opacity: 0.4; }
@@ -305,7 +315,9 @@ body.menu-open { overflow: hidden; }
 .shot { position: relative; padding: 0; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; cursor: zoom-in; background: var(--navy); }
 .shot img { display: block; width: 100%; height: auto; transition: transform 0.6s; }
 .shot:hover img { transform: scale(1.06); }
-.shot span { position: absolute; left: 0; right: 0; bottom: 0; padding: 1rem; text-align: left; color: #fff; font-size: 0.9rem; background: linear-gradient(transparent, rgba(6,16,38,0.9)); }
+.shot { display: flex; flex-direction: column; text-align: left; color: #fff; }
+.shot img { aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+.shot span { display: block; padding: 1rem 1.2rem; font-size: 0.92rem; line-height: 1.45; color: var(--muted); border-top: 1px solid var(--line); }
 .lightbox { max-width: min(92vw, 1400px); padding: 0; border: 0; background: transparent; color: #fff; overflow: visible; }
 .lightbox::backdrop { background: rgba(3, 8, 20, 0.88); backdrop-filter: blur(6px); }
 .lightbox figure { margin: 0; }
@@ -353,5 +365,48 @@ body.menu-open { overflow: hidden; }
   .ring-wrap { --r: 200px; --w: 128px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .event.reveal { transform: none; }
+  .event.reveal, .reveal { transform: none; filter: none; }
+  .panorama img { animation: none; }
 }
+
+/* Présentation immersive (membres, départements) */
+.pres { position: relative; }
+.pres-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.pres-light { position: absolute; left: 8%; width: 46%; top: -10%; height: 100%; background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255, 220, 150, 0.22), transparent 70%), conic-gradient(from 180deg at 50% 0%, transparent 160deg, rgba(255,255,255,0.06) 172deg, rgba(255,255,255,0.1) 180deg, rgba(255,255,255,0.06) 188deg, transparent 200deg); pointer-events: none; }
+.pres-floor { position: absolute; left: 0; width: 62%; bottom: 0; height: 32%; background: radial-gradient(ellipse 45% 40% at 50% 60%, rgba(79, 143, 232, 0.25), transparent 70%); pointer-events: none; }
+.pres-stage { position: absolute; left: 0; top: 0; width: 62%; height: 100%; perspective: 1200px; perspective-origin: 50% 40%; }
+.pres-fig {
+  position: absolute; left: 50%; top: 50%; width: min(30vw, 380px); aspect-ratio: 4 / 5; margin: calc(min(30vw, 380px) * -0.625) 0 0 calc(min(30vw, 380px) * -0.5);
+  border-radius: 50% 50% 28px 28px / 38% 38% 28px 28px; border: 2px solid var(--accent); background: var(--navy);
+  box-shadow: 0 0 0 8px rgba(255,255,255,0.03), 0 30px 80px rgba(0,0,0,0.55), 0 0 90px color-mix(in srgb, var(--accent) 45%, transparent);
+  will-change: transform, opacity, filter; opacity: 0; transform-style: preserve-3d;
+}
+.pres-fig img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.pres-shadow { position: absolute; left: 10%; right: 10%; bottom: -14%; height: 9%; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.6), transparent 70%); }
+.pres-badge { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; font-size: clamp(4rem, 10vw, 8rem); font-weight: 600; color: var(--accent); background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 30%, transparent), var(--navy) 70%); }
+.pres-infos { position: absolute; left: 58%; right: 6%; top: 0; height: 100%; }
+.pres-info { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.pres-info h3 { font-size: clamp(1.8rem, 3.6vw, 3rem); margin: 0 0 0.8rem; line-height: 1.1; }
+.pres-sub { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 600; color: var(--accent); }
+.pres-text { margin: 0; color: var(--muted); max-width: 30rem; }
+.pres-info .eyebrow { color: var(--accent); }
+.pres-dots { position: absolute; right: clamp(0.8rem, 2vw, 2rem); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
+.pres-dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5); background: transparent; cursor: pointer; transition: transform 0.3s, background 0.3s; }
+.pres-dots button.on { background: var(--yellow); border-color: var(--yellow); transform: scale(1.5); }
+.pres-count { margin-top: 0.6rem; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted); writing-mode: vertical-rl; }
+.pres-static { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.5rem; }
+.pres-static li { display: flex; gap: 1.5rem; align-items: center; padding: 1.2rem; border-radius: 20px; border: 1px solid var(--line); background: var(--glass); }
+.pres-static img, .pres-static .pres-badge { width: 120px; height: 120px; flex: none; border-radius: 50%; object-fit: cover; font-size: 2.5rem; }
+.pres-static h3 { margin: 0 0 0.3rem; }
+@media (max-width: 900px) {
+  .pres-stage, .pres-floor { width: 100%; height: 58%; }
+  .pres-light { left: 15%; width: 70%; height: 60%; }
+  .pres-floor { top: 30%; bottom: auto; height: 30%; }
+  .pres-fig { width: min(52vw, 260px); margin: calc(min(52vw, 260px) * -0.625) 0 0 calc(min(52vw, 260px) * -0.5); top: 56%; }
+  .pres-infos { left: 6%; right: 12%; top: 58%; height: 42%; }
+  .pres-info { justify-content: flex-start; padding-top: 1rem; }
+  .pres-info h3 { font-size: 1.6rem; margin-bottom: 0.4rem; }
+  .pres-sub { font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .pres-text { font-size: 0.9rem; }
+}
+.pres-head { padding-bottom: 0; }

@@ -4,6 +4,7 @@ import { can3D } from "../hooks/use3DCapable";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import { useReveal } from "../hooks/useReveal";
 import { BUREAU, EVENEMENTS } from "../lib/content";
+import Presentation from "../components/Presentation";
 
 // La 3D est chargée à part : le texte s'affiche immédiatement, le globe arrive ensuite.
 const loadGlobe = () => import("../three/Globe");
@@ -107,26 +108,23 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="split reveal">
-          <div>
-            <p className="eyebrow">Le bureau</p>
-            <h2>Des femmes qui portent le réseau</h2>
-            <p className="lead">Découvrez les membres du bureau et les responsables des six départements du HCFCED.</p>
-            <Link to="/bureau" className="btn btn-ghost">Voir le bureau</Link>
-          </div>
-          <div className="stack" aria-hidden="true">
-            {BUREAU.slice(0, 3).map((b, i) => (
-              <figure key={b.slug} className="portrait" style={{ ["--i" as string]: i }}>
-                <img src={b.photo} alt="" width="420" height="420" loading="lazy" />
-                <figcaption>
-                  <strong>{b.nom}</strong>
-                  {b.fonction}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
+      <section className="section pres-head">
+        <p className="eyebrow reveal">Le bureau</p>
+        <h2 className="reveal">Des femmes qui portent le réseau</h2>
+      </section>
+      <Presentation
+        label="Présentation du bureau"
+        slides={BUREAU.slice(0, 3).map((b, i) => ({
+          key: b.slug,
+          photo: b.photo,
+          eyebrow: ["Elle préside le HCFCED", "Elle seconde la présidence", "Elle fait vivre l'organisation"][i],
+          title: b.nom,
+          subtitle: b.fonction,
+          accent: ["var(--yellow)", "var(--magenta)", "var(--blue-light)"][i],
+        }))}
+      />
+      <section className="section center-text">
+        <Link to="/bureau" className="btn btn-ghost reveal">Découvrir tout le bureau</Link>
       </section>
 
       <section className="section">

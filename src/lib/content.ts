@@ -45,6 +45,6 @@ export const EVENEMENTS = [
 ];
 
 export const GALERIE = [
-  { src: "/img/galerie/groupe-1.webp", mini: "/img/galerie/groupe-1-800.webp", legende: "Les membres du HCFCED — Femmes leaders" },
-  { src: "/img/galerie/groupe-2.webp", mini: "/img/galerie/groupe-2-800.webp", legende: "Leadership, engagement, impact" },
+  { src: "/img/galerie/affiche-1.webp", mini: "/img/galerie/affiche-1-800.webp", legende: "HCFCE Diaspora — Femmes leaders : ensemble, pour une égalité de chance et une diaspora plus forte" },
+  { src: "/img/galerie/affiche-2.webp", mini: "/img/galerie/affiche-2-800.webp", legende: "Leadership, engagement, impact : les membres du réseau" },
 ];

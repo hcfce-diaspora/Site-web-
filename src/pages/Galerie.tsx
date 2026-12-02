@@ -21,7 +21,7 @@ export default function Galerie() {
         <div className="gallery">
           {GALERIE.map((g, i) => (
             <button className="shot reveal" key={g.src} onClick={() => setOpen(i)} aria-label={`Agrandir : ${g.legende}`}>
-              <img src={g.mini} alt={g.legende} loading="lazy" width="800" height="253" />
+              <img src={g.mini} srcSet={`${g.mini} 800w, ${g.src} 1600w`} sizes="(max-width: 900px) 100vw, 50vw" alt={g.legende} loading="lazy" width="800" height="450" />
               <span>{g.legende}</span>
             </button>
           ))}

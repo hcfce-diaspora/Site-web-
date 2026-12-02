@@ -8,6 +8,12 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const els = root.current?.querySelectorAll<HTMLElement>(".reveal");
     if (!els?.length) return;
+    // Décalage en cascade : chaque élément reçoit son rang parmi ses voisins « .reveal ».
+    els.forEach((el) => {
+      if (el.style.transitionDelay) return;
+      const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.classList.contains("reveal")) : [];
+      el.style.setProperty("--ri", String(Math.max(0, sibs.indexOf(el))));
+    });
     if (!("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("in"));
       return;
