@@ -62,6 +62,19 @@ La clé `service_role` ne doit **jamais** être ajoutée ici : elle contourne to
 | index.js | pages, navigation | ≈ 87 Ko |
 | Globe.js | scène 3D, chargée après le texte | ≈ 180 Ko |
 
+## Référencement Google (SEO)
+
+- Chaque page est **pré-générée en HTML complet** au moment de la construction (`npm run build`) : Google et les réseaux sociaux lisent le texte, le titre et la description sans exécuter JavaScript.
+- Titres, descriptions et données structurées (schema.org : association, bureau, événements, FAQ, fil d'Ariane) : `src/lib/seo.ts`.
+- `sitemap.xml` et `robots.txt` sont générés automatiquement (`scripts/prerender.mjs`).
+- **Mise en ligne** : dans `src/lib/site.ts`, mettre `url` sur le vrai nom de domaine et `indexable: true`, puis déclarer le site dans Google Search Console et y soumettre `sitemap.xml`.
+
+## Robustesse
+
+- Les pages sont préchargées dès que le navigateur est libre : la navigation est instantanée.
+- Après une mise à jour du site, un onglet resté ouvert se recharge automatiquement une fois au lieu de se figer.
+- En cas d'erreur, un message « Recharger » s'affiche au lieu d'un écran bloqué.
+
 ## Sécurité
 
 Voir [SECURITY.md](SECURITY.md).

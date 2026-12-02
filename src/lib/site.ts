@@ -4,6 +4,13 @@
  * Pour modifier une coordonnée ou un lien, il suffit de changer la valeur ici.
  */
 export const SITE = {
+  /** Adresse définitive du site (à ajuster au branchement du nom de domaine). */
+  url: "https://hcfced.org",
+  /**
+   * Indexation Google : false pendant le développement (le site n'apparaît pas dans Google).
+   * Passer à true le jour de la mise en ligne sur le vrai nom de domaine.
+   */
+  indexable: false,
   sigle: "HCFCED",
   nom: "Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora",
   // Dénomination exacte telle qu'enregistrée (à reprendre à l'identique dans les documents légaux).

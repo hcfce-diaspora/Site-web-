@@ -1,3 +1,0 @@
-# Développement : le site ne doit pas encore être indexé. À ouvrir au lancement.
-User-agent: *
-Disallow: /

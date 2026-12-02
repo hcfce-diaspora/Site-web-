@@ -34,6 +34,7 @@ function Tilt({ children, accent }: { children: React.ReactNode; accent?: string
 
 /** Entrée animée : une seule fois par visite, jamais si les animations sont réduites. */
 function shouldPlayIntro() {
+  if (typeof window === "undefined") return false;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   try {
     if (sessionStorage.getItem("hcfced-intro")) return false;

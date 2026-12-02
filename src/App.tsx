@@ -1,21 +1,24 @@
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import { useReveal } from "./hooks/useReveal";
+import { lazyPage, prefetchPages } from "./lib/lazyPage";
+import ErrorBoundary from "./components/ErrorBoundary";
+import Head from "./components/Head";
 
 // Les pages intérieures sont chargées à la demande : l'accueil reste léger.
-const LeHcfced = lazy(() => import("./pages/LeHcfced"));
-const Bureau = lazy(() => import("./pages/Bureau"));
-const Departements = lazy(() => import("./pages/Departements"));
-const Evenements = lazy(() => import("./pages/Evenements"));
-const Galerie = lazy(() => import("./pages/Galerie"));
-const Adherer = lazy(() => import("./pages/Adherer"));
-const Partenaires = lazy(() => import("./pages/Partenaires"));
-const Contact = lazy(() => import("./pages/Contact"));
-const MentionsLegales = lazy(() => import("./pages/MentionsLegales"));
-const Confidentialite = lazy(() => import("./pages/Confidentialite"));
-const Placeholder = lazy(() => import("./pages/Placeholder"));
+const LeHcfced = lazyPage(() => import("./pages/LeHcfced"));
+const Bureau = lazyPage(() => import("./pages/Bureau"));
+const Departements = lazyPage(() => import("./pages/Departements"));
+const Evenements = lazyPage(() => import("./pages/Evenements"));
+const Galerie = lazyPage(() => import("./pages/Galerie"));
+const Adherer = lazyPage(() => import("./pages/Adherer"));
+const Partenaires = lazyPage(() => import("./pages/Partenaires"));
+const Contact = lazyPage(() => import("./pages/Contact"));
+const MentionsLegales = lazyPage(() => import("./pages/MentionsLegales"));
+const Confidentialite = lazyPage(() => import("./pages/Confidentialite"));
+const Placeholder = lazyPage(() => import("./pages/Placeholder"));
 
 /** Enveloppe des pages intérieures : animations d'apparition au défilement. */
 function Inner({ children }: { children: React.ReactNode }) {
@@ -39,9 +42,14 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+  useEffect(() => {
+    prefetchPages();
+  }, []);
   const page = (el: React.ReactNode) => <Inner>{el}</Inner>;
   return (
     <Layout>
+      <Head />
+      <ErrorBoundary resetKey={pathname}>
       <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -58,6 +66,7 @@ export default function App() {
           <Route path="*" element={page(<Placeholder title="Page introuvable" intro="Cette page n'existe pas ou a été déplacée." />)} />
         </Routes>
       </Suspense>
+      </ErrorBoundary>
     </Layout>
   );
 }

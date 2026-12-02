@@ -1,5 +1,6 @@
 node_modules
 dist
+dist-ssr
 # Secrets : ne jamais publier
 .env
 .env.*

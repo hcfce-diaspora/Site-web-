@@ -1,5 +1,6 @@
 import PageHero from "../components/PageHero";
 import MailForm from "../components/MailForm";
+import { FAQ } from "../lib/content";
 
 const AVANTAGES = [
   { t: "Un réseau", d: "Des dirigeantes et porteuses de projets en France, en Afrique et dans la diaspora." },
@@ -37,6 +38,17 @@ export default function Adherer() {
         <p className="muted reveal">
           Cotisation : 10 € par mois pour les événements (statuts de l'association). L'envoi d'une demande ne vaut pas validation de l'adhésion.
         </p>
+      </section>
+      <section className="section">
+        <h2 className="reveal">Questions fréquentes</h2>
+        <div className="faq">
+          {FAQ.map((f) => (
+            <details className="reveal" key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.r}</p>
+            </details>
+          ))}
+        </div>
       </section>
       <section className="section">
         <div className="panel reveal">

@@ -26,7 +26,8 @@ export default function Presentation({ slides, label }: { slides: Slide[]; label
   const figs = useRef<(HTMLDivElement | null)[]>([]);
   const infos = useRef<(HTMLDivElement | null)[]>([]);
   const [active, setActive] = useState(0);
-  const [reduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  // Côté serveur (pages pré-générées pour Google) : version liste, entièrement lisible.
+  const [reduced] = useState(() => typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const n = slides.length;
 
   useEffect(() => {

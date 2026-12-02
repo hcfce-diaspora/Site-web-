@@ -1,0 +1,188 @@
+import { SITE } from "./site";
+import { BUREAU, EVENEMENTS, FAQ } from "./content";
+
+/**
+ * Référencement de chaque page : titre (≤ 60 caractères), description (≤ 155 caractères),
+ * données structurées schema.org (comprises par Google) et fil d'Ariane.
+ */
+export type PageSeo = { path: string; title: string; description: string; image?: string; jsonld?: object[]; breadcrumb?: string };
+
+const ORG_ID = `${SITE.url}/#organisation`;
+const abs = (p: string) => `${SITE.url}${p}`;
+
+export const ORGANISATION = {
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "@id": ORG_ID,
+  name: SITE.nom,
+  alternateName: [SITE.sigle, "HCFCE Diaspora", "Haut Conseil des Femmes Cheffes d'Entreprise de la Diaspora"],
+  legalName: SITE.denominationOfficielle,
+  url: SITE.url,
+  logo: abs("/icon-512.png"),
+  image: abs("/og-image.png"),
+  description: "Association loi 1901 qui promeut l'entrepreneuriat féminin et fédère les femmes chefs d'entreprise de France, d'Afrique et de la diaspora.",
+  slogan: SITE.devise,
+  email: SITE.email,
+  foundingDate: "2025-09-19",
+  address: { "@type": "PostalAddress", streetAddress: "7 allée Hervé Bazin", postalCode: "93160", addressLocality: "Noisy-le-Grand", addressRegion: "Île-de-France", addressCountry: "FR" },
+  areaServed: ["France", "Afrique", "Diaspora africaine"],
+  knowsAbout: ["Entrepreneuriat féminin", "Diaspora africaine", "Leadership féminin", "Commerce international", "Mentorat"],
+  identifier: [
+    { "@type": "PropertyValue", propertyID: "SIREN", value: SITE.siren.replace(/\s/g, "") },
+    { "@type": "PropertyValue", propertyID: "RNA", value: SITE.rna },
+  ],
+  sameAs: SITE.reseaux.map((r) => r.url),
+  member: BUREAU.map((b) => ({ "@type": "OrganizationRole", roleName: b.fonction, member: { "@type": "Person", name: b.nom } })),
+};
+
+const WEBSITE = { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.url}/#site`, url: SITE.url, name: SITE.sigle, inLanguage: "fr-FR", publisher: { "@id": ORG_ID } };
+
+export const PAGES: PageSeo[] = [
+  {
+    path: "/",
+    title: "HCFCED — Réseau des femmes chefs d'entreprise de la diaspora",
+    description: "Le Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora relie les entrepreneures de France, d'Afrique et du monde : réseau, mentorat, visibilité.",
+    jsonld: [ORGANISATION, WEBSITE],
+  },
+  {
+    path: "/le-hcfced",
+    breadcrumb: "Qui sommes-nous",
+    title: "Qui sommes-nous ? Réseau de femmes entrepreneures | HCFCED",
+    description: "Découvrez le HCFCED : association de femmes chefs d'entreprise de la diaspora qui connecte, accompagne et valorise l'entrepreneuriat féminin.",
+    image: "/img/galerie/affiche-1.webp",
+    jsonld: [{ "@context": "https://schema.org", "@type": "AboutPage", about: { "@id": ORG_ID } }],
+  },
+  {
+    path: "/bureau",
+    breadcrumb: "Bureau exécutif",
+    title: "Bureau exécutif 2026 : les dirigeantes du HCFCED",
+    description: "Rencontrez les 9 membres du bureau exécutif 2026 du Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora, présidé par Ange Sephora Boua.",
+    image: "/img/bureau/ange-sephora-boua.webp",
+    jsonld: [
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Bureau exécutif 2026 du HCFCED",
+        itemListElement: BUREAU.map((b, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: { "@type": "Person", name: b.nom, jobTitle: b.fonction, image: abs(b.photo), worksFor: { "@id": ORG_ID } },
+        })),
+      },
+    ],
+  },
+  {
+    path: "/departements",
+    breadcrumb: "Départements",
+    title: "Départements : entrepreneuriat, formation, commerce | HCFCED",
+    description: "Entrepreneuriat, partenariats, formation, événementiel, actions sociales et commerce international : les 6 pôles d'action du HCFCED.",
+  },
+  {
+    path: "/evenements",
+    breadcrumb: "Événements",
+    title: "Événements et agenda des femmes entrepreneures | HCFCED",
+    description: "Rencontres, marché de Noël, portes ouvertes, vœux : l'agenda des événements du réseau des femmes chefs d'entreprise de la diaspora.",
+    jsonld: EVENEMENTS.map((e) => ({
+      "@context": "https://schema.org",
+      "@type": "Event",
+      name: e.titre,
+      description: e.texte,
+      startDate: e.debut,
+      endDate: e.fin,
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      ...(e.lieu ? { location: { "@type": "Place", name: e.lieu, address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" } } } : {}),
+      organizer: { "@id": ORG_ID },
+      image: abs("/og-image.png"),
+    })),
+  },
+  {
+    path: "/galerie",
+    breadcrumb: "Galerie",
+    title: "Galerie photos et vidéos du réseau | HCFCED",
+    description: "Photos et vidéos des rencontres du Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora : femmes leaders, engagement, impact.",
+    image: "/img/galerie/affiche-1.webp",
+  },
+  {
+    path: "/adherer",
+    breadcrumb: "Adhérer",
+    title: "Adhérer au réseau des femmes chefs d'entreprise | HCFCED",
+    description: "Rejoignez le HCFCED : réseau, mentorat, formations et visibilité pour les femmes entrepreneures de la diaspora. Demande d'adhésion en ligne.",
+    jsonld: [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.r } })),
+      },
+    ],
+  },
+  {
+    path: "/partenaires",
+    breadcrumb: "Partenaires",
+    title: "Devenir partenaire de l'entrepreneuriat féminin | HCFCED",
+    description: "Entreprises, institutions, réseaux : soutenez l'entrepreneuriat féminin de la diaspora et gagnez en visibilité en devenant partenaire du HCFCED.",
+  },
+  {
+    path: "/contact",
+    breadcrumb: "Contact",
+    title: "Contacter le HCFCED : adhésion, partenariat, presse",
+    description: "Contactez le HCFCED pour une adhésion, un partenariat, la presse ou un événement. Siège à Noisy-le-Grand, réponse par e-mail.",
+    jsonld: [{ "@context": "https://schema.org", "@type": "ContactPage", about: { "@id": ORG_ID } }],
+  },
+  {
+    path: "/mentions-legales",
+    breadcrumb: "Mentions légales",
+    title: "Mentions légales | HCFCED",
+    description: "Mentions légales du site du Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora : éditeur, RNA, SIREN, hébergement.",
+  },
+  {
+    path: "/confidentialite",
+    breadcrumb: "Confidentialité",
+    title: "Politique de confidentialité | HCFCED",
+    description: "Comment le HCFCED protège vos données personnelles : finalités, durées de conservation, droits RGPD et contact.",
+  },
+];
+
+export const NOT_FOUND: PageSeo = { path: "", title: "Page introuvable | HCFCED", description: "Cette page n'existe pas ou a été déplacée." };
+
+export function seoFor(path: string): PageSeo {
+  return PAGES.find((p) => p.path === path) ?? NOT_FOUND;
+}
+
+/** Fil d'Ariane (BreadcrumbList) pour les pages intérieures. */
+export function breadcrumb(p: PageSeo) {
+  if (!p.breadcrumb) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Accueil", item: abs("/") },
+      { "@type": "ListItem", position: 2, name: p.breadcrumb, item: abs(p.path) },
+    ],
+  };
+}
+
+/** Balises <head> d'une page, sous forme de texte HTML (utilisé pour générer les pages statiques). */
+export function headTags(p: PageSeo): string {
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const url = abs(p.path || "/");
+  const img = abs(p.image ?? "/og-image.png");
+  const ld = [...(p.jsonld ?? []), breadcrumb(p)].filter(Boolean);
+  return [
+    `<title>${esc(p.title)}</title>`,
+    `<meta name="description" content="${esc(p.description)}" />`,
+    `<meta name="robots" content="${SITE.indexable ? "index, follow, max-image-preview:large" : "noindex, nofollow"}" />`,
+    p.path ? `<link rel="canonical" href="${url}" />` : "",
+    `<meta property="og:site_name" content="${SITE.sigle}" />`,
+    `<meta property="og:locale" content="fr_FR" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:title" content="${esc(p.title)}" />`,
+    `<meta property="og:description" content="${esc(p.description)}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:image" content="${img}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    ...ld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`),
+  ]
+    .filter(Boolean)
+    .join("\n    ");
+}
