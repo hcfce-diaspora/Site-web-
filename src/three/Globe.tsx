@@ -8,7 +8,10 @@ import landDots from "./landDots.json";
 import { scrollProgress } from "../hooks/useScrollProgress";
 
 const R = 2;
-const GOLD = new Color("#e7c27d");
+const GOLD = new Color("#ffb600");
+// Couleurs du logo hcfce : chaque arc prend l'une d'elles.
+const LOGO = ["#4f8fe8", "#5aa61c", "#e0186a", "#ffb600"].map((c) => new Color(c));
+const MAGENTA = new Color("#e0186a");
 const INTRO = 2.6; // durée de l'entrée cinématographique (secondes)
 
 /**
@@ -37,7 +40,7 @@ function LandDots() {
   const { positions, colors, sizes } = useMemo(() => {
     const n = landDots.length / 3;
     const positions = new Float32Array(n * 3), colors = new Float32Array(n * 3), sizes = new Float32Array(n);
-    const world = new Color("#9b6fc4"), africa = new Color("#e7c27d"), france = new Color("#fff1c9");
+    const world = new Color("#4f8fe8"), africa = new Color("#ffb600"), france = new Color("#ff3d86");
     for (let i = 0; i < n; i++) {
       const lat = landDots[i * 3], lon = landDots[i * 3 + 1], type = landDots[i * 3 + 2];
       positions.set(latLonToVec3(lat, lon, R).toArray(), i * 3);
@@ -93,7 +96,7 @@ function LandDots() {
 
 /** Halo lumineux autour du globe. */
 function Atmosphere() {
-  const uniforms = useMemo(() => ({ uColor: { value: new Color("#a46fd0") } }), []);
+  const uniforms = useMemo(() => ({ uColor: { value: new Color("#3a7be0") } }), []);
   return (
     <mesh scale={1.2}>
       <sphereGeometry args={[R, 64, 64]} />
@@ -117,14 +120,14 @@ function Ocean() {
       <sphereGeometry args={[R * 0.99, 96, 96]} />
       <shaderMaterial
         vertexShader={`varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`}
-        fragmentShader={`varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0 - max(dot(vN, vV), 0.0), 2.5); vec3 base = vec3(0.07, 0.035, 0.1); gl_FragColor = vec4(base + vec3(0.45, 0.25, 0.6) * f, 1.0); }`}
+        fragmentShader={`varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0 - max(dot(vN, vV), 0.0), 2.5); vec3 base = vec3(0.02, 0.05, 0.12); gl_FragColor = vec4(base + vec3(0.2, 0.4, 0.85) * f, 1.0); }`}
       />
     </mesh>
   );
 }
 
 /** Arc lumineux entre Paris et une ville : il se dessine pendant l'entrée, puis une impulsion y circule. */
-function Arc({ to, delay }: { to: Vector3; delay: number }) {
+function Arc({ to, delay, color }: { to: Vector3; delay: number; color: Color }) {
   const from = useMemo(() => latLonToVec3(HUB.lat, HUB.lon, R), []);
   const points = useMemo(() => {
     const mid = from.clone().add(to).multiplyScalar(0.5);
@@ -144,16 +147,16 @@ function Arc({ to, delay }: { to: Vector3; delay: number }) {
     }
     if (pulse.current) pulse.current.material.dashOffset = -((t * 0.4 + delay) % 1.6);
   });
-  const bright = GOLD.clone().multiplyScalar(2.2);
+  const bright = color.clone().multiplyScalar(2.2);
   return (
     <>
-      <Line ref={trail} points={points} color={GOLD} lineWidth={0.8} transparent opacity={0.35} dashed dashScale={1} dashSize={0} gapSize={1} toneMapped={false} />
+      <Line ref={trail} points={points} color={color} lineWidth={0.8} transparent opacity={0.35} dashed dashScale={1} dashSize={0} gapSize={1} toneMapped={false} />
       <Line ref={pulse} points={points} color={bright} lineWidth={2} transparent opacity={0.95} dashed dashScale={1} dashSize={0.18} gapSize={1.42} toneMapped={false} />
     </>
   );
 }
 
-function Marker({ pos, hub }: { pos: Vector3; hub?: boolean }) {
+function Marker({ pos, hub, color = GOLD }: { pos: Vector3; hub?: boolean; color?: Color }) {
   const ring = useRef<any>(null);
   const q = useMemo(() => {
     const g = new Group();
@@ -167,7 +170,7 @@ function Marker({ pos, hub }: { pos: Vector3; hub?: boolean }) {
     ring.current.scale.setScalar(1 + k * (hub ? 2.2 : 1.8));
     ring.current.material.opacity = (1 - k) * 0.6;
   });
-  const glow = GOLD.clone().multiplyScalar(hub ? 1.8 : 1.5);
+  const glow = color.clone().multiplyScalar(hub ? 1.8 : 1.5);
   return (
     <group position={pos} quaternion={q}>
       <mesh>
@@ -218,11 +221,11 @@ function World({ wide }: { wide: boolean }) {
         <group ref={spin}>
           <Ocean />
           <LandDots />
-          <Marker pos={latLonToVec3(HUB.lat, HUB.lon, R + 0.005)} hub />
+          <Marker pos={latLonToVec3(HUB.lat, HUB.lon, R + 0.005)} hub color={MAGENTA} />
           {cities.map((c, i) => (
             <group key={i}>
-              <Marker pos={c.clone().multiplyScalar(1.0025)} />
-              <Arc to={c} delay={i * 0.35} />
+              <Marker pos={c.clone().multiplyScalar(1.0025)} color={LOGO[i % 4]} />
+              <Arc to={c} delay={i * 0.35} color={LOGO[i % 4]} />
             </group>
           ))}
         </group>

@@ -10,13 +10,13 @@ const Globe = lazy(() => import("../three/Globe"));
 gsap.registerPlugin(ScrollTrigger);
 
 const PILIERS = [
-  { n: "01", titre: "Connecter", texte: "Relier les femmes cheffes d'entreprise de la diaspora entre la France, l'Afrique et le monde." },
-  { n: "02", titre: "Accompagner", texte: "Partager les expériences, ouvrir des portes, soutenir chaque projet à chaque étape." },
-  { n: "03", titre: "Valoriser", texte: "Rendre visibles les réussites des femmes entrepreneures et inspirer la génération suivante." },
+  { n: "01", accent: "var(--blue-light)", titre: "Connecter", texte: "Relier les femmes chefs d'entreprise de la diaspora entre la France, l'Afrique et le monde." },
+  { n: "02", accent: "var(--green)", titre: "Accompagner", texte: "Partager les expériences, ouvrir des portes, soutenir chaque projet à chaque étape." },
+  { n: "03", accent: "var(--magenta)", titre: "Valoriser", texte: "Rendre visibles les réussites des femmes entrepreneures et inspirer la génération suivante." },
 ];
 
 /** Effet de carte qui s'incline en 3D sous le pointeur. */
-function Tilt({ children }: { children: React.ReactNode }) {
+function Tilt({ children, accent }: { children: React.ReactNode; accent?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const move = (e: React.PointerEvent) => {
     const el = ref.current!, r = el.getBoundingClientRect();
@@ -24,7 +24,7 @@ function Tilt({ children }: { children: React.ReactNode }) {
     el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(0)`;
   };
   return (
-    <div ref={ref} className="card tilt" onPointerMove={move} onPointerLeave={() => (ref.current!.style.transform = "")}>
+    <div ref={ref} className="card tilt" style={{ ["--accent" as string]: accent }} onPointerMove={move} onPointerLeave={() => (ref.current!.style.transform = "")}>
       {children}
     </div>
   );
@@ -46,7 +46,7 @@ function Intro({ onDone }: { onDone: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const tl = gsap.timeline({ onComplete: onDone });
-    tl.from(".intro-letter", { y: 40, opacity: 0, duration: 0.7, stagger: 0.07, ease: "power3.out" })
+    tl.from(".intro-logo", { scale: 0.7, opacity: 0, rotateX: 25, duration: 1, ease: "power3.out" })
       .from(".intro-line", { scaleX: 0, duration: 0.7, ease: "power2.inOut" }, "-=0.3")
       .from(".intro-tag", { opacity: 0, y: 10, duration: 0.5 }, "-=0.2")
       .to(ref.current, { opacity: 0, duration: 0.8, delay: 0.5, ease: "power2.in" });
@@ -56,11 +56,7 @@ function Intro({ onDone }: { onDone: () => void }) {
   }, [onDone]);
   return (
     <div ref={ref} className="intro" aria-hidden="true">
-      <div className="intro-word">
-        {"HCFCED".split("").map((l, i) => (
-          <span key={i} className="intro-letter">{l}</span>
-        ))}
-      </div>
+      <img className="intro-logo" src="/logo-hcfce.webp" alt="" width="535" height="441" />
       <div className="intro-line" />
       <p className="intro-tag">La force d'un réseau, l'audace des femmes</p>
     </div>
@@ -106,8 +102,8 @@ export default function Home() {
           <em>l'audace des femmes.</em>
         </h1>
         <p className="lead">
-          Le Haut Conseil des Femmes Cheffes d'Entreprise de la Diaspora relie celles qui entreprennent entre la France,
-          l'Afrique et le monde.
+          Le Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora promeut l'entrepreneuriat féminin et relie celles qui
+          entreprennent entre la France, l'Afrique et le monde.
         </p>
         <div className="actions">
           <Link to="/adherer" className="btn btn-gold">Rejoindre le réseau</Link>
@@ -121,7 +117,7 @@ export default function Home() {
         <div className="grid3">
           {PILIERS.map((p) => (
             <div className="reveal" key={p.n}>
-              <Tilt>
+              <Tilt accent={p.accent}>
                 <span className="num">{p.n}</span>
                 <h3>{p.titre}</h3>
                 <p>{p.texte}</p>

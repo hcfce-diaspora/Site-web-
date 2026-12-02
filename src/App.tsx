@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Placeholder from "./pages/Placeholder";
+import MentionsLegales from "./pages/MentionsLegales";
 
 const PAGES: { path: string; title: string; intro: string }[] = [
   { path: "/le-hcfced", title: "Le HCFCED", intro: "Histoire, vision, mission, valeurs et gouvernance du Haut Conseil." },
@@ -13,7 +14,6 @@ const PAGES: { path: string; title: string; intro: string }[] = [
   { path: "/adherer", title: "Adhérer", intro: "Conditions, avantages et formulaire d'adhésion sécurisé." },
   { path: "/partenaires", title: "Partenaires", intro: "Les partenaires du HCFCED et comment le devenir." },
   { path: "/contact", title: "Contact", intro: "Écrire au HCFCED : adhésion, partenariat, presse, événements." },
-  { path: "/mentions-legales", title: "Mentions légales", intro: "Éditeur, directrice de la publication, hébergeurs." },
   { path: "/confidentialite", title: "Politique de confidentialité", intro: "Données collectées, finalités, durées de conservation et droits." },
 ];
 
@@ -24,6 +24,7 @@ export default function App() {
     <Layout>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/mentions-legales" element={<MentionsLegales />} />
         {PAGES.map((p) => (
           <Route key={p.path} path={p.path} element={<Placeholder title={p.title} intro={p.intro} />} />
         ))}
