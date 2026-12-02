@@ -160,6 +160,7 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 900px) {
   /* le flou de l'en-tête empêcherait le menu plein écran de couvrir la page */
   .header { backdrop-filter: none; }
+  .brand { position: relative; z-index: 60; }
   .brand-logo { height: 50px; }
   .brand-slogan { display: none; }
   .burger { display: block; }
@@ -376,16 +377,16 @@ h2.reveal { transform: perspective(1000px) translate3d(0, 40px, 0) rotateX(35deg
 .pres-floor { position: absolute; left: 0; width: 62%; bottom: 0; height: 32%; background: radial-gradient(ellipse 45% 40% at 50% 60%, rgba(79, 143, 232, 0.25), transparent 70%); pointer-events: none; }
 .pres-stage { position: absolute; left: 0; top: 0; width: 62%; height: 100%; perspective: 1200px; perspective-origin: 50% 40%; }
 .pres-fig {
-  position: absolute; left: 50%; top: 50%; width: min(30vw, 380px); aspect-ratio: 4 / 5; margin: calc(min(30vw, 380px) * -0.625) 0 0 calc(min(30vw, 380px) * -0.5);
+  position: absolute; left: 50%; top: 50%; width: min(28vw, 340px); aspect-ratio: 4 / 5; margin: calc(min(28vw, 340px) * -0.625) 0 0 calc(min(28vw, 340px) * -0.5);
   border-radius: 50% 50% 28px 28px / 38% 38% 28px 28px; border: 2px solid var(--accent); background: var(--navy);
   box-shadow: 0 0 0 8px rgba(255,255,255,0.03), 0 30px 80px rgba(0,0,0,0.55), 0 0 90px color-mix(in srgb, var(--accent) 45%, transparent);
-  will-change: transform, opacity, filter; opacity: 0; transform-style: preserve-3d;
+  opacity: 0; transform-style: preserve-3d; backface-visibility: hidden;
 }
-.pres-fig img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.pres-fig img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: inherit; display: block; image-rendering: auto; }
 .pres-shadow { position: absolute; left: 10%; right: 10%; bottom: -14%; height: 9%; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.6), transparent 70%); }
 .pres-badge { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; font-size: clamp(4rem, 10vw, 8rem); font-weight: 600; color: var(--accent); background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 30%, transparent), var(--navy) 70%); }
 .pres-infos { position: absolute; left: 58%; right: 6%; top: 0; height: 100%; }
-.pres-info { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.pres-info { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; visibility: hidden; }
 .pres-info h3 { font-size: clamp(1.8rem, 3.6vw, 3rem); margin: 0 0 0.8rem; line-height: 1.1; }
 .pres-sub { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 600; color: var(--accent); }
 .pres-text { margin: 0; color: var(--muted); max-width: 30rem; }

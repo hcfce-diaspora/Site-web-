@@ -64,7 +64,7 @@ export default function Presentation({ slides, label }: { slides: Slide[]; label
         }
         fig.style.transform = `translate3d(${x}vw, ${y}vh, ${z}px) rotateY(${rot}deg)`;
         fig.style.opacity = String(op);
-        fig.style.filter = blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : "none";
+        fig.style.filter = blur > 0.6 ? `blur(${blur.toFixed(1)}px)` : "none";
         fig.style.zIndex = String(100 - Math.round(Math.abs(t) * 10));
         const show = clamp(1 - Math.abs(t) * 2.6); // informations visibles autour du centre
         info.style.opacity = String(show);
@@ -119,7 +119,7 @@ export default function Presentation({ slides, label }: { slides: Slide[]; label
           {slides.map((s, k) => (
             <div key={s.key} className="pres-fig" ref={(el) => { figs.current[k] = el; }} style={{ ["--accent" as string]: s.accent ?? "var(--yellow)" }} aria-hidden="true">
               {s.photo ? (
-                <img src={s.photo} alt="" width="420" height="420" loading="lazy" decoding="async" />
+                <img src={s.photo} srcSet={`${s.photo.replace(".webp", "-400.webp")} 400w, ${s.photo} 800w`} sizes="(max-width: 900px) 52vw, 340px" alt="" width="800" height="800" loading="lazy" decoding="async" />
               ) : (
                 <span className="pres-badge">{s.badge}</span>
               )}

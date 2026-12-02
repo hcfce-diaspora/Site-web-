@@ -25,7 +25,7 @@ export default function Bureau() {
         <ul className="members">
           {BUREAU.map((b, k) => (
             <li className="member reveal" key={b.slug} style={{ transitionDelay: `${(k % 3) * 0.08}s` }}>
-              <img src={b.photo} alt={`Portrait de ${b.nom}`} width="420" height="420" loading="lazy" />
+              <img src={b.photo.replace(".webp", "-400.webp")} alt={`Portrait de ${b.nom}`} width="400" height="400" loading="lazy" />
               <div>
                 <h3>{b.nom}</h3>
                 <p>{b.fonction}</p>
