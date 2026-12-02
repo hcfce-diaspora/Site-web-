@@ -1,0 +1,50 @@
+/**
+ * Contenus du site, en un seul endroit (en attendant l'espace d'administration).
+ * Sources : ancien site du HCFCED (bureau exécutif 2026, départements, agenda), statuts, affiches officielles.
+ */
+
+export type Membre = { slug: string; nom: string; fonction: string; photo: string };
+
+export const BUREAU: Membre[] = [
+  { slug: "ange-sephora-boua", nom: "Ange Sephora Boua", fonction: "Présidente" },
+  { slug: "gylly-jacquet", nom: "Gylly Jacquet", fonction: "Vice-présidente" },
+  { slug: "vanessa-mouandza", nom: "Vanessa Charlène Cherile Mouandza", fonction: "Secrétaire" },
+  { slug: "nebre-chantal", nom: "Nebre Chantal", fonction: "Responsable des partenaires sponsors et des relations internationales" },
+  {
+    slug: "manuela-pokou",
+    nom: "Manuela Pokou",
+    fonction: "1re secrétaire adjointe, responsable du commerce international et des achats groupés, responsable formation et renforcement des capacités",
+  },
+  { slug: "sephora-megard", nom: "Sephora Megard", fonction: "Trésorière adjointe" },
+  { slug: "claudia-pokou", nom: "Claudia Pokou", fonction: "Responsable de la communication" },
+  { slug: "claudia-brooker-loubassa", nom: "Claudia Brooker Loubassa", fonction: "Responsable du bien-être" },
+  { slug: "saly-keita", nom: "Saly Keita", fonction: "Responsable de l'événementiel" },
+].map((m) => ({ ...m, photo: `/img/bureau/${m.slug}.webp` }));
+
+export const AXES = [
+  { titre: "Leadership au féminin", texte: "Faire émerger une nouvelle génération de femmes dirigeantes.", couleur: "var(--magenta)" },
+  { titre: "Réseau & solidarité", texte: "Mettre en commun expériences, compétences et carnets d'adresses.", couleur: "var(--blue-light)" },
+  { titre: "Entrepreneuriat & innovation", texte: "Développer les activités et créer de nouvelles opportunités.", couleur: "var(--green)" },
+  { titre: "Diaspora en action", texte: "Bâtir des ponts économiques entre la France, l'Afrique et le monde.", couleur: "var(--yellow)" },
+];
+
+export const DEPARTEMENTS = [
+  { n: "01", titre: "Entrepreneuriat & développement économique", texte: "Accompagnement, mentorat et création d'opportunités économiques.", couleur: "var(--blue-light)" },
+  { n: "02", titre: "Partenariats & sponsors", texte: "Coopérations avec les institutions, entreprises et réseaux internationaux.", couleur: "var(--green)", responsable: "nebre-chantal" },
+  { n: "03", titre: "Formation & renforcement des capacités", texte: "Ateliers pratiques, partage d'expertise et montée en compétences.", couleur: "var(--magenta)", responsable: "manuela-pokou" },
+  { n: "04", titre: "Culture & événementiel", texte: "Rencontres inspirantes, événements professionnels et rayonnement culturel.", couleur: "var(--yellow)", responsable: "saly-keita" },
+  { n: "05", titre: "Actions sociales & leadership féminin", texte: "Initiatives solidaires et programmes dédiés à l'autonomie des femmes.", couleur: "var(--magenta)" },
+  { n: "06", titre: "Commerce international", texte: "Mise en réseau, achats groupés et ouverture vers de nouveaux marchés.", couleur: "var(--blue-light)", responsable: "manuela-pokou" },
+];
+
+/** Agenda : « debut » et « fin » au format AAAA-MM-JJ ; le statut (à venir, en cours, passé) est calculé automatiquement. */
+export const EVENEMENTS = [
+  { titre: "Journée portes ouvertes", debut: "2026-10-17", fin: "2026-10-17", lieu: "", texte: "Rencontre, présentation des départements et échanges avec les membres, de 14 h à 20 h." },
+  { titre: "Marché de Noël — 3 jours d'exception", debut: "2026-12-04", fin: "2026-12-06", lieu: "Paris Bastille", texte: "Mode, beauté, artisanat, gastronomie, décoration et idées cadeaux." },
+  { titre: "Présentation des vœux", debut: "2027-01-09", fin: "2027-01-09", lieu: "", texte: "Une rencontre conviviale pour lancer ensemble une nouvelle année d'actions." },
+];
+
+export const GALERIE = [
+  { src: "/img/galerie/groupe-1.webp", mini: "/img/galerie/groupe-1-800.webp", legende: "Les membres du HCFCED — Femmes leaders" },
+  { src: "/img/galerie/groupe-2.webp", mini: "/img/galerie/groupe-2-800.webp", legende: "Leadership, engagement, impact" },
+];
