@@ -1,13 +1,12 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { can3D } from "../hooks/use3DCapable";
 import { useScrollProgress } from "../hooks/useScrollProgress";
+import { useReveal } from "../hooks/useReveal";
 
 // La 3D est chargée à part : le texte s'affiche immédiatement, le globe arrive ensuite.
-const Globe = lazy(() => import("../three/Globe"));
-gsap.registerPlugin(ScrollTrigger);
+const loadGlobe = () => import("../three/Globe");
+const Globe = lazy(loadGlobe);
 
 const PILIERS = [
   { n: "01", accent: "var(--blue-light)", titre: "Connecter", texte: "Relier les femmes chefs d'entreprise de la diaspora entre la France, l'Afrique et le monde." },
@@ -15,13 +14,14 @@ const PILIERS = [
   { n: "03", accent: "var(--magenta)", titre: "Valoriser", texte: "Rendre visibles les réussites des femmes entrepreneures et inspirer la génération suivante." },
 ];
 
-/** Effet de carte qui s'incline en 3D sous le pointeur. */
+/** Effet de carte qui s'incline en 3D sous le pointeur (souris uniquement). */
 function Tilt({ children, accent }: { children: React.ReactNode; accent?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const move = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
     const el = ref.current!, r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(0)`;
+    el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
   };
   return (
     <div ref={ref} className="card tilt" style={{ ["--accent" as string]: accent }} onPointerMove={move} onPointerLeave={() => (ref.current!.style.transform = "")}>
@@ -30,7 +30,7 @@ function Tilt({ children, accent }: { children: React.ReactNode; accent?: string
   );
 }
 
-/** Entrée cinématographique : une seule fois par visite, jamais si les animations sont réduites. */
+/** Entrée animée : une seule fois par visite, jamais si les animations sont réduites. */
 function shouldPlayIntro() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   try {
@@ -42,48 +42,27 @@ function shouldPlayIntro() {
   return true;
 }
 
-function Intro({ onDone }: { onDone: () => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const tl = gsap.timeline({ onComplete: onDone });
-    tl.from(".intro-logo", { scale: 0.7, opacity: 0, rotateX: 25, duration: 1, ease: "power3.out" })
-      .from(".intro-line", { scaleX: 0, duration: 0.7, ease: "power2.inOut" }, "-=0.3")
-      .from(".intro-tag", { opacity: 0, y: 10, duration: 0.5 }, "-=0.2")
-      .to(ref.current, { opacity: 0, duration: 0.8, delay: 0.5, ease: "power2.in" });
-    return () => {
-      tl.kill();
-    };
-  }, [onDone]);
-  return (
-    <div ref={ref} className="intro" aria-hidden="true">
-      <img className="intro-logo" src="/logo-hcfce.webp" alt="" width="510" height="414" />
-      <div className="intro-line" />
-      <p className="intro-tag">La force d'un réseau, l'audace des femmes</p>
-    </div>
-  );
-}
-
 export default function Home() {
   const [with3D] = useState(can3D);
   const [intro, setIntro] = useState(shouldPlayIntro);
   const root = useRef<HTMLDivElement>(null);
   useScrollProgress();
+  useReveal(root);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      gsap.from(".hero > *", { y: 30, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out", delay: intro ? 2.6 : 0.2 });
-      gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) =>
-        gsap.from(el, { y: 50, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } }),
-      );
-    }, root);
-    return () => ctx.revert();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (!intro) return;
+    const t = setTimeout(() => setIntro(false), 1700); // durée de l'animation CSS .intro
+    return () => clearTimeout(t);
+  }, [intro]);
 
   return (
-    <div ref={root}>
-      {intro && <Intro onDone={() => setIntro(false)} />}
+    <div ref={root} className={intro ? "home with-intro" : "home"}>
+      {intro && (
+        <div className="intro" aria-hidden="true">
+          <img className="intro-logo" src="/logo-hcfce.webp" alt="" width="510" height="414" fetchPriority="high" />
+          <div className="intro-line" />
+        </div>
+      )}
       <div className="scene" aria-hidden="true">
         {with3D ? (
           <Suspense fallback={<div className="orb" />}>
@@ -115,8 +94,8 @@ export default function Home() {
       <section className="section">
         <h2 className="reveal">Nos trois piliers</h2>
         <div className="grid3">
-          {PILIERS.map((p) => (
-            <div className="reveal" key={p.n}>
+          {PILIERS.map((p, i) => (
+            <div className="reveal" style={{ transitionDelay: `${i * 0.1}s` }} key={p.n}>
               <Tilt accent={p.accent}>
                 <span className="num">{p.n}</span>
                 <h3>{p.titre}</h3>

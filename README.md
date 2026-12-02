@@ -7,8 +7,9 @@ Site du **Haut Conseil des Femmes Cheffes d'Entreprise de la Diaspora**.
 | Rôle | Outil |
 |---|---|
 | Pages du site | React + TypeScript, assemblé par Vite |
-| 3D | Three.js avec React Three Fiber et drei |
-| Animations au défilement | GSAP |
+| 3D | Three.js, utilisé directement (seules les parties nécessaires sont chargées) |
+| Animations au défilement | CSS + IntersectionObserver du navigateur (aucune bibliothèque) |
+| Police | Poppins, hébergée sur le site (@fontsource) |
 | Données, connexion, fichiers | Supabase (région Union européenne) |
 | Hébergement | Vercel (déploiement automatique à chaque modification de la branche `main`) |
 
@@ -52,6 +53,14 @@ La clé `service_role` ne doit **jamais** être ajoutée ici : elle contourne to
 - Tout le texte est du vrai texte HTML, lisible par Google et les lecteurs d'écran.
 - La 3D est désactivée automatiquement si la personne a demandé moins d'animations, si l'appareil a peu de mémoire ou si WebGL est absent : un fond statique la remplace.
 - La 3D est chargée après le texte, pour que la page s'affiche vite.
+- Les lueurs sont faites avec des textures légères plutôt qu'avec des effets de post-traitement, pour rester fluide sur mobile.
+
+## Performance (taille compressée)
+
+| Fichier | Rôle | Taille |
+|---|---|---|
+| index.js | pages, navigation | ≈ 87 Ko |
+| Globe.js | scène 3D, chargée après le texte | ≈ 180 Ko |
 
 ## Sécurité
 
