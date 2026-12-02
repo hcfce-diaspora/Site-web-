@@ -56,7 +56,7 @@ function Intro({ onDone }: { onDone: () => void }) {
   }, [onDone]);
   return (
     <div ref={ref} className="intro" aria-hidden="true">
-      <img className="intro-logo" src="/logo-hcfce.webp" alt="" width="535" height="441" />
+      <img className="intro-logo" src="/logo-hcfce.webp" alt="" width="510" height="414" />
       <div className="intro-line" />
       <p className="intro-tag">La force d'un réseau, l'audace des femmes</p>
     </div>

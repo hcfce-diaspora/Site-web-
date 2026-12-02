@@ -18,11 +18,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <a className="skip" href="#contenu">Aller au contenu</a>
       <header className="header">
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
-          <img className="brand-logo" src="/logo-hcfce-sm.webp" alt="Logo hcfce" width="134" height="110" />
-          <span className="brand-text">
-            <span className="brand-mark">{SITE.sigle}</span>
-            <span className="brand-sub">{SITE.nom}</span>
-          </span>
+          <img className="brand-logo" src="/logo-hcfce-sm.webp" alt={SITE.nom} width="255" height="207" />
         </Link>
         <button className="burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           <span className="sr">Menu</span>☰
@@ -37,8 +33,8 @@ export default function Layout({ children }: { children: ReactNode }) {
       <main id="contenu">{children}</main>
       <footer className="footer">
         <div>
-          <img className="footer-logo" src="/logo-hcfce-sm.webp" alt="Logo hcfce" width="134" height="110" loading="lazy" />
-          <p><strong>{SITE.sigle}</strong> — {SITE.devise}.</p>
+          <img className="footer-logo" src="/logo-hcfce-sm.webp" alt={SITE.nom} width="255" height="207" loading="lazy" />
+          <p>{SITE.devise}.</p>
           <address>
             {SITE.siege.rue}, {SITE.siege.ville}
             <br />
