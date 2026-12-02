@@ -19,6 +19,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <header className="header">
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
           <img className="brand-logo" src="/logo-hcfce-sm.webp" alt={SITE.nom} width="255" height="207" />
+          <span className="brand-slogan">« {SITE.slogan} »</span>
         </Link>
         <button className="burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           <span className="sr">Menu</span>☰

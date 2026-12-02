@@ -9,6 +9,8 @@ export const SITE = {
   // Dénomination exacte telle qu'enregistrée (à reprendre à l'identique dans les documents légaux).
   denominationOfficielle: "Haut Conseil des Femmes Chefs d'Entreprise de la Diasporas (HCFCED)",
   devise: "La force d'un réseau, l'audace des femmes",
+  // Slogan de la Vitrine collective 2027, affiché à côté du logo.
+  slogan: "Ensemble, faisons rayonner l'entrepreneuriat féminin de la diaspora",
   objet: "Promouvoir l'entrepreneuriat féminin",
   formeJuridique: "Association déclarée (loi du 1er juillet 1901)",
   rna: "W932013808",
