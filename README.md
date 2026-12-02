@@ -1,0 +1,58 @@
+# Site web du HCFCED
+
+Site du **Haut Conseil des Femmes Cheffes d'Entreprise de la Diaspora**.
+
+## Technologies
+
+| Rôle | Outil |
+|---|---|
+| Pages du site | React + TypeScript, assemblé par Vite |
+| 3D | Three.js avec React Three Fiber et drei |
+| Animations au défilement | GSAP |
+| Données, connexion, fichiers | Supabase (région Union européenne) |
+| Hébergement | Vercel (déploiement automatique à chaque modification de la branche `main`) |
+
+## Organisation des dossiers
+
+```
+src/
+  pages/        une page du site par fichier (Home = accueil)
+  components/   éléments communs (en-tête, pied de page)
+  three/        la scène 3D (globe, arcs, villes)
+  hooks/        petites fonctions réutilisables (défilement, détection 3D)
+  lib/          connexion à Supabase
+public/         fichiers servis tels quels (icône, robots.txt)
+vercel.json     règles de sécurité HTTP et redirections
+```
+
+## Lancer le site sur un ordinateur
+
+Prérequis : Node.js 20 ou plus.
+
+```bash
+npm install          # installe les outils
+cp .env.example .env.local   # puis remplir les deux valeurs Supabase
+npm run dev          # ouvre le site sur http://localhost:5173
+npm run build        # prépare la version de production dans dist/
+```
+
+## Variables d'environnement
+
+À renseigner dans **Vercel → Project → Settings → Environment Variables** (et dans `.env.local` en local) :
+
+| Nom | Où la trouver |
+|---|---|
+| `VITE_SUPABASE_URL` | Supabase → Project Settings → API → Project URL |
+| `VITE_SUPABASE_ANON_KEY` | Supabase → Project Settings → API → clé `anon` (publique) |
+
+La clé `service_role` ne doit **jamais** être ajoutée ici : elle contourne toutes les règles de sécurité.
+
+## 3D et accessibilité
+
+- Tout le texte est du vrai texte HTML, lisible par Google et les lecteurs d'écran.
+- La 3D est désactivée automatiquement si la personne a demandé moins d'animations, si l'appareil a peu de mémoire ou si WebGL est absent : un fond statique la remplace.
+- La 3D est chargée après le texte, pour que la page s'affiche vite.
+
+## Sécurité
+
+Voir [SECURITY.md](SECURITY.md).

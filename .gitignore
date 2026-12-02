@@ -1,0 +1,9 @@
+node_modules
+dist
+# Secrets : ne jamais publier
+.env
+.env.*
+!.env.example
+.vercel
+*.log
+.DS_Store
