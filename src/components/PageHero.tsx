@@ -11,7 +11,10 @@ export default function PageHero({ eyebrow, title, children, image }: { eyebrow:
       </div>
       {image && (
         <figure className="panorama">
-          <img src={image} alt="Les membres du HCFCED" fetchPriority="high" />
+          <img className="entier" src={image} alt="Les membres du HCFCED" fetchPriority="high" />
+          {/* Mobile : la photo coupée en deux moitiés empilées, pour que chaque visage reste bien visible */}
+          <img className="moitie m-g" src={image} alt="" aria-hidden="true" />
+          <img className="moitie m-d" src={image} alt="" aria-hidden="true" />
         </figure>
       )}
     </section>

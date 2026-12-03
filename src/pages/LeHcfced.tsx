@@ -7,7 +7,7 @@ import { SITE } from "../lib/site";
 export default function LeHcfced() {
   return (
     <>
-      <PageHero eyebrow="Qui sommes-nous ?" title="Ensemble, allons plus loin." image="/img/galerie/groupe-1.webp" />
+      <PageHero eyebrow="Qui sommes-nous ?" title="Ensemble, allons plus loin." image="/img/groupe-qui-sommes-nous.webp" />
 
       <section className="section split">
         <div className="reveal">
