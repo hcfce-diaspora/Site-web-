@@ -4,7 +4,8 @@ import { useReveal } from "../hooks/useReveal";
 import { useAnnuaire, useBureau, useEvenements } from "../lib/data";
 import Partners from "../components/Partners";
 import { FicheCarte } from "../components/Annuaire";
-import { MOT_PRESIDENTE } from "../lib/content";
+import { ACTIVITES, MOT_PRESIDENTE } from "../lib/content";
+import Icone from "../components/Icone";
 import { SITE } from "../lib/site";
 
 const ICONES = {
@@ -101,7 +102,7 @@ function HeroImmersif() {
           <p className="lead">Le réseau des femmes chefs d'entreprise de France, d'Afrique et de la diaspora.</p>
           <div className="actions">
             <Link to="/adherer" className="btn btn-plein">Rejoindre le réseau</Link>
-            <Link to="/le-hcfced" className="btn btn-ghost">Découvrir le HCFCED</Link>
+            <Link to="/a-propos" className="btn btn-ghost">Découvrir le HCFCED</Link>
           </div>
         </div>
         <span className="hi-hint" aria-hidden="true">Défiler</span>
@@ -121,6 +122,20 @@ export default function Home() {
   return (
     <div ref={root} className="home">
       <HeroImmersif />
+
+      <section className="chiffres" aria-label="Chiffres clés">
+        {[
+          ["2025", "Création"],
+          ["9", "Dirigeantes au bureau"],
+          ["6", "Départements"],
+          ["10 €", "Cotisation par mois"],
+        ].map(([n, l], i) => (
+          <div className="chiffre reveal" key={l} style={{ transitionDelay: `${i * 0.06}s` }}>
+            <strong>{n}</strong>
+            <span>{l}</span>
+          </div>
+        ))}
+      </section>
 
       <section className="section mission">
         <div className="mission-head">
@@ -160,10 +175,30 @@ export default function Home() {
       <section className="section">
         <div className="section-head">
           <div>
+            <p className="eyebrow reveal">Nos activités</p>
+            <h2 className="reveal">Ce que nous faisons</h2>
+          </div>
+          <Link to="/activites" className="btn btn-ghost reveal">Toutes nos activités</Link>
+        </div>
+        <ul className="activites-ligne">
+          {ACTIVITES.map((a, i) => (
+            <li className="reveal" key={a.cle} style={{ transitionDelay: `${i * 0.05}s` }}>
+              <span className="pilier-icone">
+                <Icone nom={a.cle} />
+              </span>
+              <strong>{a.titre}</strong>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div>
             <p className="eyebrow reveal">Le bureau</p>
             <h2 className="reveal">Des femmes qui portent le réseau</h2>
           </div>
-          <Link to="/membres" className="btn btn-ghost reveal">Voir le bureau et les membres</Link>
+          <Link to="/a-propos#bureau" className="btn btn-ghost reveal">Voir tout le bureau</Link>
         </div>
         <ul className="annuaire-grille">
           {ANNUAIRE.filter((m) => m.fonction).slice(1, 5).map((m, i) => (

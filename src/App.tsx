@@ -8,7 +8,8 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import Head from "./components/Head";
 
 // Les pages intérieures sont chargées à la demande : l'accueil reste léger.
-const LeHcfced = lazyPage(() => import("./pages/LeHcfced"));
+const APropos = lazyPage(() => import("./pages/APropos"));
+const Activites = lazyPage(() => import("./pages/Activites"));
 const Membres = lazyPage(() => import("./pages/Membres"));
 const Departements = lazyPage(() => import("./pages/Departements"));
 const Evenements = lazyPage(() => import("./pages/Evenements"));
@@ -36,12 +37,24 @@ function useRevealRef() {
 }
 
 export default function App() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   // Accolades obligatoires : dans les navigateurs récents, scrollTo renvoie une promesse,
   // que React prendrait pour une fonction de nettoyage (cause du blocage au changement de page).
+  // Avec une ancre de section (#bureau), on descend jusqu'à elle une fois la page affichée.
   useEffect(() => {
+    if (hash && pathname !== "/membres") {
+      let n = 0;
+      const t = window.setInterval(() => {
+        const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (el || ++n > 20) {
+          window.clearInterval(t);
+          el?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 100);
+      return () => window.clearInterval(t);
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
   useEffect(() => {
     prefetchPages();
   }, []);
@@ -53,8 +66,10 @@ export default function App() {
       <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/le-hcfced" element={page(<LeHcfced />)} />
-          <Route path="/bureau" element={<Navigate to="/membres" replace />} />
+          <Route path="/a-propos" element={page(<APropos />)} />
+          <Route path="/le-hcfced" element={<Navigate to="/a-propos" replace />} />
+          <Route path="/activites" element={page(<Activites />)} />
+          <Route path="/bureau" element={<Navigate to="/a-propos#bureau" replace />} />
           <Route path="/membres" element={page(<Membres />)} />
           <Route path="/departements" element={page(<Departements />)} />
           <Route path="/evenements" element={page(<Evenements />)} />

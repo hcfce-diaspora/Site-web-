@@ -101,3 +101,20 @@ export const ANNUAIRE: FicheMembre[] = BUREAU.map((b) => ({
 /** Partenaires : remplacer les emplacements par les vrais logos dès réception. */
 export type Partenaire = { nom: string; logo?: string; site?: string; categorie: "sponsor" | "institutionnel" | "media" | "partenaire" };
 export const PARTENAIRES: Partenaire[] = [];
+
+/** Nos activités (inspirées des départements et des statuts) : une ligne chacune. */
+export const ACTIVITES = [
+  { cle: "formation", titre: "Ateliers et formations", texte: "Gestion, finance, numérique, prise de parole." },
+  { cle: "mentorat", titre: "Mentorat", texte: "Une dirigeante expérimentée vous accompagne." },
+  { cle: "reseau", titre: "Rencontres et réseautage", texte: "Afterworks, dîners, échanges entre membres." },
+  { cle: "projets", titre: "Appui aux projets", texte: "Conseils pour créer, financer et développer." },
+  { cle: "international", titre: "Commerce international", texte: "Missions d'affaires et achats groupés." },
+  { cle: "visibilite", titre: "Visibilité", texte: "Salons, annuaire et réseaux sociaux du HCFCED." },
+] as const;
+
+/** Repères de l'histoire de l'association (sources : déclaration en préfecture, Journal officiel). */
+export const HISTOIRE = [
+  { date: "19 septembre 2025", titre: "Naissance de l'association", texte: "Déclaration du HCFCED, association loi 1901." },
+  { date: "23 septembre 2025", titre: "Publication officielle", texte: "Parution au Journal officiel." },
+  { date: "2026", titre: "Le bureau exécutif", texte: "Neuf dirigeantes et six départements au service des membres." },
+];

@@ -59,7 +59,12 @@
   "redirects": [
     {
       "source": "/bureau",
-      "destination": "/membres",
+      "destination": "/a-propos#bureau",
+      "permanent": true
+    },
+    {
+      "source": "/le-hcfced",
+      "destination": "/a-propos",
       "permanent": true
     }
   ]

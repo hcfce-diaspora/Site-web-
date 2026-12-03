@@ -1,5 +1,5 @@
 import { SITE } from "./site";
-import { ANNUAIRE, BUREAU, EVENEMENTS, FAQ } from "./content";
+import { ACTIVITES, ANNUAIRE, BUREAU, EVENEMENTS, FAQ } from "./content";
 
 /**
  * Référencement de chaque page : titre (≤ 60 caractères), description (≤ 155 caractères),
@@ -45,7 +45,7 @@ export const PAGES: PageSeo[] = [
     jsonld: [ORGANISATION, WEBSITE],
   },
   {
-    path: "/le-hcfced",
+    path: "/a-propos",
     breadcrumb: "Qui sommes-nous",
     title: "Qui sommes-nous ? Réseau de femmes entrepreneures | HCFCED",
     description: "Découvrez le HCFCED : association de femmes chefs d'entreprise de la diaspora qui connecte, accompagne et valorise l'entrepreneuriat féminin.",
@@ -53,30 +53,45 @@ export const PAGES: PageSeo[] = [
     jsonld: [{ "@context": "https://schema.org", "@type": "AboutPage", about: { "@id": ORG_ID } }],
   },
   {
-    path: "/membres",
-    breadcrumb: "Bureau et membres",
-    title: "Bureau et membres : les femmes entrepreneures du HCFCED",
-    description: "Le bureau exécutif 2026, présidé par Ange Sephora Boua, et l'annuaire des membres du HCFCED : entreprises, activités et savoir-faire.",
+    path: "/activites",
+    breadcrumb: "Nos activités",
+    title: "Nos activités : formations, mentorat, réseautage | HCFCED",
+    description: "Ateliers et formations, mentorat, rencontres, appui aux projets, commerce international : les activités du HCFCED pour les femmes chefs d'entreprise.",
     jsonld: [
       {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        name: "Bureau et membres du HCFCED",
-        itemListElement: ANNUAIRE.map((m, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          url: abs(`/membres#${m.slug}`),
-          item: {
-            "@type": "Person",
-            name: m.nom,
-            ...(m.fonction ? { jobTitle: `${m.fonction} du HCFCED` } : {}),
-            memberOf: { "@id": ORG_ID },
-            ...(m.entreprise ? { worksFor: { "@type": "Organization", name: m.entreprise, ...(m.site ? { url: m.site } : {}) } } : {}),
-          },
-        })),
+        name: "Activités du HCFCED",
+        itemListElement: ACTIVITES.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.titre, description: a.texte })),
       },
     ],
   },
+  {
+    path: "/membres",
+    breadcrumb: "Annuaire",
+    title: "Annuaire des membres : entreprises de femmes de la diaspora | HCFCED",
+    description: "L'annuaire des entreprises des membres du HCFCED : savoir-faire, services et contacts professionnels de femmes chefs d'entreprise.",
+    jsonld: ANNUAIRE.some((m) => !m.fonction)
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "Annuaire des membres du HCFCED",
+            itemListElement: ANNUAIRE.filter((m) => !m.fonction).map((m, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: {
+                "@type": "Person",
+                name: m.nom,
+                memberOf: { "@id": ORG_ID },
+                ...(m.entreprise ? { worksFor: { "@type": "Organization", name: m.entreprise, ...(m.site ? { url: m.site } : {}) } } : {}),
+              },
+            })),
+          },
+        ]
+      : [],
+  },
+
   {
     path: "/departements",
     breadcrumb: "Départements",

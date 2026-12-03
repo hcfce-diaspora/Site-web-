@@ -4,14 +4,25 @@ import { SITE } from "../lib/site";
 import { SocialIcon } from "./SocialIcon";
 import JoinTransition from "./JoinTransition";
 
-const NAV = [
-  ["/le-hcfced", "Le HCFCED"],
-  ["/membres", "Membres"],
-  ["/departements", "Départements"],
-  ["/evenements", "Événements"],
-  ["/galerie", "Galerie"],
-  ["/contact", "Contact"],
+/** Menu principal ; « À propos » regroupe tout ce qui présente l'association (comme sur les sites de réseaux comparables). */
+const NAV: { to: string; label: string; sous?: [string, string][] }[] = [
+  {
+    to: "/a-propos",
+    label: "À propos",
+    sous: [
+      ["/a-propos", "Qui sommes-nous"],
+      ["/a-propos#bureau", "Le bureau"],
+      ["/departements", "Les départements"],
+      ["/partenaires", "Nos partenaires"],
+    ],
+  },
+  { to: "/activites", label: "Nos activités" },
+  { to: "/evenements", label: "Événements" },
+  { to: "/membres", label: "Annuaire" },
+  { to: "/galerie", label: "Galerie" },
+  { to: "/contact", label: "Contact" },
 ];
+const A_PROPOS = ["/a-propos", "/departements", "/partenaires"];
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -41,11 +52,29 @@ export default function Layout({ children }: { children: ReactNode }) {
           <span />
         </button>
         <nav id="menu" className={open ? "nav open" : "nav"} aria-label="Navigation principale">
-          {NAV.map(([to, label], i) => (
-            <NavLink key={to} to={to} style={{ ["--d" as string]: `${0.05 + i * 0.05}s` }}>
-              {label}
-            </NavLink>
-          ))}
+          {NAV.map((n, i) =>
+            n.sous ? (
+              <div className="nav-groupe" key={n.to} style={{ ["--d" as string]: `${0.05 + i * 0.05}s` }}>
+                <NavLink to={n.to} className={A_PROPOS.includes(pathname) ? "active" : ""} aria-haspopup="true">
+                  {n.label}
+                  <svg className="chevron" viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="m3 4.5 3 3 3-3" />
+                  </svg>
+                </NavLink>
+                <div className="sous-menu">
+                  {n.sous.map(([to, label]) => (
+                    <Link key={to} to={to}>
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <NavLink key={n.to} to={n.to} style={{ ["--d" as string]: `${0.05 + i * 0.05}s` }}>
+                {n.label}
+              </NavLink>
+            ),
+          )}
           <NavLink to="/adherer" className="btn btn-gold" style={{ ["--d" as string]: "0.4s" }}>Adhérer</NavLink>
           <div className="nav-socials">
             {SITE.reseaux.map((r) => (
@@ -73,19 +102,20 @@ export default function Layout({ children }: { children: ReactNode }) {
               ))}
             </div>
           </div>
-          <nav className="footer-col" aria-label="Le réseau">
-            <h2>Le réseau</h2>
-            <Link to="/le-hcfced">Le HCFCED</Link>
-            <Link to="/membres">Bureau et membres</Link>
-            <Link to="/departements">Départements</Link>
-            <Link to="/partenaires">Partenaires</Link>
+          <nav className="footer-col" aria-label="L'association">
+            <h2>L'association</h2>
+            <Link to="/a-propos">Qui sommes-nous</Link>
+            <Link to="/a-propos#bureau">Le bureau</Link>
+            <Link to="/departements">Les départements</Link>
+            <Link to="/partenaires">Nos partenaires</Link>
           </nav>
           <nav className="footer-col" aria-label="Agir">
             <h2>Agir</h2>
+            <Link to="/activites">Nos activités</Link>
             <Link to="/evenements">Événements</Link>
+            <Link to="/membres">Annuaire</Link>
             <Link to="/galerie">Galerie</Link>
             <Link to="/adherer">Adhérer</Link>
-            <Link to="/contact">Contact</Link>
           </nav>
           <div className="footer-col">
             <h2>Nous joindre</h2>

@@ -23,7 +23,7 @@ export default function Membres() {
   const ouvrir = (slug: string) => navigate(`/membres#${slug}`);
   const fermer = () => ouverte && navigate("/membres", { replace: true });
 
-  const secteurs = useMemo(() => [...new Set(ANNUAIRE.map((m) => m.secteur).filter(Boolean))].sort(), [ANNUAIRE]);
+  const secteurs = useMemo(() => [...new Set(ANNUAIRE.filter((m) => !m.fonction).map((m) => m.secteur).filter(Boolean))].sort(), [ANNUAIRE]);
   const liste = ANNUAIRE.filter((m) => {
     if (secteur && m.secteur !== secteur) return false;
     if (!q) return true;
@@ -31,14 +31,13 @@ export default function Membres() {
     return norm(q).split(/\s+/).every((w) => t.includes(w));
   });
 
-  // Une seule liste : les membres du bureau (avec une fonction) d'abord, puis les autres membres.
-  const bureau = liste.filter((m) => m.fonction);
+  // L'annuaire liste les membres ; le bureau est présenté dans « À propos » (sa fiche reste accessible par lien).
   const membres = liste.filter((m) => !m.fonction);
 
   return (
     <>
-      <PageHero eyebrow="Bureau et membres" title="Les femmes du réseau">
-        Le bureau exécutif et les entrepreneures membres, avec leurs entreprises.
+      <PageHero eyebrow="Annuaire" title="Les entreprises de nos membres">
+        Trouvez une entrepreneure, un savoir-faire, un service.
       </PageHero>
 
       <section className="section">
@@ -58,26 +57,12 @@ export default function Membres() {
             </div>
           )}
           <p className="muted annuaire-compte" aria-live="polite">
-            {liste.length} membre{liste.length > 1 ? "s" : ""}
+            {membres.length} membre{membres.length > 1 ? "s" : ""}
           </p>
         </div>
 
-        {liste.length === 0 && <p className="muted center-text">Aucune membre ne correspond à cette recherche.</p>}
+        {q && membres.length === 0 && <p className="muted center-text">Aucune membre ne correspond à cette recherche.</p>}
 
-        {bureau.length > 0 && (
-          <>
-            <h2 className="groupe-titre reveal" id="bureau">Le bureau exécutif 2026</h2>
-            <ul className="annuaire-grille">
-              {bureau.map((m, i) => (
-                <li className="reveal" key={m.slug} id={m.slug} style={{ transitionDelay: `${(i % 4) * 0.06}s` }}>
-                  <FicheCarte m={m} onOpen={() => ouvrir(m.slug)} />
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-
-        {(membres.length > 0 || !q) && <h2 className="groupe-titre reveal">Les membres</h2>}
         {membres.length > 0 ? (
           <ul className="annuaire-grille">
             {membres.map((m, i) => (
@@ -87,7 +72,12 @@ export default function Membres() {
             ))}
           </ul>
         ) : (
-          !q && <p className="muted reveal">Les fiches des membres seront publiées ici, avec leur accord.</p>
+          !q && (
+            <p className="muted reveal">
+              Les fiches des membres seront publiées ici, avec leur accord. Le bureau est présenté dans{" "}
+              <Link to="/a-propos#bureau">À propos</Link>.
+            </p>
+          )
         )}
       </section>
 
