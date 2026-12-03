@@ -142,9 +142,14 @@ export default function Home() {
         <div className="mission-head">
           <h2 className="reveal">Notre mission</h2>
         </div>
-        <div className="grid3">
+        <div className="grid3 piliers">
           {PILIERS.map((p, i) => (
-            <article className="card pilier reveal" style={{ transitionDelay: `${i * 0.1}s` }} key={p.titre}>
+            <article
+              className="pilier reveal"
+              style={{ transitionDelay: `${i * 0.12}s`, ["--ac" as string]: ["var(--green)", "var(--magenta)", "#d9a800"][i], ["--i" as string]: i }}
+              key={p.titre}
+            >
+              <span className="pilier-etape" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               <span className="pilier-icone">{p.icone}</span>
               <h3>{p.titre}</h3>
               <p>{p.texte}</p>

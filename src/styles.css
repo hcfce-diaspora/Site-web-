@@ -723,7 +723,7 @@ h1 em { font-style: italic; }
 .chiffre { text-align: center; padding: 1.2rem 0.5rem; border-right: 1px solid var(--line); }
 .chiffre:last-child { border-right: 0; }
 .chiffre strong { display: block; font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 600; line-height: 1; color: var(--magenta); }
-.chiffre span { display: block; margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted); }
+.chiffre > span { display: block; margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted); }
 @media (max-width: 700px) {
   .chiffres { grid-template-columns: 1fr 1fr; }
   .chiffre:nth-child(2) { border-right: 0; }
@@ -859,3 +859,43 @@ h1 em { font-style: italic; }
 .lightbox .next { right: -22px; }
 .lightbox img { max-height: 86vh; object-fit: contain; }
 button.btn { font: inherit; font-weight: 600; cursor: pointer; }
+
+/* Notre mission : plus compact, un parcours 01 → 02 → 03 relié par un fil,
+   icônes qui se dessinent à l'apparition, survol coloré (effets discrets) */
+.mission-head { margin-bottom: 1.4rem; }
+.mission-head h2 { font-size: clamp(2rem, 3.4vw, 2.7rem); margin-bottom: 0.2rem; }
+.mission-head h2::after { width: 48px; margin-top: 0.7rem; }
+.piliers { position: relative; gap: 1.2rem; max-width: 64rem; margin: 0 auto; }
+/* le fil qui relie les trois piliers, derrière les icônes */
+.piliers::before { content: ""; position: absolute; z-index: 0; top: 58px; left: 16%; right: 16%; height: 2px; background: repeating-linear-gradient(90deg, var(--grey) 0 6px, transparent 6px 12px); opacity: 0.6; }
+.pilier { position: relative; z-index: 1; text-align: center; padding: 1.4rem 1.2rem 1.5rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(43, 43, 46, 0.06); overflow: hidden; transition: transform 0.35s cubic-bezier(.2,.7,.2,1), box-shadow 0.35s, border-color 0.35s; }
+/* liseré coloré qui se remplit au survol */
+.pilier::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--ac); transform: scaleX(0.18); transform-origin: left; transition: transform 0.5s cubic-bezier(.2,.7,.2,1); }
+.pilier:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(43, 43, 46, 0.1); border-color: color-mix(in srgb, var(--ac) 40%, transparent); }
+.pilier:hover::after { transform: scaleX(1); }
+.pilier-etape { position: absolute; top: 0.8rem; right: 1rem; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; line-height: 1; color: var(--ac); opacity: 0.35; transition: opacity 0.3s; }
+.pilier:hover .pilier-etape { opacity: 0.9; }
+.pilier .pilier-icone { position: relative; width: 58px; height: 58px; margin-bottom: 0.8rem; background: var(--surface); color: var(--ac); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 35%, transparent), 0 0 0 7px var(--surface); transition: background 0.35s, color 0.35s; }
+.pilier .pilier-icone svg { width: 28px; height: 28px; }
+.pilier:hover .pilier-icone { background: var(--ac); color: #fff; }
+/* halo qui « respire » une fois à l'apparition */
+.pilier .pilier-icone::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--ac); opacity: 0; }
+.pilier.reveal.in .pilier-icone::after { animation: halo 1.6s ease-out calc(var(--i) * 0.25s + 0.3s) 1; }
+@keyframes halo { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.7); } }
+/* l'icône se dessine trait par trait */
+.pilier .pilier-icone svg * { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.pilier.reveal .pilier-icone svg * { stroke-dashoffset: 100; }
+.pilier.reveal.in .pilier-icone svg * { animation: trace 1.4s ease-out calc(var(--i) * 0.25s + 0.2s) forwards; }
+@keyframes trace { to { stroke-dashoffset: 0; } }
+.pilier h3 { font-size: 1.12rem; margin: 0 0 0.3rem; }
+.pilier h3::after { content: ""; display: block; width: 0; height: 2px; margin: 0.35rem auto 0; background: var(--ac); transition: width 0.35s; }
+.pilier:hover h3::after { width: 28px; }
+.pilier p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+@media (max-width: 900px) {
+  .piliers::before { top: 2.2rem; bottom: 2.2rem; left: 50%; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--grey) 0 6px, transparent 6px 12px); }
+  .pilier { padding: 1.2rem 1rem 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pilier.reveal .pilier-icone svg * { stroke-dashoffset: 0; animation: none; }
+  .pilier.reveal.in .pilier-icone::after { animation: none; }
+}
