@@ -4,6 +4,7 @@ import { useReveal } from "../hooks/useReveal";
 import { useActivites, useActualites, useAnnuaire, useBureau, useEvenements, useReglages } from "../lib/data";
 import ActuCarte from "../components/ActuCarte";
 import Compteur from "../components/Compteur";
+import EventCarte from "../components/EventCarte";
 import Partners from "../components/Partners";
 import { FicheCarte } from "../components/Annuaire";
 import Icone from "../components/Icone";
@@ -210,26 +211,28 @@ export default function Home() {
       </section>
 
       <section className="section">
-        <div className="panel reveal">
-          <p className="eyebrow">Agenda</p>
-          <h2>Les prochains événements</h2>
-          {(() => {
-            const today = new Date().toISOString().slice(0, 10);
-            const next = EVENEMENTS.filter((e) => e.fin >= today).sort((a, b) => a.debut.localeCompare(b.debut))[0];
-            return next ? (
-              <p className="lead">
-                <strong className="next-date">
-                  {new Date(`${next.debut}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
-                </strong>{" "}
-                — {next.titre}
-                {next.lieu && `, ${next.lieu}`}. {next.texte}
-              </p>
-            ) : (
-              <p className="lead">Les prochaines dates seront annoncées ici.</p>
-            );
-          })()}
-          <Link to="/evenements" className="btn btn-ghost">Voir l'agenda</Link>
+        <div className="section-head">
+          <div>
+            <p className="eyebrow reveal">Agenda</p>
+            <h2 className="reveal">Les prochains événements</h2>
+          </div>
+          <Link to="/evenements" className="btn btn-ghost reveal">Tout l'agenda</Link>
         </div>
+        {(() => {
+          const today = new Date().toISOString().slice(0, 10);
+          const prochains = EVENEMENTS.filter((e) => e.fin >= today).sort((a, b) => a.debut.localeCompare(b.debut)).slice(0, 3);
+          return prochains.length ? (
+            <div className="ev-grille">
+              {prochains.map((e, i) => (
+                <div className="reveal" key={e.slug} style={{ transitionDelay: `${i * 0.08}s` }}>
+                  <EventCarte e={e} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="muted reveal">Les prochaines dates seront annoncées ici.</p>
+          );
+        })()}
       </section>
 
       <section className="section">

@@ -60,10 +60,25 @@ export const DEPARTEMENTS: Departement[] = [
 ];
 
 /** Agenda : « debut » et « fin » au format AAAA-MM-JJ ; le statut (à venir, en cours, passé) est calculé automatiquement. */
-export const EVENEMENTS = [
-  { titre: "Journée portes ouvertes", debut: "2026-10-17", fin: "2026-10-17", lieu: "", texte: "Rencontre, présentation des départements et échanges avec les membres, de 14 h à 20 h." },
-  { titre: "Marché de Noël — 3 jours d'exception", debut: "2026-12-04", fin: "2026-12-06", lieu: "Paris Bastille", texte: "Mode, beauté, artisanat, gastronomie, décoration et idées cadeaux." },
-  { titre: "Présentation des vœux", debut: "2027-01-09", fin: "2027-01-09", lieu: "", texte: "Une rencontre conviviale pour lancer ensemble une nouvelle année d'actions." },
+export type Evenement = {
+  slug: string;
+  titre: string;
+  debut: string;
+  fin: string;
+  lieu: string;
+  texte: string; // résumé (cartes)
+  contenu?: string; // description complète (page détail)
+  horaires?: string;
+  adresse?: string;
+  tarif?: string;
+  inscription?: string; // lien d'inscription ou de billetterie
+  image?: string;
+  photos: string[]; // photos de l'événement (après coup)
+};
+export const EVENEMENTS: Evenement[] = [
+  { slug: "journee-portes-ouvertes-2026", titre: "Journée portes ouvertes", debut: "2026-10-17", fin: "2026-10-17", lieu: "", horaires: "14 h – 20 h", texte: "Rencontre, présentation des départements et échanges avec les membres.", photos: [] },
+  { slug: "marche-de-noel-2026", titre: "Marché de Noël — 3 jours d'exception", debut: "2026-12-04", fin: "2026-12-06", lieu: "Paris Bastille", texte: "Mode, beauté, artisanat, gastronomie, décoration et idées cadeaux.", photos: [] },
+  { slug: "presentation-des-voeux-2027", titre: "Présentation des vœux", debut: "2027-01-09", fin: "2027-01-09", lieu: "", texte: "Une rencontre conviviale pour lancer ensemble une nouvelle année d'actions.", photos: [] },
 ];
 
 export const GALERIE = [

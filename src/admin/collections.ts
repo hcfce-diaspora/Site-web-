@@ -3,7 +3,7 @@ import type { Role } from "./lib";
 export type Champ = {
   nom: string;
   label: string;
-  type: "texte" | "texte_long" | "date" | "booleen" | "entier" | "image" | "url" | "email" | "tel" | "choix" | "liste" | "slug" | "ref";
+  type: "texte" | "texte_long" | "date" | "booleen" | "entier" | "image" | "images" | "url" | "email" | "tel" | "choix" | "liste" | "slug" | "ref";
   requis?: boolean;
   max?: number;
   aide?: string;
@@ -120,11 +120,18 @@ export const COLLECTIONS: Collection[] = [
     vignette: "image_url",
     champs: [
       { nom: "titre", label: "Titre", type: "texte", requis: true, max: 160 },
+      { nom: "slug", label: "Identifiant (adresse de la page)", type: "slug", source: "titre", requis: true, aide: "Ex. : marche-de-noel-2026. Ajoutez l'année pour les événements qui reviennent." },
       { nom: "debut", label: "Date de début", type: "date", requis: true },
       { nom: "fin", label: "Date de fin", type: "date", requis: true, aide: "Identique au début pour un événement d'une journée." },
-      { nom: "lieu", label: "Lieu", type: "texte", max: 200 },
-      { nom: "description", label: "Description", type: "texte_long", requis: true, max: 2000 },
-      { nom: "image_url", label: "Affiche ou photo", type: "image" },
+      { nom: "horaires", label: "Horaires", type: "texte", max: 120, aide: "Ex. : 14 h – 20 h" },
+      { nom: "lieu", label: "Lieu (court)", type: "texte", max: 200, aide: "Ex. : Paris Bastille" },
+      { nom: "adresse", label: "Adresse complète", type: "texte", max: 300, aide: "Affiche un lien « Itinéraire »." },
+      { nom: "tarif", label: "Tarif", type: "texte", max: 120, aide: "Ex. : Entrée libre, 15 €…" },
+      { nom: "lien_inscription", label: "Lien d'inscription ou de billetterie", type: "url" },
+      { nom: "description", label: "Résumé (cartes de l'agenda)", type: "texte_long", requis: true, max: 2000 },
+      { nom: "contenu", label: "Description complète (page de l'événement)", type: "texte_long", max: 6000 },
+      { nom: "image_url", label: "Affiche ou photo principale", type: "image" },
+      { nom: "photos", label: "Photos de l'événement", type: "images", aide: "Ajoutez les photos après l'événement : elles forment la galerie de la page." },
       publie,
     ],
   },

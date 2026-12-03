@@ -380,3 +380,33 @@ begin
   return coalesce(new, old);
 end $$;
 revoke all on function public.journaliser() from public, anon, authenticated;
+
+-- ---------------------------------------------------------------------
+-- 8. Événements : page détaillée (photos, description complète, infos pratiques)
+-- ---------------------------------------------------------------------
+alter table public.evenements
+  add column if not exists slug text,
+  add column if not exists contenu text check (char_length(contenu) <= 6000),
+  add column if not exists horaires text check (char_length(horaires) <= 120),
+  add column if not exists adresse text check (char_length(adresse) <= 300),
+  add column if not exists tarif text check (char_length(tarif) <= 120),
+  add column if not exists lien_inscription text check (lien_inscription is null or lien_inscription ~ '^https://'),
+  add column if not exists photos text[] not null default '{}' check (cardinality(photos) <= 40);
+
+-- Identifiants des événements déjà présents (identiques à ceux du site)
+update public.evenements set slug = 'journee-portes-ouvertes-2026' where slug is null and titre = 'Journée portes ouvertes' and debut = '2026-10-17';
+update public.evenements set slug = 'marche-de-noel-2026' where slug is null and titre like 'Marché de Noël%' and debut = '2026-12-04';
+update public.evenements set slug = 'presentation-des-voeux-2027' where slug is null and titre like 'Présentation des v%' and debut = '2027-01-09';
+-- Pour les autres : à partir du titre et de l'année (accents retirés)
+update public.evenements
+set slug = trim(both '-' from regexp_replace(
+             lower(translate(replace(replace(titre, 'œ', 'oe'), 'Œ', 'oe'), 'àâäáãçéèêëíìîïñóòôöõúùûüýÿœÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸ', 'aaaaaceeeeiiiinooooouuuuyyoaaaceeeeiioouuuy')),
+             '[^a-z0-9]+', '-', 'g')) || '-' || extract(year from debut)::int
+where slug is null;
+alter table public.evenements alter column slug set not null;
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'evenements_slug_format') then
+    alter table public.evenements add constraint evenements_slug_format check (slug ~ '^[a-z0-9-]{2,120}$');
+  end if;
+end $$;
+create unique index if not exists evenements_slug_unique on public.evenements (slug);

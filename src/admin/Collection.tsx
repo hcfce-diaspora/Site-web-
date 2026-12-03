@@ -62,7 +62,7 @@ export default function Collection({ def, notifier }: { def: Def; notifier: (m: 
     def.champs.forEach((c) => {
       if (c.defaut !== undefined) l[c.nom] = c.defaut;
       if (c.type === "date" && c.requis) l[c.nom] = new Date().toISOString().slice(0, 10);
-      if (c.type === "liste") l[c.nom] = [];
+      if (c.type === "liste" || c.type === "images") l[c.nom] = [];
     });
     setEdition(l);
   };
@@ -235,6 +235,51 @@ export function ChampSaisie({
         {aide}
       </label>
     );
+
+  if (c.type === "images") {
+    const liste = (val as string[] | null) ?? [];
+    return (
+      <div className="a-champ">
+        {etiquette}
+        <ul className="a-photos">
+          {liste.map((u, i) => (
+            <li key={u}>
+              <img src={u} alt="" />
+              <span>
+                <button type="button" className="a-btn a-petit" disabled={i === 0} onClick={() => maj([...liste.slice(0, i - 1), u, liste[i - 1]!, ...liste.slice(i + 1)])} aria-label="Avancer">←</button>
+                <button type="button" className="a-btn a-petit a-danger" onClick={() => maj(liste.filter((x) => x !== u))} aria-label="Retirer">✕</button>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <label className="a-btn a-petit">
+          {envoi ? "Envoi…" : "+ Ajouter des photos"}
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            hidden
+            onChange={async (e) => {
+              const fs = Array.from(e.target.files ?? []);
+              if (!fs.length) return;
+              setEnvoi(true);
+              const nouvelles: string[] = [];
+              for (const f of fs) {
+                try {
+                  nouvelles.push(await envoyerImage(f, dossier));
+                } catch (err) {
+                  notifier(`${f.name} : ${erreurLisible(err)}`, false);
+                }
+              }
+              maj([...liste, ...nouvelles].slice(0, 40));
+              setEnvoi(false);
+            }}
+          />
+        </label>
+        {aide}
+      </div>
+    );
+  }
 
   if (c.type === "image")
     return (

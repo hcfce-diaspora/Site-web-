@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getSupabase, supabaseActif } from "./supabase";
 import { SITE } from "./site";
-import { ACTUALITES, ANNUAIRE, BUREAU, DEPARTEMENTS, type Departement, type MembreDept, EVENEMENTS, GALERIE, PARTENAIRES, PHOTO_PROVISOIRE, type Actualite, type Reglages, ACTIVITES, FAQ, MOT_PRESIDENTE, type FicheMembre, type Membre, type Partenaire } from "./content";
+import { ACTUALITES, ANNUAIRE, BUREAU, DEPARTEMENTS, type Departement, type MembreDept, EVENEMENTS, GALERIE, PARTENAIRES, PHOTO_PROVISOIRE, type Actualite, type Evenement, type Reglages, ACTIVITES, FAQ, MOT_PRESIDENTE, type FicheMembre, type Membre, type Partenaire } from "./content";
 
 /**
  * Contenus du site : affichés immédiatement depuis src/lib/content.ts (et dans les pages pré-générées pour Google),
@@ -77,11 +77,28 @@ export function useDepartements() {
 }
 
 export function useEvenements() {
-  return useLive(EVENEMENTS, async () => {
+  return useLive<Evenement[]>(EVENEMENTS, async () => {
     const sb = await getSupabase();
-    const { data, error } = await sb.from("evenements").select("titre, debut, fin, lieu, description").order("debut");
+    const { data, error } = await sb
+      .from("evenements")
+      .select("slug, titre, debut, fin, lieu, description, contenu, horaires, adresse, tarif, lien_inscription, image_url, photos")
+      .order("debut");
     if (error) throw error;
-    return (data ?? []).map((e) => ({ titre: e.titre, debut: e.debut, fin: e.fin, lieu: e.lieu ?? "", texte: e.description }));
+    return (data ?? []).map((e) => ({
+      slug: e.slug,
+      titre: e.titre,
+      debut: e.debut,
+      fin: e.fin,
+      lieu: e.lieu ?? "",
+      texte: e.description,
+      contenu: e.contenu ?? undefined,
+      horaires: e.horaires ?? undefined,
+      adresse: e.adresse ?? undefined,
+      tarif: e.tarif ?? undefined,
+      inscription: e.lien_inscription ?? undefined,
+      image: e.image_url ?? undefined,
+      photos: e.photos ?? [],
+    }));
   });
 }
 

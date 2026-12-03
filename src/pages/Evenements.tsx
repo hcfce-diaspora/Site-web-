@@ -1,49 +1,45 @@
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
+import EventCarte from "../components/EventCarte";
 import { useEvenements } from "../lib/data";
 
-const fmt = (d: string, opts: Intl.DateTimeFormatOptions) => new Date(`${d}T12:00:00`).toLocaleDateString("fr-FR", opts);
-
-function statut(debut: string, fin: string) {
-  const today = new Date().toISOString().slice(0, 10);
-  if (today < debut) return { label: "À venir", cls: "soon" };
-  if (today > fin) return { label: "Passé", cls: "past" };
-  return { label: "En ce moment", cls: "now" };
-}
-
+/** Agenda : événements à venir d'abord (du plus proche au plus lointain), puis les événements passés. */
 export default function Evenements() {
   const EVENEMENTS = useEvenements();
-  const list = [...EVENEMENTS].sort((a, b) => a.debut.localeCompare(b.debut));
+  const today = new Date().toISOString().slice(0, 10);
+  const aVenir = EVENEMENTS.filter((e) => e.fin >= today).sort((a, b) => a.debut.localeCompare(b.debut));
+  const passes = EVENEMENTS.filter((e) => e.fin < today).sort((a, b) => b.debut.localeCompare(a.debut));
   return (
     <>
       <PageHero eyebrow="Agenda" title="Nos rencontres et événements">
         Rencontres, ateliers et salons du réseau.
       </PageHero>
       <section className="section">
-        <ol className="timeline">
-          {list.map((e, i) => {
-            const s = statut(e.debut, e.fin);
-            const memeJour = e.debut === e.fin;
-            return (
-              <li className={`event reveal ${s.cls}`} key={e.titre} style={{ transitionDelay: `${i * 0.08}s` }}>
-                <div className="event-date" aria-hidden="true">
-                  <strong>{fmt(e.debut, { day: "numeric" })}{!memeJour && `–${fmt(e.fin, { day: "numeric" })}`}</strong>
-                  <span>{fmt(e.debut, { month: "short", year: "numeric" })}</span>
-                </div>
-                <div className="event-body">
-                  <span className={`badge ${s.cls}`}>{s.label}</span>
-                  <h2>{e.titre}</h2>
-                  <p className="sr">
-                    {memeJour ? fmt(e.debut, { dateStyle: "full" }) : `Du ${fmt(e.debut, { dateStyle: "long" })} au ${fmt(e.fin, { dateStyle: "long" })}`}
-                  </p>
-                  <p>{e.texte}</p>
-                  {e.lieu && <p className="event-place">📍 {e.lieu}</p>}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        <h2 className="reveal">À venir</h2>
+        {aVenir.length ? (
+          <div className="ev-grille">
+            {aVenir.map((e, i) => (
+              <div className="reveal" key={e.slug} style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>
+                <EventCarte e={e} />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="muted reveal">Les prochaines dates seront annoncées ici.</p>
+        )}
       </section>
+      {passes.length > 0 && (
+        <section className="section">
+          <h2 className="reveal">Événements passés</h2>
+          <div className="ev-grille">
+            {passes.map((e, i) => (
+              <div className="reveal" key={e.slug} style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>
+                <EventCarte e={e} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="section cta reveal">
         <h2>Ne manquez aucun rendez-vous</h2>
         <Link to="/contact" className="btn btn-ghost">Nous contacter</Link>
