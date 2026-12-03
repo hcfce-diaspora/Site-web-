@@ -680,7 +680,8 @@ h1 em { font-style: italic; }
 @media (max-width: 700px) {
   .panorama { display: grid; gap: 0.6rem; }
   .panorama .entier { display: none; }
-  .panorama .moitie { display: block; width: 100%; aspect-ratio: 1.65; height: auto; object-fit: cover; border-radius: 18px; }
+  .panorama .moitie { display: block; width: 100%; aspect-ratio: 1.08; height: auto; object-fit: cover; border-radius: 18px; }
   .panorama .m-g { object-position: 0% 50%; }
+  .panorama .m-c { object-position: 50% 50%; }
   .panorama .m-d { object-position: 100% 50%; }
 }
