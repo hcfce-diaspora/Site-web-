@@ -44,7 +44,7 @@ export default function Departement() {
                 <h2>{rp.nom}</h2>
                 {rp.fonction && <p className="bg-fonction">{rp.fonction}</p>}
                 {resp?.mission && <p>{resp.mission}</p>}
-                <Link to={`/membres#${rp.slug}`} className="btn btn-ghost">Voir sa fiche</Link>
+                <Link to={`/membres/${rp.slug}`} className="btn btn-ghost">Voir sa page</Link>
               </div>
             </article>
           ) : (

@@ -62,7 +62,7 @@ export default function Collection({ def, notifier }: { def: Def; notifier: (m: 
     def.champs.forEach((c) => {
       if (c.defaut !== undefined) l[c.nom] = c.defaut;
       if (c.type === "date" && c.requis) l[c.nom] = new Date().toISOString().slice(0, 10);
-      if (c.type === "liste" || c.type === "images") l[c.nom] = [];
+      if (c.type === "liste" || c.type === "images" || c.type === "activites" || c.type === "reseaux") l[c.nom] = [];
     });
     setEdition(l);
   };
@@ -165,8 +165,14 @@ function Editeur({
       let val = v[c.nom];
       if (typeof val === "string") val = val.trim();
       if (c.type === "slug" && !val && c.source) val = slugifier(String(v[c.source] ?? ""));
-      if ((val === "" || val === undefined) && c.type !== "booleen") val = null;
+      if ((val === "" || val === undefined) && c.type !== "booleen") val = c.type === "activites" || c.type === "reseaux" || c.type === "images" ? [] : null;
       if (c.type === "entier" && val !== null) val = Number(val);
+      if (c.type === "activites" && Array.isArray(val))
+        val = (val as { nom: string; services: string[] }[]).filter((a) => a.nom.trim()).map((a) => ({ ...a, services: a.services.map((x) => x.trim()).filter(Boolean) }));
+      if (c.type === "reseaux" && Array.isArray(val)) {
+        val = (val as { libelle?: string; url?: string }[]).filter((r) => r.libelle?.trim());
+        if ((val as { url?: string }[]).some((r) => r.url && !/^https:\/\//.test(r.url))) return setErreur("Les liens des réseaux doivent commencer par https://");
+      }
       if (c.requis && (val === null || val === "")) return setErreur(`« ${c.label} » est obligatoire.`);
       if ((c.type === "url") && val && !/^https:\/\//.test(String(val))) return setErreur(`« ${c.label} » doit commencer par https://`);
       donnees[c.nom] = val;
@@ -235,6 +241,56 @@ export function ChampSaisie({
         {aide}
       </label>
     );
+
+  if (c.type === "activites") {
+    type A = { nom: string; statut: string; description: string; services: string[]; zone: string; contact: string };
+    const liste = (val as A[] | null) ?? [];
+    const majA = (i: number, k: keyof A, v: string | string[]) => maj(liste.map((a, j) => (j === i ? { ...a, [k]: v } : a)));
+    return (
+      <div className="a-champ">
+        {etiquette}
+        {liste.map((a, i) => (
+          <fieldset key={i} className="a-sousfiche">
+            <legend>Activité {i + 1}</legend>
+            <input placeholder="Nom de l'activité ou de la marque" value={a.nom} maxLength={120} onChange={(e) => majA(i, "nom", e.target.value)} />
+            <input placeholder="Statut, depuis quand (ex. : SASU · Depuis 2017)" value={a.statut} maxLength={200} onChange={(e) => majA(i, "statut", e.target.value)} />
+            <textarea rows={3} placeholder="Description" value={a.description} maxLength={1500} onChange={(e) => majA(i, "description", e.target.value)} />
+            <textarea rows={3} placeholder="Produits et services (un par ligne)" value={a.services.join("\n")} onChange={(e) => majA(i, "services", e.target.value.split("\n").slice(0, 15))} />
+            <input placeholder="Zone (ex. : Île-de-France, livraison France entière)" value={a.zone} maxLength={300} onChange={(e) => majA(i, "zone", e.target.value)} />
+            <input placeholder="Contact propre à l'activité (e-mail, réseaux)" value={a.contact} maxLength={300} onChange={(e) => majA(i, "contact", e.target.value)} />
+            <button type="button" className="a-btn a-petit a-danger" onClick={() => maj(liste.filter((_, j) => j !== i))}>Retirer cette activité</button>
+          </fieldset>
+        ))}
+        {liste.length < 8 && (
+          <button type="button" className="a-btn a-petit" onClick={() => maj([...liste, { nom: "", statut: "", description: "", services: [], zone: "", contact: "" }])}>+ Ajouter une activité</button>
+        )}
+        {aide}
+      </div>
+    );
+  }
+
+  if (c.type === "reseaux") {
+    type R = { nom: string; libelle: string; url?: string };
+    const liste = (val as R[] | null) ?? [];
+    const majR = (i: number, k: keyof R, v: string) => maj(liste.map((r, j) => (j === i ? { ...r, [k]: v || undefined } : r)));
+    return (
+      <div className="a-champ">
+        {etiquette}
+        {liste.map((r, i) => (
+          <div className="a-ligne" key={i}>
+            <select value={r.nom} onChange={(e) => majR(i, "nom", e.target.value)} aria-label="Réseau">
+              {["Instagram", "Facebook", "TikTok", "LinkedIn", "YouTube"].map((n) => <option key={n}>{n}</option>)}
+            </select>
+            <input placeholder="@identifiant ou nom de la page" value={r.libelle ?? ""} onChange={(e) => majR(i, "libelle", e.target.value)} aria-label="Identifiant" />
+            <input placeholder="https:// (lien, facultatif)" value={r.url ?? ""} onChange={(e) => majR(i, "url", e.target.value)} aria-label="Lien" />
+            <button type="button" className="a-btn a-petit a-danger" onClick={() => maj(liste.filter((_, j) => j !== i))} aria-label="Retirer">✕</button>
+          </div>
+        ))}
+        <button type="button" className="a-btn a-petit" onClick={() => maj([...liste, { nom: "Instagram", libelle: "" }])}>+ Ajouter un réseau</button>
+        {aide}
+      </div>
+    );
+  }
 
   if (c.type === "images") {
     const liste = (val as string[] | null) ?? [];

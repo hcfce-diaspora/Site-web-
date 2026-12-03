@@ -1,3 +1,4 @@
+import annuaireJson from "../data/annuaire.json";
 /**
  * Contenus du site, en un seul endroit (en attendant l'espace d'administration).
  * Sources : ancien site du HCFCED (bureau exécutif 2026, départements, agenda), statuts, affiches officielles.
@@ -22,7 +23,7 @@ export const BUREAU: Membre[] = [
   { slug: "claudia-pokou", nom: "Claudia Pokou", fonction: "Responsable de la communication" },
   { slug: "claudia-brooker-loubassa", nom: "Claudia Brooker Loubassa", fonction: "Responsable du bien-être" },
   { slug: "saly-keita", nom: "Saly Keita", fonction: "Responsable de l'événementiel" },
-].map((m) => ({ ...m, photo: PHOTO_PROVISOIRE }));
+].map((m) => ({ ...m, photo: `/img/membres/${m.slug}.webp` }));
 
 /** Mot de la Présidente (accueil) : à remplir avec son texte validé. Vide = la devise du réseau est affichée. */
 export const MOT_PRESIDENTE = "";
@@ -98,35 +99,43 @@ export const FAQ = [
  * Seules des informations professionnelles publiées avec l'accord de chaque membre doivent figurer ici.
  * Les champs vides affichent « à compléter » sur le site.
  */
+export type Reseau = { nom: string; libelle: string; url?: string };
+export type ActiviteMembre = { nom: string; statut: string; description: string; services: string[]; zone: string; contact: string };
 export type FicheMembre = {
   slug: string;
   nom: string;
   photo: string;
-  fonction?: string; // rôle au sein du HCFCED, s'il y en a un
+  fonction?: string; // rôle au sein du bureau du HCFCED (vient du bureau)
+  titre?: string; // accroche : « Fondatrice de … »
   entreprise: string;
-  logo?: string; // logo de l'entreprise (fond transparent de préférence)
+  logo?: string;
   secteur: string;
+  categorie?: string; // grande famille, pour les filtres de l'annuaire
   ville: string;
   pays: string;
-  activite: string; // présentation de l'activité, quelques phrases
-  services: string[]; // produits ou services proposés
+  origine?: string;
+  statut?: string; // forme juridique, ancienneté
+  resume?: string; // une phrase pour les cartes
+  bio?: string[]; // présentation (paragraphes)
+  activite: string;
+  activites?: ActiviteMembre[];
+  services: string[];
   site?: string;
-  email?: string; // adresse professionnelle uniquement
+  email?: string;
   telephone?: string;
-  reseaux?: { nom: string; url: string }[];
+  whatsapp?: string;
+  reseaux?: Reseau[];
+  galerie?: string[];
 };
 
-export const ANNUAIRE: FicheMembre[] = BUREAU.map((b) => ({
-  slug: b.slug,
-  nom: b.nom,
-  photo: PHOTO_PROVISOIRE,
-  fonction: b.fonction,
-  entreprise: "",
-  secteur: "",
-  ville: "",
-  pays: "",
-  activite: "",
-  services: [],
+/**
+ * Annuaire : les 16 entrepreneures de la Vitrine collective 2027 (document public du réseau).
+ * Source : src/data/annuaire.json. Les membres du bureau sont reliées par le même identifiant (slug).
+ */
+export const ANNUAIRE: FicheMembre[] = (annuaireJson as unknown as FicheMembre[]).map((m) => ({
+  ...m,
+  site: m.site ?? undefined,
+  fonction: BUREAU.find((b) => b.slug === m.slug)?.fonction,
 }));
 
 /** Partenaires : remplacer les emplacements par les vrais logos dès réception. */

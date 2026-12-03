@@ -44,7 +44,7 @@ select pg_temp.essai('Super admin : supprime une demande', 'authenticated', '000
 select pg_temp.essai('Public : NE PEUT PAS déposer de photo', 'anon', null, $q$insert into storage.objects (bucket_id,name) values ('medias','x.webp')$q$, false);
 select pg_temp.essai('Super admin : dépose une photo', 'authenticated', '00000000-0000-0000-0000-000000000001', $q$insert into storage.objects (bucket_id,name) values ('medias','x.webp')$q$, true);
 select pg_temp.essai('Annuaire : la Super admin crée une fiche non publiée', 'authenticated', '00000000-0000-0000-0000-000000000001', $q$insert into public.annuaire_membres (slug,nom,entreprise) values ('awa-diallo','Awa Diallo','Awa Créations')$q$, true);
-select pg_temp.essai('Annuaire : le public NE VOIT PAS une fiche non publiée', 'anon', null, 'select * from public.annuaire_membres', false);
+select pg_temp.essai('Annuaire : le public NE VOIT PAS une fiche non publiée', 'anon', null, $q$select * from public.annuaire_membres where slug = 'awa-diallo'$q$, false);
 select pg_temp.essai('Annuaire : NE PEUT PAS publier sans l''accord de la membre', 'authenticated', '00000000-0000-0000-0000-000000000001', $q$update public.annuaire_membres set publie=true where slug='awa-diallo'$q$, false);
 select pg_temp.essai('Annuaire : le secrétariat publie avec l''accord', 'authenticated', '00000000-0000-0000-0000-000000000002', $q$update public.annuaire_membres set consentement=true, publie=true where slug='awa-diallo'$q$, true);
 select pg_temp.essai('Annuaire : le public lit les fiches publiées', 'anon', null, 'select * from public.annuaire_membres', true);

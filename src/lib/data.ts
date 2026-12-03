@@ -131,7 +131,7 @@ export function useAnnuaire() {
     const [{ data, error }, bureau] = await Promise.all([
       sb
         .from("annuaire_membres")
-        .select("slug, nom, photo_url, entreprise, logo_url, secteur, ville, pays, activite, services, site_url, email_pro, telephone_pro, reseaux")
+        .select("slug, nom, photo_url, titre, entreprise, logo_url, secteur, categorie, ville, pays, origine, statut, resume, bio, activite, activites, services, site_url, email_pro, telephone_pro, whatsapp, reseaux, galerie")
         .order("ordre"),
       fetchMembres().catch(() => [] as RowMembre[]),
     ]);
@@ -143,25 +143,35 @@ export function useAnnuaire() {
           slug: m.slug,
           nom: m.nom,
           photo: m.photo_url || PHOTO_PROVISOIRE,
+          titre: m.titre ?? undefined,
           entreprise: m.entreprise ?? "",
           logo: m.logo_url ?? undefined,
           secteur: m.secteur ?? "",
+          categorie: m.categorie ?? undefined,
           ville: m.ville ?? "",
           pays: m.pays ?? "",
-          activite: m.activite ?? "",
+          origine: m.origine ?? undefined,
+          statut: m.statut ?? undefined,
+          resume: m.resume ?? undefined,
+          bio: m.bio ? String(m.bio).split(/\n{2,}/) : undefined,
+          activite: m.activite ?? m.bio ?? "",
+          activites: m.activites ?? [],
           services: m.services ?? [],
           site: m.site_url ?? undefined,
           email: m.email_pro ?? undefined,
           telephone: m.telephone_pro ?? undefined,
+          whatsapp: m.whatsapp ?? undefined,
           reseaux: m.reseaux ?? [],
+          galerie: m.galerie ?? [],
         } as FicheMembre,
       ]),
     );
     const vide = (slug: string, nom: string): FicheMembre => ({ slug, nom, photo: PHOTO_PROVISOIRE, entreprise: "", secteur: "", ville: "", pays: "", activite: "", services: [] });
+    // Bureau et annuaire reliés par l'identifiant : le bureau d'abord, la fonction vient du bureau
     const duBureau = bureau.map((b) => {
       const f = fiches.get(b.slug) ?? vide(b.slug, b.nom);
       fiches.delete(b.slug);
-      return { ...f, nom: b.nom, fonction: b.fonction, photo: f.photo !== PHOTO_PROVISOIRE ? f.photo : b.photo_url || PHOTO_PROVISOIRE };
+      return { ...f, fonction: b.fonction, photo: f.photo !== PHOTO_PROVISOIRE ? f.photo : b.photo_url || PHOTO_PROVISOIRE };
     });
     return [...duBureau, ...fiches.values()];
   });

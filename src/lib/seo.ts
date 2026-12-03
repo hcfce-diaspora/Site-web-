@@ -95,28 +95,45 @@ export const PAGES: PageSeo[] = [
   {
     path: "/membres",
     breadcrumb: "Annuaire",
-    title: "Annuaire des membres : entreprises de femmes de la diaspora | HCFCED",
-    description: "L'annuaire des entreprises des membres du HCFCED : savoir-faire, services et contacts professionnels de femmes chefs d'entreprise.",
-    jsonld: ANNUAIRE.some((m) => !m.fonction)
-      ? [
-          {
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            name: "Annuaire des membres du HCFCED",
-            itemListElement: ANNUAIRE.filter((m) => !m.fonction).map((m, i) => ({
-              "@type": "ListItem",
-              position: i + 1,
-              item: {
-                "@type": "Person",
-                name: m.nom,
-                memberOf: { "@id": ORG_ID },
-                ...(m.entreprise ? { worksFor: { "@type": "Organization", name: m.entreprise, ...(m.site ? { url: m.site } : {}) } } : {}),
-              },
-            })),
-          },
-        ]
-      : [],
+    title: "Annuaire des femmes entrepreneures de la diaspora | HCFCED",
+    description: `${ANNUAIRE.length} entrepreneures du réseau HCFCED : traiteur, pâtisserie, mode, beauté, bien-être, événementiel, voyage, commerce international… Trouvez une professionnelle et contactez-la directement.`,
+    jsonld: [
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Annuaire des membres du HCFCED",
+        itemListElement: ANNUAIRE.map((m, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/membres/${m.slug}`), name: m.nom })),
+      },
+    ],
   },
+  ...ANNUAIRE.map((m) => ({
+    path: `/membres/${m.slug}`,
+    breadcrumb: m.nom,
+    parent: { path: "/membres", nom: "Annuaire" },
+    title: `${m.nom} — ${m.entreprise || m.secteur} | Annuaire HCFCED`,
+    description: `${m.nom}, ${m.titre ? m.titre.charAt(0).toLowerCase() + m.titre.slice(1) : m.secteur}${m.ville ? ` (${m.ville})` : ""}. ${m.resume ?? ""}`.slice(0, 300),
+    image: m.photo,
+    jsonld: [
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        url: abs(`/membres/${m.slug}`),
+        mainEntity: {
+          "@type": "Person",
+          name: m.nom,
+          image: abs(m.photo),
+          ...(m.titre ? { jobTitle: m.titre } : {}),
+          description: m.resume,
+          memberOf: { "@id": ORG_ID },
+          ...(m.ville || m.pays ? { address: { "@type": "PostalAddress", addressLocality: m.ville || undefined, addressRegion: m.pays || undefined } } : {}),
+          worksFor: (m.activites ?? []).map((a) => ({ "@type": "Organization", name: a.nom, description: a.description, ...(a.zone ? { areaServed: a.zone } : {}) })),
+          ...(m.site || m.reseaux?.some((r) => r.url) ? { sameAs: [m.site, ...(m.reseaux ?? []).map((r) => r.url)].filter(Boolean) } : {}),
+          knowsAbout: m.services,
+        },
+      },
+    ],
+  })),
+
 
   {
     path: "/departements",

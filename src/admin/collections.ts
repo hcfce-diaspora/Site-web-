@@ -3,7 +3,7 @@ import type { Role } from "./lib";
 export type Champ = {
   nom: string;
   label: string;
-  type: "texte" | "texte_long" | "date" | "booleen" | "entier" | "image" | "images" | "url" | "email" | "tel" | "choix" | "liste" | "slug" | "ref";
+  type: "texte" | "texte_long" | "date" | "booleen" | "entier" | "image" | "images" | "activites" | "reseaux" | "url" | "email" | "tel" | "choix" | "liste" | "slug" | "ref";
   requis?: boolean;
   max?: number;
   aide?: string;
@@ -64,17 +64,35 @@ export const COLLECTIONS: Collection[] = [
     champs: [
       { nom: "nom", label: "Nom complet", type: "texte", requis: true, max: 120 },
       { nom: "slug", label: "Identifiant", type: "slug", source: "nom", requis: true, aide: "Pour un membre du bureau : le même identifiant que dans « Bureau »." },
-      { nom: "photo_url", label: "Photo (buste)", type: "image" },
-      { nom: "entreprise", label: "Entreprise", type: "texte", max: 160 },
+      { nom: "photo_url", label: "Portrait", type: "image" },
+      { nom: "titre", label: "Titre (accroche)", type: "texte", max: 200, aide: "Ex. : Fondatrice de SublimCake" },
+      { nom: "entreprise", label: "Entreprise(s)", type: "texte", max: 160, aide: "Plusieurs marques : séparez par « · »" },
       { nom: "logo_url", label: "Logo de l'entreprise", type: "image" },
-      { nom: "secteur", label: "Secteur", type: "texte", max: 80, aide: "Ex. : Mode, Beauté, Conseil, Alimentation…" },
+      { nom: "secteur", label: "Secteur", type: "texte", max: 80, aide: "Ex. : Pâtisserie événementielle" },
+      {
+        nom: "categorie",
+        label: "Domaine (filtre de l'annuaire)",
+        type: "choix",
+        options: [
+          ["Restauration & alimentation", "Restauration & alimentation"], ["Beauté & bien-être", "Beauté & bien-être"], ["Mode & beauté", "Mode & beauté"],
+          ["Événementiel", "Événementiel"], ["Commerce & distribution", "Commerce & distribution"], ["Conseil & services", "Conseil & services"],
+          ["Voyage", "Voyage"], ["Associatif", "Associatif"],
+        ],
+      },
       { nom: "ville", label: "Ville", type: "texte", max: 80 },
-      { nom: "pays", label: "Pays", type: "texte", max: 80 },
-      { nom: "activite", label: "Présentation de l'activité", type: "texte_long", max: 2000 },
-      { nom: "services", label: "Produits et services", type: "liste", aide: "Un par ligne (12 maximum)." },
+      { nom: "pays", label: "Région / pays", type: "texte", max: 80 },
+      { nom: "origine", label: "Origine", type: "texte", max: 120, aide: "Ex. : Ivoirienne" },
+      { nom: "statut", label: "Statut et ancienneté", type: "texte", max: 200, aide: "Ex. : Micro-entreprise · Depuis 2019" },
+      { nom: "resume", label: "Résumé (carte de l'annuaire)", type: "texte_long", max: 400, aide: "Une ou deux phrases." },
+      { nom: "bio", label: "Présentation (page de la membre)", type: "texte_long", max: 5000, aide: "Laissez une ligne vide entre deux paragraphes." },
+      { nom: "activites", label: "Activités", type: "activites", aide: "Une fiche par activité ou par marque (8 maximum)." },
+      { nom: "services", label: "Produits et services (recherche)", type: "liste", aide: "Un par ligne. Servent à la recherche de l'annuaire." },
+      { nom: "galerie", label: "Photos (réalisations, produits)", type: "images" },
+      { nom: "telephone_pro", label: "Téléphone", type: "tel" },
+      { nom: "whatsapp", label: "WhatsApp", type: "tel" },
+      { nom: "email_pro", label: "E-mail", type: "email" },
       { nom: "site_url", label: "Site web", type: "url" },
-      { nom: "email_pro", label: "E-mail professionnel", type: "email" },
-      { nom: "telephone_pro", label: "Téléphone professionnel", type: "tel" },
+      { nom: "reseaux", label: "Réseaux sociaux", type: "reseaux" },
       { nom: "consentement", label: "Accord écrit de la membre pour publier sa fiche", type: "booleen", defaut: false },
       ordre,
       { ...publie, defaut: false, aide: "Impossible sans l'accord de la membre." },

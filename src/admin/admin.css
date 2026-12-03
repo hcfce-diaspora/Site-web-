@@ -178,3 +178,7 @@ dd { margin: 0; font-weight: 600; word-break: break-word; }
 .a-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: var(--bg); }
 .a-photos span { position: absolute; right: 4px; bottom: 4px; display: flex; gap: 3px; }
 .a-photos .a-btn { padding: 0.15rem 0.45rem; }
+
+.a-sousfiche { display: grid; gap: 0.5rem; border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem; margin: 0 0 0.6rem; }
+.a-sousfiche legend { font-weight: 600; font-size: 0.85rem; padding: 0 0.3rem; color: var(--green); }
+.a-sousfiche .a-danger { justify-self: start; }
