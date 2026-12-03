@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import Icone from "../components/Icone";
-import { ACTIVITES } from "../lib/content";
+import { useActivites } from "../lib/data";
 import { useReveal } from "../hooks/useReveal";
 
 const ETAPES = [
@@ -12,6 +12,7 @@ const ETAPES = [
 ];
 
 export default function Activites() {
+  const ACTIVITES = useActivites();
   const root = useRef<HTMLDivElement>(null);
   useReveal(root);
   return (
@@ -25,7 +26,7 @@ export default function Activites() {
           {ACTIVITES.map((a, i) => (
             <article className="activite reveal" key={a.cle} style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>
               <div className="activite-img">
-                <img src={`/img/activites/${a.cle}.webp`} alt="" width="960" height="600" loading="lazy" />
+                <img src={a.image ?? `/img/activites/${a.cle}.webp`} alt="" width="960" height="600" loading="lazy" />
                 <span className="pilier-icone">
                   <Icone nom={a.cle} />
                 </span>

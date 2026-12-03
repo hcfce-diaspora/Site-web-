@@ -20,6 +20,20 @@ export function SocialIcon({ name }: { name: string }) {
           <path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z" />
         </svg>
       );
+    case "Instagram":
+      return (
+        <svg {...common} fill="none" stroke="currentColor" strokeWidth="1.8">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" />
+        </svg>
+      );
+    case "LinkedIn":
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M6.9 8.8H3.6V20h3.3V8.8zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.6c0-3-1.6-4.9-4.2-4.9-1.4 0-2.4.7-2.9 1.5V8.8H10V20h3.3v-5.9c0-1.5.6-2.6 2-2.6s1.8 1.1 1.8 2.7V20h3.3v-6.4z" />
+        </svg>
+      );
     default:
       return null;
   }

@@ -13,6 +13,7 @@ const Activites = lazyPage(() => import("./pages/Activites"));
 const Actualites = lazyPage(() => import("./pages/Actualites"));
 const Membres = lazyPage(() => import("./pages/Membres"));
 const Departements = lazyPage(() => import("./pages/Departements"));
+const Departement = lazyPage(() => import("./pages/Departement"));
 const Evenements = lazyPage(() => import("./pages/Evenements"));
 const Galerie = lazyPage(() => import("./pages/Galerie"));
 const Adherer = lazyPage(() => import("./pages/Adherer"));
@@ -74,6 +75,7 @@ export default function App() {
           <Route path="/bureau" element={<Navigate to="/a-propos#bureau" replace />} />
           <Route path="/membres" element={page(<Membres />)} />
           <Route path="/departements" element={page(<Departements />)} />
+          <Route path="/departements/:slug" element={page(<Departement />)} />
           <Route path="/evenements" element={page(<Evenements />)} />
           <Route path="/galerie" element={page(<Galerie />)} />
           <Route path="/adherer" element={page(<Adherer />)} />

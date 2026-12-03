@@ -50,7 +50,7 @@ export function FicheCarte({ m, lien, onOpen }: { m: FicheMembre; lien?: boolean
 }
 
 /** Fiche détaillée : activité, services, coordonnées professionnelles. */
-export function FicheDetail({ m }: { m: FicheMembre }) {
+export function FicheDetail({ m, departements = [] }: { m: FicheMembre; departements?: { slug: string; titre: string; role: string }[] }) {
   return (
     <article className="fiche-detail">
       <div className="fd-photo">
@@ -66,6 +66,20 @@ export function FicheDetail({ m }: { m: FicheMembre }) {
         </div>
         <h2 id="fiche-titre">{m.nom}</h2>
         {m.fonction && <p className="fd-fonction">{m.fonction} du HCFCED</p>}
+
+        {departements.length > 0 && (
+          <>
+            <h3>Départements</h3>
+            <ul className="fd-depts">
+              {departements.map((d) => (
+                <li key={d.slug}>
+                  <Link to={`/departements/${d.slug}`}>{d.titre}</Link>
+                  {d.role !== "membre" && <em> · {d.role === "responsable" ? "Responsable" : "Adjointe"}</em>}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <h3>L'activité</h3>
         <p className={m.activite ? "" : "muted"}>{m.activite || "La présentation de l'activité sera bientôt disponible."}</p>

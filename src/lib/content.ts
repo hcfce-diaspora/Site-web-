@@ -34,13 +34,29 @@ export const AXES = [
   { titre: "Diaspora en action", texte: "Bâtir des ponts économiques entre la France, l'Afrique et le monde.", couleur: "var(--yellow)" },
 ];
 
-export const DEPARTEMENTS = [
-  { n: "01", titre: "Entrepreneuriat & développement économique", texte: "Accompagnement, mentorat et création d'opportunités économiques.", couleur: "var(--blue-light)" },
-  { n: "02", titre: "Partenariats & sponsors", texte: "Coopérations avec les institutions, entreprises et réseaux internationaux.", couleur: "var(--green)", responsable: "nebre-chantal" },
-  { n: "03", titre: "Formation & renforcement des capacités", texte: "Ateliers pratiques, partage d'expertise et montée en compétences.", couleur: "var(--magenta)", responsable: "manuela-pokou" },
-  { n: "04", titre: "Culture & événementiel", texte: "Rencontres inspirantes, événements professionnels et rayonnement culturel.", couleur: "var(--yellow)", responsable: "saly-keita" },
-  { n: "05", titre: "Actions sociales & leadership féminin", texte: "Initiatives solidaires et programmes dédiés à l'autonomie des femmes.", couleur: "var(--magenta)" },
-  { n: "06", titre: "Commerce international", texte: "Mise en réseau, achats groupés et ouverture vers de nouveaux marchés.", couleur: "var(--blue-light)", responsable: "manuela-pokou" },
+/** Rôle d'une personne dans un département (reliée par son identifiant, comme le bureau et l'annuaire). */
+export type MembreDept = { slug: string; role: "responsable" | "adjointe" | "membre"; mission?: string };
+export type Departement = {
+  n: string;
+  slug: string;
+  titre: string;
+  texte: string;
+  couleur: string;
+  mission?: string;
+  actions: string[];
+  image?: string;
+  email?: string;
+  equipe: MembreDept[];
+};
+
+const resp = (slug: string): MembreDept[] => [{ slug, role: "responsable" }];
+export const DEPARTEMENTS: Departement[] = [
+  { n: "01", slug: "01-entrepreneuriat-developpement-economique", titre: "Entrepreneuriat & développement économique", texte: "Accompagnement, mentorat et création d'opportunités économiques.", couleur: "var(--blue-light)", actions: [], equipe: [] },
+  { n: "02", slug: "02-partenariats-sponsors", titre: "Partenariats & sponsors", texte: "Coopérations avec les institutions, entreprises et réseaux internationaux.", couleur: "var(--green)", actions: [], equipe: resp("nebre-chantal") },
+  { n: "03", slug: "03-formation-renforcement-capacites", titre: "Formation & renforcement des capacités", texte: "Ateliers pratiques, partage d'expertise et montée en compétences.", couleur: "var(--magenta)", actions: [], equipe: resp("manuela-pokou") },
+  { n: "04", slug: "04-culture-evenementiel", titre: "Culture & événementiel", texte: "Rencontres inspirantes, événements professionnels et rayonnement culturel.", couleur: "var(--yellow)", actions: [], equipe: resp("saly-keita") },
+  { n: "05", slug: "05-actions-sociales-leadership-feminin", titre: "Actions sociales & leadership féminin", texte: "Initiatives solidaires et programmes dédiés à l'autonomie des femmes.", couleur: "var(--magenta)", actions: [], equipe: [] },
+  { n: "06", slug: "06-commerce-international", titre: "Commerce international", texte: "Mise en réseau, achats groupés et ouverture vers de nouveaux marchés.", couleur: "var(--blue-light)", actions: [], equipe: resp("manuela-pokou") },
 ];
 
 /** Agenda : « debut » et « fin » au format AAAA-MM-JJ ; le statut (à venir, en cours, passé) est calculé automatiquement. */
@@ -157,3 +173,20 @@ export const ACTUALITES: Actualite[] = [
     image: "/img/galerie/affiche-1-800.webp",
   },
 ];
+
+/** Réglages modifiables depuis l'administration (valeurs par défaut = contenu intégré). */
+export type Reglages = {
+  slogan: string;
+  email: string;
+  telephone: string;
+  adresse_rue: string;
+  adresse_ville: string;
+  reseaux: { nom: string; url: string }[];
+  accueil_surtitre: string;
+  accueil_titre: string;
+  accueil_titre_accent: string;
+  accueil_texte: string;
+  mot_presidente: string;
+  chiffres: { valeur: string; libelle: string }[];
+  bandeau: string;
+};

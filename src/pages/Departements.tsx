@@ -1,21 +1,24 @@
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
-import { useBureau, useDepartements } from "../lib/data";
+import { useAnnuaire, useDepartements } from "../lib/data";
 
+/** Liste des départements : chaque carte mène à la page du département (responsable, équipe, actions). */
 export default function Departements() {
-  const BUREAU = useBureau();
+  const PERSONNES = useAnnuaire();
   const DEPARTEMENTS = useDepartements();
   return (
     <>
-      <PageHero eyebrow="Nos missions" title="Des pôles au service de l'action">
-        Six pôles pour agir ensemble.
+      <PageHero eyebrow="Nos départements" title="Des pôles au service de l'action">
+        Six pôles pour agir ensemble. Choisissez-en un pour découvrir son équipe.
       </PageHero>
       <section className="section">
         <div className="grid3">
           {DEPARTEMENTS.map((d, i) => {
-            const resp = BUREAU.find((b) => b.slug === d.responsable);
+            const r = d.equipe.find((e) => e.role === "responsable");
+            const resp = r && PERSONNES.find((p) => p.slug === r.slug);
+            const n = d.equipe.length;
             return (
-              <article className="card dept reveal" key={d.n} style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>
+              <Link to={`/departements/${d.slug}`} className="card dept dept-lien reveal" key={d.slug} style={{ ["--accent" as string]: d.couleur, transitionDelay: `${(i % 3) * 0.08}s` }}>
                 <span className="num">{d.n}</span>
                 <h3>{d.titre}</h3>
                 <p>{d.texte}</p>
@@ -32,7 +35,10 @@ export default function Departements() {
                     <span>Responsable à venir</span>
                   )}
                 </div>
-              </article>
+                <span className="dept-plus">
+                  {n > 0 ? `${n} membre${n > 1 ? "s" : ""} · ` : ""}Voir le département →
+                </span>
+              </Link>
             );
           })}
         </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getSupabase, supabaseActif } from "./supabase";
-import { ACTUALITES, ANNUAIRE, BUREAU, DEPARTEMENTS, EVENEMENTS, GALERIE, PARTENAIRES, PHOTO_PROVISOIRE, type Actualite, type FicheMembre, type Membre, type Partenaire } from "./content";
+import { SITE } from "./site";
+import { ACTUALITES, ANNUAIRE, BUREAU, DEPARTEMENTS, type Departement, type MembreDept, EVENEMENTS, GALERIE, PARTENAIRES, PHOTO_PROVISOIRE, type Actualite, type Reglages, ACTIVITES, FAQ, MOT_PRESIDENTE, type FicheMembre, type Membre, type Partenaire } from "./content";
 
 /**
  * Contenus du site : affichés immédiatement depuis src/lib/content.ts (et dans les pages pré-générées pour Google),
@@ -49,19 +50,28 @@ export function useBureau() {
 }
 
 export function useDepartements() {
-  return useLive(DEPARTEMENTS as (typeof DEPARTEMENTS[number] & { responsable?: string })[], async () => {
+  return useLive<Departement[]>(DEPARTEMENTS, async () => {
     const sb = await getSupabase();
-    const [{ data, error }, membres] = await Promise.all([
-      sb.from("departements").select("numero, titre, description, couleur, responsable_id").order("numero"),
-      fetchMembres(),
+    const [{ data, error }, equipes] = await Promise.all([
+      sb.from("departements").select("id, numero, slug, titre, description, couleur, mission, actions, image_url, email_contact").eq("publie", true).order("numero"),
+      sb.from("departement_membres").select("departement_id, membre_slug, role, mission, ordre").order("ordre"),
     ]);
     if (error) throw error;
+    const ordreRole = { responsable: 0, adjointe: 1, membre: 2 } as const;
     return (data ?? []).map((d) => ({
       n: d.numero,
+      slug: d.slug,
       titre: d.titre,
       texte: d.description,
       couleur: d.couleur,
-      responsable: membres.find((m) => m.id === d.responsable_id)?.slug,
+      mission: d.mission ?? undefined,
+      actions: d.actions ?? [],
+      image: d.image_url ?? undefined,
+      email: d.email_contact ?? undefined,
+      equipe: ((equipes.data ?? []) as { departement_id: string; membre_slug: string; role: MembreDept["role"]; mission: string | null }[])
+        .filter((e) => e.departement_id === d.id)
+        .sort((x, y) => ordreRole[x.role] - ordreRole[y.role])
+        .map((e) => ({ slug: e.membre_slug, role: e.role, mission: e.mission ?? undefined })),
     }));
   });
 }
@@ -146,5 +156,77 @@ export function useActualites() {
     const { data, error } = await sb.from("actualites").select("slug, titre, date_pub, resume, contenu, image_url").order("date_pub", { ascending: false });
     if (error) throw error;
     return (data ?? []).map((a) => ({ slug: a.slug, titre: a.titre, date: a.date_pub, resume: a.resume, contenu: a.contenu, image: a.image_url ?? undefined }));
+  });
+}
+
+export const REGLAGES_DEFAUT: Reglages = {
+  slogan: SITE.slogan,
+  email: SITE.email,
+  telephone: "",
+  adresse_rue: SITE.siege.rue,
+  adresse_ville: SITE.siege.ville,
+  reseaux: [...SITE.reseaux],
+  accueil_surtitre: "Entreprendre · Transmettre · Rayonner",
+  accueil_titre: "La force d'un réseau,",
+  accueil_titre_accent: "l'audace des femmes.",
+  accueil_texte: "Le réseau des femmes chefs d'entreprise de France, d'Afrique et de la diaspora.",
+  mot_presidente: MOT_PRESIDENTE,
+  chiffres: [
+    { valeur: "2025", libelle: "Création" },
+    { valeur: "9", libelle: "Dirigeantes au bureau" },
+    { valeur: "6", libelle: "Départements" },
+    { valeur: "10 €", libelle: "Cotisation par mois" },
+  ],
+  bandeau: "",
+};
+
+/** Une seule lecture des réglages, partagée par tout le site. */
+let reglagesCache: Promise<Reglages | null> | null = null;
+export function useReglages() {
+  return useLive<Reglages>(REGLAGES_DEFAUT, () =>
+    (reglagesCache ??= getSupabase().then(async (sb) => {
+      const { data, error } = await sb.from("parametres_site").select("donnees").eq("id", 1).maybeSingle();
+      if (error || !data) return null;
+      const d = data.donnees as Record<string, unknown>;
+      const txt = (k: keyof Reglages) => (typeof d[k] === "string" && (d[k] as string).trim() !== "" ? (d[k] as string) : (REGLAGES_DEFAUT[k] as string));
+      const reseaux = (["Facebook", "TikTok", "YouTube", "Instagram", "LinkedIn"] as const)
+        .map((nom) => ({ nom, url: String(d[nom.toLowerCase()] ?? "") }))
+        .filter((r) => /^https:\/\//.test(r.url));
+      const chiffres = Array.isArray(d.chiffres) ? (d.chiffres as Reglages["chiffres"]).filter((c) => c?.valeur && c?.libelle) : [];
+      return {
+        slogan: txt("slogan"),
+        email: txt("email"),
+        telephone: typeof d.telephone === "string" ? d.telephone : "",
+        adresse_rue: txt("adresse_rue"),
+        adresse_ville: txt("adresse_ville"),
+        reseaux: reseaux.length ? reseaux : REGLAGES_DEFAUT.reseaux,
+        accueil_surtitre: txt("accueil_surtitre"),
+        accueil_titre: txt("accueil_titre"),
+        accueil_titre_accent: txt("accueil_titre_accent"),
+        accueil_texte: txt("accueil_texte"),
+        mot_presidente: typeof d.mot_presidente === "string" ? d.mot_presidente : "",
+        chiffres: chiffres.length ? chiffres : REGLAGES_DEFAUT.chiffres,
+        bandeau: typeof d.bandeau === "string" ? d.bandeau : "",
+      };
+    })),
+  );
+}
+
+type Activite = { cle: string; titre: string; texte: string; image?: string };
+export function useActivites() {
+  return useLive<Activite[]>(ACTIVITES.map((a) => ({ ...a, image: `/img/activites/${a.cle}.webp` })), async () => {
+    const sb = await getSupabase();
+    const { data, error } = await sb.from("activites").select("cle, titre, texte, image_url").order("ordre");
+    if (error) throw error;
+    return (data ?? []).map((a) => ({ cle: a.cle, titre: a.titre, texte: a.texte, image: a.image_url ?? undefined }));
+  });
+}
+
+export function useFaq() {
+  return useLive(FAQ, async () => {
+    const sb = await getSupabase();
+    const { data, error } = await sb.from("faq").select("question, reponse").order("ordre");
+    if (error) throw error;
+    return (data ?? []).map((f) => ({ q: f.question, r: f.reponse }));
   });
 }

@@ -775,3 +775,44 @@ h1 em { font-style: italic; }
 .activite-corps { padding: 2.2rem 1.4rem 1.4rem; }
 .activite-corps h3 { margin: 0 0 0.3rem; }
 .activite-corps p { margin: 0; color: var(--muted); }
+
+/* Départements : liste cliquable et page détaillée */
+.dept-lien { display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform 0.25s, border-color 0.25s; }
+.dept-lien:hover { transform: translateY(-4px); border-color: var(--magenta); }
+.dept-plus { margin-top: 1rem; font-size: 0.85rem; font-weight: 600; color: var(--magenta); }
+.dept-hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: end; }
+.dept-hero .eyebrow { color: var(--green); }
+.dept-hero-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; box-shadow: var(--ombre); }
+.fil { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+.fil a { color: var(--magenta); text-decoration: none; }
+.dept-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+.dept-colonne { display: grid; gap: 1.8rem; }
+.dept-colonne h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.dept-responsable { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 1.4rem; align-items: center; padding: 1.2rem; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--magenta); border-radius: 22px; box-shadow: var(--ombre); }
+.dept-responsable img { width: 100%; aspect-ratio: 900 / 1136; height: auto; object-fit: cover; border-radius: 16px; }
+.dept-responsable h2 { margin: 0.2rem 0; }
+.dept-responsable .eyebrow { color: var(--magenta); margin: 0; }
+.dept-actions { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
+.dept-actions li { position: relative; padding: 0.8rem 1rem 0.8rem 2.6rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.dept-actions li::before { content: "✓"; position: absolute; left: 1rem; color: var(--green); font-weight: 700; }
+.dept-contact h2 { font-size: 1.6rem; }
+.dept-membre { position: relative; height: 100%; display: flex; flex-direction: column; }
+.dept-role { position: absolute; z-index: 2; top: 0.8rem; left: 0.8rem; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; background: var(--surface); color: var(--green); box-shadow: 0 4px 12px rgba(43, 43, 46, 0.1); }
+.dept-role.r-adjointe { color: var(--magenta); }
+.dept-mission { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.dept-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 0; }
+.dept-nav a { color: var(--magenta); text-decoration: none; font-weight: 600; }
+.fd-depts { margin: 0; padding-left: 1.1rem; }
+.fd-depts a { color: var(--magenta); }
+@media (max-width: 900px) {
+  .dept-hero, .dept-grille { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) { .dept-responsable { grid-template-columns: 1fr; } .dept-responsable img { max-height: 380px; } }
+
+/* Bandeau d'annonce (réglable depuis l'administration) */
+.bandeau { position: fixed; z-index: 70; left: 50%; bottom: 1rem; transform: translateX(-50%); width: min(92vw, 760px); display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem 0.8rem 1.3rem; border-radius: 16px; background: var(--magenta); color: #fff; box-shadow: 0 16px 40px rgba(43, 43, 46, 0.25); }
+.bandeau p { margin: 0; flex: 1; font-weight: 600; }
+.bandeau button { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.2); color: #fff; cursor: pointer; }
+.dept-contact .btn[href="/adherer"] { background: var(--magenta); color: #fff !important; animation: none; }
+.dept-contact .btn[href="/adherer"]::before { display: none; }
+.dept-contact .btn[href="/adherer"]::after { color: #fff; }

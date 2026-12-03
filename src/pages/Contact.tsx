@@ -1,9 +1,10 @@
 import PageHero from "../components/PageHero";
 import MailForm from "../components/MailForm";
 import { SocialIcon } from "../components/SocialIcon";
-import { SITE } from "../lib/site";
+import { useReglages } from "../lib/data";
 
 export default function Contact() {
+  const R = useReglages();
   return (
     <>
       <PageHero eyebrow="Contact" title="Écrivez-nous">
@@ -11,18 +12,18 @@ export default function Contact() {
       </PageHero>
       <section className="section contact-grid">
         <div className="contact-cards">
-          <a className="card contact-card reveal" href={`mailto:${SITE.email}`} style={{ ["--accent" as string]: "var(--yellow)" }}>
+          <a className="card contact-card reveal" href={`mailto:${R.email}`} style={{ ["--accent" as string]: "var(--yellow)" }}>
             <span className="eyebrow">E-mail</span>
-            <strong>{SITE.email}</strong>
+            <strong>{R.email}</strong>
           </a>
           <div className="card contact-card reveal" style={{ ["--accent" as string]: "var(--blue-light)" }}>
             <span className="eyebrow">Siège</span>
-            <address>{SITE.siege.rue}<br />{SITE.siege.ville}</address>
+            <address>{R.adresse_rue}<br />{R.adresse_ville}</address>
           </div>
           <div className="card contact-card reveal" style={{ ["--accent" as string]: "var(--magenta)" }}>
             <span className="eyebrow">Réseaux sociaux</span>
             <div className="socials">
-              {SITE.reseaux.map((r) => (
+              {R.reseaux.map((r) => (
                 <a key={r.nom} href={r.url} target="_blank" rel="noopener noreferrer" aria-label={r.nom} title={r.nom}>
                   <SocialIcon name={r.nom} />
                 </a>

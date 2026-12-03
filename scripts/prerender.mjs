@@ -1,6 +1,6 @@
 // Génère une page HTML statique par adresse du site (contenu + balises de référencement),
 // ainsi que sitemap.xml et robots.txt. Lancé automatiquement par « npm run build ».
-import { readFileSync, writeFileSync, rmSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 
 const { render, PAGES, headTags, SITE } = await import(new URL("../dist-ssr/entry-server.js", import.meta.url));
 const dist = new URL("../dist/", import.meta.url);
@@ -10,6 +10,7 @@ for (const page of PAGES) {
   const app = await render(page.path);
   const html = template.replace("<!--head-->", headTags(page)).replace("<!--app-->", app);
   const file = page.path === "/" ? "index.html" : `${page.path.slice(1)}.html`;
+  mkdirSync(new URL(".", new URL(file, dist)), { recursive: true });
   writeFileSync(new URL(file, dist), html);
   console.log(`  ✓ ${page.path.padEnd(18)} ${page.title}`);
 }

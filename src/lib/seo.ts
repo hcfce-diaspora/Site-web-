@@ -1,11 +1,11 @@
 import { SITE } from "./site";
-import { ACTIVITES, ACTUALITES, ANNUAIRE, BUREAU, EVENEMENTS, FAQ } from "./content";
+import { ACTIVITES, ACTUALITES, ANNUAIRE, BUREAU, DEPARTEMENTS, EVENEMENTS, FAQ } from "./content";
 
 /**
  * Référencement de chaque page : titre (≤ 60 caractères), description (≤ 155 caractères),
  * données structurées schema.org (comprises par Google) et fil d'Ariane.
  */
-export type PageSeo = { path: string; title: string; description: string; image?: string; jsonld?: object[]; breadcrumb?: string };
+export type PageSeo = { path: string; title: string; description: string; image?: string; jsonld?: object[]; breadcrumb?: string; parent?: { path: string; nom: string } };
 
 const ORG_ID = `${SITE.url}/#organisation`;
 const abs = (p: string) => `${SITE.url}${p}`;
@@ -124,6 +124,31 @@ export const PAGES: PageSeo[] = [
     title: "Départements : entrepreneuriat, formation, commerce | HCFCED",
     description: "Entrepreneuriat, partenariats, formation, événementiel, actions sociales et commerce international : les 6 pôles d'action du HCFCED.",
   },
+  ...DEPARTEMENTS.map((d) => ({
+    path: `/departements/${d.slug}`,
+    breadcrumb: d.titre,
+    parent: { path: "/departements", nom: "Départements" },
+    title: `${d.titre} : département ${d.n} | HCFCED`,
+    description: `${d.texte} Découvrez la responsable et l'équipe du département ${d.titre} du HCFCED.`,
+    jsonld: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: `${d.titre} — HCFCED`,
+        description: d.texte,
+        url: abs(`/departements/${d.slug}`),
+        parentOrganization: { "@id": ORG_ID },
+        ...(d.equipe.length
+          ? {
+              member: d.equipe
+                .map((e) => ({ e, b: BUREAU.find((m) => m.slug === e.slug) }))
+                .filter((x) => x.b)
+                .map(({ e, b }) => ({ "@type": "OrganizationRole", roleName: e.role === "responsable" ? "Responsable" : e.role, member: { "@type": "Person", name: b!.nom } })),
+            }
+          : {}),
+      },
+    ],
+  })),
   {
     path: "/evenements",
     breadcrumb: "Événements",
@@ -204,7 +229,8 @@ export function breadcrumb(p: PageSeo) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Accueil", item: abs("/") },
-      { "@type": "ListItem", position: 2, name: p.breadcrumb, item: abs(p.path) },
+      ...(p.parent ? [{ "@type": "ListItem", position: 2, name: p.parent.nom, item: abs(p.parent.path) }] : []),
+      { "@type": "ListItem", position: p.parent ? 3 : 2, name: p.breadcrumb, item: abs(p.path) },
     ],
   };
 }

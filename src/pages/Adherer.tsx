@@ -1,6 +1,6 @@
 import PageHero from "../components/PageHero";
 import MailForm from "../components/MailForm";
-import { FAQ } from "../lib/content";
+import { useFaq } from "../lib/data";
 
 const AVANTAGES = [
   { t: "Un réseau", d: "Des dirigeantes ici et ailleurs." },
@@ -12,6 +12,7 @@ const AVANTAGES = [
 const ETAPES = ["Vous envoyez votre demande", "Le bureau l'étudie et vous contacte", "Vous réglez la cotisation", "Bienvenue dans le réseau !"];
 
 export default function Adherer() {
+  const FAQ = useFaq();
   return (
     <>
       <PageHero eyebrow="Rejoindre le HCFCED" title="Votre ambition mérite un réseau à sa hauteur">

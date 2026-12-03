@@ -2,12 +2,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import { FicheCarte, FicheDetail } from "../components/Annuaire";
-import { useAnnuaire } from "../lib/data";
+import { useAnnuaire, useDepartements } from "../lib/data";
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 export default function Membres() {
   const ANNUAIRE = useAnnuaire();
+  const DEPTS = useDepartements();
   const { hash } = useLocation();
   const navigate = useNavigate();
   const [q, setQ] = useState("");
@@ -87,7 +88,12 @@ export default function Membres() {
       </section>
 
       <dialog ref={dlg} className="fiche-dialog" aria-labelledby="fiche-titre" onClose={fermer} onClick={(e) => e.target === dlg.current && fermer()}>
-        {ouverte && <FicheDetail m={ouverte} />}
+        {ouverte && (
+          <FicheDetail
+            m={ouverte}
+            departements={DEPTS.flatMap((d) => d.equipe.filter((e) => e.slug === ouverte.slug).map((e) => ({ slug: d.slug, titre: d.titre, role: e.role })))}
+          />
+        )}
         <button className="round close" onClick={fermer} aria-label="Fermer la fiche">✕</button>
       </dialog>
     </>

@@ -1,11 +1,10 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useReveal } from "../hooks/useReveal";
-import { useActualites, useAnnuaire, useBureau, useEvenements } from "../lib/data";
+import { useActivites, useActualites, useAnnuaire, useBureau, useEvenements, useReglages } from "../lib/data";
 import ActuCarte from "../components/ActuCarte";
 import Partners from "../components/Partners";
 import { FicheCarte } from "../components/Annuaire";
-import { ACTIVITES, MOT_PRESIDENTE } from "../lib/content";
 import Icone from "../components/Icone";
 import { SITE } from "../lib/site";
 
@@ -46,6 +45,7 @@ const PILIERS = [
  * (nette, simplement recadrée) et le texte apparaît en dessous. Le texte est présent dans la page dès le départ (Google).
  */
 function HeroImmersif() {
+  const R = useReglages();
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current!;
@@ -94,13 +94,13 @@ function HeroImmersif() {
           </picture>
         </div>
         <div className="hi-texte">
-          <p className="eyebrow">Entreprendre · Transmettre · Rayonner</p>
+          <p className="eyebrow">{R.accueil_surtitre}</p>
           <h1 id="titre-accueil">
-            La force d'un réseau,
+            {R.accueil_titre}
             <br />
-            <em>l'audace des femmes.</em>
+            <em>{R.accueil_titre_accent}</em>
           </h1>
-          <p className="lead">Le réseau des femmes chefs d'entreprise de France, d'Afrique et de la diaspora.</p>
+          <p className="lead">{R.accueil_texte}</p>
           <div className="actions">
             <Link to="/adherer" className="btn btn-plein">Rejoindre le réseau</Link>
             <Link to="/a-propos" className="btn btn-ghost">Découvrir le HCFCED</Link>
@@ -117,6 +117,8 @@ export default function Home() {
   const ANNUAIRE = useAnnuaire();
   const EVENEMENTS = useEvenements();
   const ACTUALITES = useActualites();
+  const R = useReglages();
+  const ACTIVITES = useActivites();
   const root = useRef<HTMLDivElement>(null);
   useReveal(root);
   const presidente = BUREAU[0];
@@ -126,12 +128,7 @@ export default function Home() {
       <HeroImmersif />
 
       <section className="chiffres" aria-label="Chiffres clés">
-        {[
-          ["2025", "Création"],
-          ["9", "Dirigeantes au bureau"],
-          ["6", "Départements"],
-          ["10 €", "Cotisation par mois"],
-        ].map(([n, l], i) => (
+        {R.chiffres.map(({ valeur: n, libelle: l }, i) => (
           <div className="chiffre reveal" key={l} style={{ transitionDelay: `${i * 0.06}s` }}>
             <strong>{n}</strong>
             <span>{l}</span>
@@ -165,10 +162,10 @@ export default function Home() {
             <h2>{presidente.nom}</h2>
             <p className="presidente-role">Présidente du Haut Conseil</p>
             {/* Tant que le mot de la Présidente n'est pas fourni, on affiche la devise du réseau (jamais une citation inventée). */}
-            <blockquote className="presidente-mot">« {MOT_PRESIDENTE || SITE.slogan} »</blockquote>
+            <blockquote className="presidente-mot">« {R.mot_presidente || R.slogan} »</blockquote>
             <p className="presidente-signature">
               <span aria-hidden="true" />
-              {MOT_PRESIDENTE ? `${presidente.nom}, Présidente` : `La devise du ${SITE.sigle}`}
+              {R.mot_presidente ? `${presidente.nom}, Présidente` : `La devise du ${SITE.sigle}`}
             </p>
           </div>
         </section>
