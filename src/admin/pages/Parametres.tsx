@@ -97,6 +97,7 @@ export default function Parametres({ notifier }: { notifier: (m: string, ok?: bo
       ))}
       <fieldset className="a-carte a-groupe">
         <legend>Chiffres clés (accueil)</legend>
+        <p className="a-aide">Valeur vide pour « Membres » = nombre de membres présentes sur le site, calculé automatiquement. Les chiffres défilent à l'affichage.</p>
         {chiffres.map((c, i) => (
           <div className="a-ligne" key={i}>
             <input aria-label="Valeur" value={c.valeur} maxLength={12} onChange={(e) => majChiffre(i, "valeur", e.target.value)} />

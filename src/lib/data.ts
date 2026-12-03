@@ -175,7 +175,7 @@ export const REGLAGES_DEFAUT: Reglages = {
     { valeur: "2025", libelle: "Création" },
     { valeur: "9", libelle: "Dirigeantes au bureau" },
     { valeur: "6", libelle: "Départements" },
-    { valeur: "10 €", libelle: "Cotisation par mois" },
+    { valeur: "", libelle: "Membres" }, // vide = nombre de membres présentes sur le site, calculé automatiquement
   ],
   bandeau: "",
 };

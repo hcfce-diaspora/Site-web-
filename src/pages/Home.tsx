@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useReveal } from "../hooks/useReveal";
 import { useActivites, useActualites, useAnnuaire, useBureau, useEvenements, useReglages } from "../lib/data";
 import ActuCarte from "../components/ActuCarte";
+import Compteur from "../components/Compteur";
 import Partners from "../components/Partners";
 import { FicheCarte } from "../components/Annuaire";
 import Icone from "../components/Icone";
@@ -128,9 +129,9 @@ export default function Home() {
       <HeroImmersif />
 
       <section className="chiffres" aria-label="Chiffres clés">
-        {R.chiffres.map(({ valeur: n, libelle: l }, i) => (
+        {R.chiffres.map(({ valeur, libelle: l }, i) => (
           <div className="chiffre reveal" key={l} style={{ transitionDelay: `${i * 0.06}s` }}>
-            <strong>{n}</strong>
+            <Compteur valeur={valeur || (/membre/i.test(l) ? String(ANNUAIRE.length) : "")} />
             <span>{l}</span>
           </div>
         ))}

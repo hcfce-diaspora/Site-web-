@@ -74,11 +74,18 @@ insert into public.parametres_site (id, donnees) values (1, jsonb_build_object(
     jsonb_build_object('valeur', '2025', 'libelle', 'Création'),
     jsonb_build_object('valeur', '9', 'libelle', 'Dirigeantes au bureau'),
     jsonb_build_object('valeur', '6', 'libelle', 'Départements'),
-    jsonb_build_object('valeur', '10 €', 'libelle', 'Cotisation par mois')
+    jsonb_build_object('valeur', '', 'libelle', 'Membres')
   ),
   'bandeau', ''
 ))
 on conflict (id) do nothing;
+
+-- Chiffres clés : « Cotisation par mois » remplacé par « Membres » (vide = calcul automatique)
+update public.parametres_site
+set donnees = jsonb_set(donnees, '{chiffres}', (
+  select jsonb_agg(case when c ->> 'libelle' = 'Cotisation par mois' then jsonb_build_object('valeur', '', 'libelle', 'Membres') else c end)
+  from jsonb_array_elements(donnees -> 'chiffres') c))
+where id = 1 and donnees -> 'chiffres' @> '[{"libelle": "Cotisation par mois"}]';
 
 -- ---------------------------------------------------------------------
 -- 4. Activités et questions fréquentes
