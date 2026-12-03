@@ -233,7 +233,7 @@ function MfaCode({ onFini, deconnexion }: { onFini: () => void; deconnexion: () 
         </label>
         {erreur && <p className="a-alerte" role="alert">{erreur}</p>}
         <button className="a-btn a-btn-plein">Valider</button>
-        <p className="a-aide">Téléphone perdu ? La super administratrice peut réinitialiser votre double authentification depuis Supabase.</p>
+        <p className="a-aide">Téléphone perdu ? La super administratrice peut réinitialiser votre double authentification depuis « Comptes et rôles ».</p>
         <button type="button" className="a-lien" onClick={deconnexion}>Se déconnecter</button>
       </form>
     </Ecran>
