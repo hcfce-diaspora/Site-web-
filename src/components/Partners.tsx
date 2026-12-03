@@ -9,8 +9,8 @@ export default function Partners({ titre = "Ils nous accompagnent", cta = true }
   const PARTENAIRES = usePartenaires();
   const vides = PARTENAIRES.length === 0;
   const items: Partenaire[] = vides ? Array.from({ length: EMPLACEMENTS }, (_, i) => ({ nom: `Emplacement ${i + 1}`, categorie: "partenaire" as const })) : PARTENAIRES;
-  // Le défilement continu n'a de sens qu'avec de vrais logos ; la piste est doublée pour boucler sans saut.
-  const piste = vides ? items : [...items, ...items];
+  // Grille fixe, sans défilement : tous les logos visibles d'un coup d'œil.
+  const piste = items;
 
   return (
     <section className="section partenaires" aria-labelledby="titre-partenaires">
@@ -20,7 +20,7 @@ export default function Partners({ titre = "Ils nous accompagnent", cta = true }
           <h2 className="reveal" id="titre-partenaires">{titre}</h2>
         </div>
       </div>
-      <div className={vides ? "logos statique reveal" : "logos reveal"}>
+      <div className={vides ? "logos statique vides reveal" : "logos statique reveal"}>
         <ul className="piste">
           {piste.map((p, i) => (
             <li key={`${p.nom}-${i}`} className="logo-slot" aria-hidden={i >= items.length || undefined}>

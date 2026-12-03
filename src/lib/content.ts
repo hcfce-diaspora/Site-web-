@@ -100,7 +100,14 @@ export const ANNUAIRE: FicheMembre[] = BUREAU.map((b) => ({
 
 /** Partenaires : remplacer les emplacements par les vrais logos dès réception. */
 export type Partenaire = { nom: string; logo?: string; site?: string; categorie: "sponsor" | "institutionnel" | "media" | "partenaire" };
-export const PARTENAIRES: Partenaire[] = [];
+export const PARTENAIRES: Partenaire[] = [
+  { nom: "UBA — United Bank for Africa", logo: "/img/partenaires/uba.webp", site: "https://www.ubagroup.com", categorie: "partenaire" },
+  { nom: "Orange", logo: "/img/partenaires/orange.webp", site: "https://www.orange.com", categorie: "partenaire" },
+  { nom: "Chevron", logo: "/img/partenaires/chevron.webp", site: "https://www.chevron.com", categorie: "partenaire" },
+  { nom: "Coca-Cola", logo: "/img/partenaires/coca-cola.webp", site: "https://www.coca-cola.com", categorie: "partenaire" },
+  { nom: "Hikvision", logo: "/img/partenaires/hikvision.webp", site: "https://www.hikvision.com", categorie: "partenaire" },
+  { nom: "HP", logo: "/img/partenaires/hp.webp", site: "https://www.hp.com", categorie: "partenaire" },
+];
 
 /** Nos activités (inspirées des départements et des statuts) : une ligne chacune. */
 export const ACTIVITES = [
