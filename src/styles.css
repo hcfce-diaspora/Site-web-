@@ -526,7 +526,7 @@ main .btn[href="/adherer"]:hover { background: #9c3279; }
 .jb-center p { background: none; color: var(--magenta); }
 
 /* Accueil immersif : photo nette recadrée qui se range dans un cadre ; le texte apparaît dessous */
-.hero-imm { position: relative; height: 200vh; --hh: 96px; --cadre: 46vh; }
+.hero-imm { position: relative; height: 200vh; --hh: 96px; /* le cadre laisse toujours ~430 px au texte */ --cadre: max(200px, min(46vh, calc(100vh - var(--hh) - 470px))); }
 .hi-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .hi-cadre {
   position: absolute; overflow: hidden;
@@ -535,14 +535,14 @@ main .btn[href="/adherer"]:hover { background: #9c3279; }
   border-radius: calc(var(--p, 0) * 22px); box-shadow: 0 20px 50px rgba(43, 43, 46, calc(var(--p, 0) * 0.12));
 }
 .hi-cadre picture, .hi-cadre img { display: block; width: 100%; height: 100%; }
-.hi-cadre img { object-fit: cover; object-position: 50% 30%; }
+.hi-cadre img { object-fit: cover; object-position: 50% 12%; }
 .hi-texte {
   position: absolute; left: 0; right: 0; top: calc(var(--hh) + 24px + var(--cadre) + 3.5vh); margin: 0 auto; max-width: 54rem; padding: 0 1.5rem;
   text-align: center; opacity: var(--t, 0); transform: translateY(calc((1 - var(--t, 0)) * 40px));
 }
 .hi-texte h1 { font-size: clamp(2rem, 3.6vw, 3.3rem); margin: 0.3rem 0 0; }
 .hi-texte .eyebrow { margin-bottom: 0.4rem; }
-.hi-texte .lead { margin: 0.9rem auto 1.4rem; max-width: 44rem; font-size: 1.05rem; }
+.hi-texte .lead { margin: 0.9rem auto 1.4rem; max-width: 50rem; font-size: 1.02rem; }
 .hi-texte .actions { justify-content: center; margin-top: 0; }
 .hi-hint { position: absolute; bottom: 3vh; left: 50%; transform: translateX(-50%); font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); opacity: calc(1 - var(--p, 0) * 4); }
 .hi-hint::after { content: ""; display: block; width: 1px; height: 40px; margin: 0.6rem auto 0; background: #fff; animation: drip 2s infinite; }
