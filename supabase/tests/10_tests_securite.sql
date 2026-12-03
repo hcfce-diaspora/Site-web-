@@ -51,7 +51,7 @@ select pg_temp.essai('Annuaire : le public lit les fiches publiées', 'anon', nu
 select pg_temp.essai('Annuaire : le public NE PEUT PAS modifier une fiche', 'anon', null, $q$update public.annuaire_membres set entreprise='Pirate'$q$, false);
 select pg_temp.essai('Annuaire : un compte non autorisé NE PEUT PAS créer de fiche', 'authenticated', '00000000-0000-0000-0000-000000000003', $q$insert into public.annuaire_membres (slug,nom) values ('pirate','Pirate')$q$, false);
 select pg_temp.essai('Actualités : la communication rédige un brouillon', 'authenticated', '00000000-0000-0000-0000-000000000001', $q$insert into public.actualites (slug,titre,resume,contenu) values ('test','Titre test','Résumé','Texte')$q$, true);
-select pg_temp.essai('Actualités : le public NE VOIT PAS un brouillon', 'anon', null, 'select * from public.actualites', false);
+select pg_temp.essai('Actualités : le public NE VOIT PAS un brouillon', 'anon', null, $q$select * from public.actualites where slug = 'test'$q$, false);
 select pg_temp.essai('Actualités : le public NE PEUT PAS écrire d''article', 'anon', null, $q$insert into public.actualites (slug,titre,resume,contenu,publie) values ('pirate','Pirate','x','x',true)$q$, false);
 select pg_temp.essai('Actualités : un compte non autorisé NE PEUT PAS publier', 'authenticated', '00000000-0000-0000-0000-000000000003', $q$update public.actualites set publie=true$q$, false);
 -- Espace d'administration
