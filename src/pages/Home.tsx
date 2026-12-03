@@ -54,7 +54,7 @@ function HeroImmersif() {
       <div className="hi-sticky">
         <div className="hi-cadre">
           <picture>
-            <source media="(max-width: 700px)" srcSet="/img/accueil-groupe.webp" />
+            <source media="(max-width: 700px)" srcSet="/img/accueil-groupe-mobile.webp" />
             <img
               src="/img/accueil-groupe.webp"
               srcSet="/img/accueil-groupe-1200.webp 1200w, /img/accueil-groupe.webp 2400w"
