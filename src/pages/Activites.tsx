@@ -23,12 +23,17 @@ export default function Activites() {
       <section className="section">
         <div className="grid3 activites">
           {ACTIVITES.map((a, i) => (
-            <article className="card activite reveal" key={a.cle} style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>
-              <span className="pilier-icone">
-                <Icone nom={a.cle} />
-              </span>
-              <h3>{a.titre}</h3>
-              <p>{a.texte}</p>
+            <article className="activite reveal" key={a.cle} style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>
+              <div className="activite-img">
+                <img src={`/img/activites/${a.cle}.webp`} alt="" width="960" height="600" loading="lazy" />
+                <span className="pilier-icone">
+                  <Icone nom={a.cle} />
+                </span>
+              </div>
+              <div className="activite-corps">
+                <h3>{a.titre}</h3>
+                <p>{a.texte}</p>
+              </div>
             </article>
           ))}
         </div>
