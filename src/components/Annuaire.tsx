@@ -32,9 +32,10 @@ export function FicheCarte({ m, lien, onOpen }: { m: FicheMembre; lien?: boolean
         <LogoEntreprise m={m} taille={52} />
       </div>
       <div className="fc-corps">
-        {m.secteur ? <p className="fc-secteur">{m.secteur}</p> : <p className="fc-secteur vide">Secteur à compléter</p>}
+        {m.secteur && <p className="fc-secteur">{m.secteur}</p>}
         <h3>{m.nom}</h3>
-        <p className="fc-ent">{m.entreprise || "Entreprise à compléter"}</p>
+        {m.fonction && <p className={/^présidente$/i.test(m.fonction) ? "bg-fonction presidente" : "bg-fonction"}>{m.fonction}</p>}
+        {m.entreprise && <p className="fc-ent">{m.entreprise}</p>}
         {lieu(m) && <p className="fc-lieu">{lieu(m)}</p>}
         <span className="fc-plus" aria-hidden="true">Voir la fiche →</span>
       </div>

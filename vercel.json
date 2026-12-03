@@ -55,5 +55,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/bureau",
+      "destination": "/membres",
+      "permanent": true
+    }
   ]
 }

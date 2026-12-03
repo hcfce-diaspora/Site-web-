@@ -6,7 +6,6 @@ import JoinTransition from "./JoinTransition";
 
 const NAV = [
   ["/le-hcfced", "Le HCFCED"],
-  ["/bureau", "Le bureau"],
   ["/membres", "Membres"],
   ["/departements", "Départements"],
   ["/evenements", "Événements"],
@@ -77,8 +76,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <nav className="footer-col" aria-label="Le réseau">
             <h2>Le réseau</h2>
             <Link to="/le-hcfced">Le HCFCED</Link>
-            <Link to="/bureau">Le bureau</Link>
-            <Link to="/membres">Annuaire des membres</Link>
+            <Link to="/membres">Bureau et membres</Link>
             <Link to="/departements">Départements</Link>
             <Link to="/partenaires">Partenaires</Link>
           </nav>

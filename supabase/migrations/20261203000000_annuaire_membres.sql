@@ -3,6 +3,8 @@
 -- (entreprise, logo, activité, coordonnées professionnelles).
 -- Lecture publique des seules fiches publiées (accord de la membre) ;
 -- création et modification réservées aux rôles éditeurs.
+-- Lien avec le bureau : même « slug » que dans membres_bureau (une personne = une fiche) ;
+-- la fonction au bureau est lue dans membres_bureau, pas ici.
 -- =====================================================================
 
 create table if not exists public.annuaire_membres (
@@ -10,7 +12,6 @@ create table if not exists public.annuaire_membres (
   slug          text not null unique check (slug ~ '^[a-z0-9-]{2,80}$'),
   nom           text not null check (char_length(nom) between 2 and 120),
   photo_url     text check (photo_url is null or photo_url ~ '^https://'),
-  fonction      text check (char_length(fonction) <= 300),
   entreprise    text check (char_length(entreprise) <= 160),
   logo_url      text check (logo_url is null or logo_url ~ '^https://'),
   secteur       text check (char_length(secteur) <= 80),

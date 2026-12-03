@@ -53,7 +53,7 @@ export default function LeHcfced() {
       <section className="section cta reveal">
         <h2>Rencontrez les femmes qui portent le réseau</h2>
         <div className="actions center">
-          <Link to="/bureau" className="btn btn-gold">Découvrir le bureau</Link>
+          <Link to="/membres" className="btn btn-gold">Découvrir le bureau et les membres</Link>
           <Link to="/departements" className="btn btn-ghost">Nos départements</Link>
         </div>
       </section>

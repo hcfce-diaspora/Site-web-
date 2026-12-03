@@ -53,34 +53,15 @@ export const PAGES: PageSeo[] = [
     jsonld: [{ "@context": "https://schema.org", "@type": "AboutPage", about: { "@id": ORG_ID } }],
   },
   {
-    path: "/bureau",
-    breadcrumb: "Bureau exécutif",
-    title: "Bureau exécutif 2026 : les dirigeantes du HCFCED",
-    description: "Rencontrez les 9 membres du bureau exécutif 2026 du Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora, présidé par Ange Sephora Boua.",
-    image: "/img/accueil-groupe-1200.webp",
-    jsonld: [
-      {
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        name: "Bureau exécutif 2026 du HCFCED",
-        itemListElement: BUREAU.map((b, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          item: { "@type": "Person", name: b.nom, jobTitle: b.fonction, worksFor: { "@id": ORG_ID } },
-        })),
-      },
-    ],
-  },
-  {
     path: "/membres",
-    breadcrumb: "Annuaire des membres",
-    title: "Annuaire des membres : femmes entrepreneures | HCFCED",
-    description: "Découvrez les femmes chefs d'entreprise du HCFCED : leurs entreprises, leurs activités et leurs savoir-faire, en France, en Afrique et dans la diaspora.",
+    breadcrumb: "Bureau et membres",
+    title: "Bureau et membres : les femmes entrepreneures du HCFCED",
+    description: "Le bureau exécutif 2026, présidé par Ange Sephora Boua, et l'annuaire des membres du HCFCED : entreprises, activités et savoir-faire.",
     jsonld: [
       {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        name: "Annuaire des membres du HCFCED",
+        name: "Bureau et membres du HCFCED",
         itemListElement: ANNUAIRE.map((m, i) => ({
           "@type": "ListItem",
           position: i + 1,
@@ -88,6 +69,7 @@ export const PAGES: PageSeo[] = [
           item: {
             "@type": "Person",
             name: m.nom,
+            ...(m.fonction ? { jobTitle: `${m.fonction} du HCFCED` } : {}),
             memberOf: { "@id": ORG_ID },
             ...(m.entreprise ? { worksFor: { "@type": "Organization", name: m.entreprise, ...(m.site ? { url: m.site } : {}) } } : {}),
           },

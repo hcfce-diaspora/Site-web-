@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import { useReveal } from "./hooks/useReveal";
@@ -9,7 +9,6 @@ import Head from "./components/Head";
 
 // Les pages intérieures sont chargées à la demande : l'accueil reste léger.
 const LeHcfced = lazyPage(() => import("./pages/LeHcfced"));
-const Bureau = lazyPage(() => import("./pages/Bureau"));
 const Membres = lazyPage(() => import("./pages/Membres"));
 const Departements = lazyPage(() => import("./pages/Departements"));
 const Evenements = lazyPage(() => import("./pages/Evenements"));
@@ -55,7 +54,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/le-hcfced" element={page(<LeHcfced />)} />
-          <Route path="/bureau" element={page(<Bureau />)} />
+          <Route path="/bureau" element={<Navigate to="/membres" replace />} />
           <Route path="/membres" element={page(<Membres />)} />
           <Route path="/departements" element={page(<Departements />)} />
           <Route path="/evenements" element={page(<Evenements />)} />

@@ -31,10 +31,14 @@ export default function Membres() {
     return norm(q).split(/\s+/).every((w) => t.includes(w));
   });
 
+  // Une seule liste : les membres du bureau (avec une fonction) d'abord, puis les autres membres.
+  const bureau = liste.filter((m) => m.fonction);
+  const membres = liste.filter((m) => !m.fonction);
+
   return (
     <>
-      <PageHero eyebrow="Annuaire des membres" title="Les entrepreneures du réseau">
-        Découvrez leurs entreprises et leurs activités.
+      <PageHero eyebrow="Bureau et membres" title="Les femmes du réseau">
+        Le bureau exécutif et les entrepreneures membres, avec leurs entreprises.
       </PageHero>
 
       <section className="section">
@@ -58,14 +62,33 @@ export default function Membres() {
           </p>
         </div>
 
-        <ul className="annuaire-grille">
-          {liste.map((m, i) => (
-            <li className="reveal" key={m.slug} id={m.slug} style={{ transitionDelay: `${(i % 4) * 0.06}s` }}>
-              <FicheCarte m={m} onOpen={() => ouvrir(m.slug)} />
-            </li>
-          ))}
-        </ul>
         {liste.length === 0 && <p className="muted center-text">Aucune membre ne correspond à cette recherche.</p>}
+
+        {bureau.length > 0 && (
+          <>
+            <h2 className="groupe-titre reveal" id="bureau">Le bureau exécutif 2026</h2>
+            <ul className="annuaire-grille">
+              {bureau.map((m, i) => (
+                <li className="reveal" key={m.slug} id={m.slug} style={{ transitionDelay: `${(i % 4) * 0.06}s` }}>
+                  <FicheCarte m={m} onOpen={() => ouvrir(m.slug)} />
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {(membres.length > 0 || !q) && <h2 className="groupe-titre reveal">Les membres</h2>}
+        {membres.length > 0 ? (
+          <ul className="annuaire-grille">
+            {membres.map((m, i) => (
+              <li className="reveal" key={m.slug} id={m.slug} style={{ transitionDelay: `${(i % 4) * 0.06}s` }}>
+                <FicheCarte m={m} onOpen={() => ouvrir(m.slug)} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          !q && <p className="muted reveal">Les fiches des membres seront publiées ici, avec leur accord.</p>
+        )}
       </section>
 
       <section className="section cta reveal">

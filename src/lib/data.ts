@@ -93,30 +93,49 @@ export function usePartenaires() {
   });
 }
 
+/**
+ * Bureau et annuaire reliés par le même identifiant (« slug ») : une personne = une seule fiche.
+ * La fonction vient du bureau, l'entreprise et l'activité viennent de l'annuaire ;
+ * les membres du bureau apparaissent en premier, dans l'ordre du bureau.
+ */
 export function useAnnuaire() {
   return useLive<FicheMembre[]>(ANNUAIRE, async () => {
     const sb = await getSupabase();
-    const { data, error } = await sb
-      .from("annuaire_membres")
-      .select("slug, nom, photo_url, fonction, entreprise, logo_url, secteur, ville, pays, activite, services, site_url, email_pro, telephone_pro, reseaux")
-      .order("ordre");
+    const [{ data, error }, bureau] = await Promise.all([
+      sb
+        .from("annuaire_membres")
+        .select("slug, nom, photo_url, entreprise, logo_url, secteur, ville, pays, activite, services, site_url, email_pro, telephone_pro, reseaux")
+        .order("ordre"),
+      fetchMembres().catch(() => [] as RowMembre[]),
+    ]);
     if (error) throw error;
-    return (data ?? []).map((m) => ({
-      slug: m.slug,
-      nom: m.nom,
-      photo: m.photo_url || PHOTO_PROVISOIRE,
-      fonction: m.fonction ?? undefined,
-      entreprise: m.entreprise ?? "",
-      logo: m.logo_url ?? undefined,
-      secteur: m.secteur ?? "",
-      ville: m.ville ?? "",
-      pays: m.pays ?? "",
-      activite: m.activite ?? "",
-      services: m.services ?? [],
-      site: m.site_url ?? undefined,
-      email: m.email_pro ?? undefined,
-      telephone: m.telephone_pro ?? undefined,
-      reseaux: m.reseaux ?? [],
-    }));
+    const fiches = new Map(
+      (data ?? []).map((m) => [
+        m.slug as string,
+        {
+          slug: m.slug,
+          nom: m.nom,
+          photo: m.photo_url || PHOTO_PROVISOIRE,
+          entreprise: m.entreprise ?? "",
+          logo: m.logo_url ?? undefined,
+          secteur: m.secteur ?? "",
+          ville: m.ville ?? "",
+          pays: m.pays ?? "",
+          activite: m.activite ?? "",
+          services: m.services ?? [],
+          site: m.site_url ?? undefined,
+          email: m.email_pro ?? undefined,
+          telephone: m.telephone_pro ?? undefined,
+          reseaux: m.reseaux ?? [],
+        } as FicheMembre,
+      ]),
+    );
+    const vide = (slug: string, nom: string): FicheMembre => ({ slug, nom, photo: PHOTO_PROVISOIRE, entreprise: "", secteur: "", ville: "", pays: "", activite: "", services: [] });
+    const duBureau = bureau.map((b) => {
+      const f = fiches.get(b.slug) ?? vide(b.slug, b.nom);
+      fiches.delete(b.slug);
+      return { ...f, nom: b.nom, fonction: b.fonction, photo: f.photo !== PHOTO_PROVISOIRE ? f.photo : b.photo_url || PHOTO_PROVISOIRE };
+    });
+    return [...duBureau, ...fiches.values()];
   });
 }

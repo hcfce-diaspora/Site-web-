@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useReveal } from "../hooks/useReveal";
 import { useAnnuaire, useBureau, useEvenements } from "../lib/data";
-import BureauGrille from "../components/BureauGrille";
 import Partners from "../components/Partners";
 import { FicheCarte } from "../components/Annuaire";
 import { MOT_PRESIDENTE } from "../lib/content";
@@ -164,28 +163,15 @@ export default function Home() {
             <p className="eyebrow reveal">Le bureau</p>
             <h2 className="reveal">Des femmes qui portent le réseau</h2>
           </div>
-          <Link to="/bureau" className="btn btn-ghost reveal">Découvrir tout le bureau</Link>
-        </div>
-        <BureauGrille membres={BUREAU.slice(1, 5)} />
-      </section>
-
-      <section className="section">
-        <div className="section-head">
-          <div>
-            <p className="eyebrow reveal">L'annuaire</p>
-            <h2 className="reveal">Nos membres</h2>
-          </div>
+          <Link to="/membres" className="btn btn-ghost reveal">Voir le bureau et les membres</Link>
         </div>
         <ul className="annuaire-grille">
-          {ANNUAIRE.slice(0, 4).map((m, i) => (
+          {ANNUAIRE.filter((m) => m.fonction).slice(1, 5).map((m, i) => (
             <li className="reveal" key={m.slug} style={{ transitionDelay: `${i * 0.08}s` }}>
               <FicheCarte m={m} lien />
             </li>
           ))}
         </ul>
-        <p className="center-text">
-          <Link to="/membres" className="btn btn-ghost reveal">Voir tout l'annuaire</Link>
-        </p>
       </section>
 
       <section className="section">

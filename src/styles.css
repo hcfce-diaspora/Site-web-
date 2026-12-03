@@ -669,3 +669,6 @@ h1 em { font-style: italic; }
 .mission { padding-bottom: 1.5rem; }
 .mission + .presidente { padding-top: 1.5rem; }
 @media (max-width: 700px) { .pilier-icone { width: 60px; height: 60px; } .pilier-icone svg { width: 28px; height: 28px; } }
+
+.groupe-titre { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 1.5rem 0 1.2rem; }
+.fc-corps .bg-fonction { margin: 0.1rem 0 0.2rem; font-size: 0.8rem; }
