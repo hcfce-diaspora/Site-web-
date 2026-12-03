@@ -8,10 +8,36 @@ import { FicheCarte } from "../components/Annuaire";
 import { MOT_PRESIDENTE } from "../lib/content";
 import { SITE } from "../lib/site";
 
+const ICONES = {
+  // Réseau : des points reliés entre eux
+  connecter: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="5" r="2.4" />
+      <circle cx="5" cy="18" r="2.4" />
+      <circle cx="19" cy="18" r="2.4" />
+      <path d="M10.8 7.1 6.2 15.9M13.2 7.1l4.6 8.8M7.4 18h9.2" />
+    </svg>
+  ),
+  // Accompagnement : deux mains qui se serrent
+  accompagner: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m11 17 2 2a1.4 1.4 0 0 0 2-2" />
+      <path d="m14 14 2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a2.8 2.8 0 0 0-4 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a5 5 0 0 1 6 -.8l.5.3a2 2 0 0 0 1.4.2L21 5" />
+      <path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1.4 1.4 0 0 0 2-2M3 4h8" />
+    </svg>
+  ),
+  // Valorisation : une étoile
+  valoriser: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9z" />
+    </svg>
+  ),
+};
+
 const PILIERS = [
-  { n: "01", titre: "Connecter", texte: "Relier les femmes chefs d'entreprise de la diaspora entre la France, l'Afrique et le monde." },
-  { n: "02", titre: "Accompagner", texte: "Partager les expériences, ouvrir des portes, soutenir chaque projet à chaque étape." },
-  { n: "03", titre: "Valoriser", texte: "Rendre visibles les réussites des femmes entrepreneures et inspirer la génération suivante." },
+  { icone: ICONES.connecter, titre: "Connecter", texte: "Relier les femmes chefs d'entreprise de la diaspora entre la France, l'Afrique et le monde." },
+  { icone: ICONES.accompagner, titre: "Accompagner", texte: "Partager les expériences, ouvrir des portes, soutenir chaque projet à chaque étape." },
+  { icone: ICONES.valoriser, titre: "Valoriser", texte: "Rendre visibles les réussites des femmes entrepreneures et inspirer la génération suivante." },
 ];
 
 /**
@@ -100,13 +126,17 @@ export default function Home() {
     <div ref={root} className="home">
       <HeroImmersif />
 
-      <section className="section">
-        <p className="eyebrow reveal">Notre mission</p>
-        <h2 className="reveal">Nos trois piliers</h2>
+      <section className="section mission">
+        <div className="mission-head">
+          <h2 className="reveal">Notre mission</h2>
+          <p className="lead reveal">
+            Fédérer, accompagner et faire rayonner les femmes chefs d'entreprise de la diaspora, autour de trois piliers.
+          </p>
+        </div>
         <div className="grid3">
           {PILIERS.map((p, i) => (
-            <article className="card pilier reveal" style={{ transitionDelay: `${i * 0.1}s` }} key={p.n}>
-              <span className="num">{p.n}</span>
+            <article className="card pilier reveal" style={{ transitionDelay: `${i * 0.1}s` }} key={p.titre}>
+              <span className="pilier-icone">{p.icone}</span>
               <h3>{p.titre}</h3>
               <p>{p.texte}</p>
             </article>

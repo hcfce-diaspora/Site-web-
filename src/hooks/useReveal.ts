@@ -26,7 +26,8 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
             io.unobserve(e.target);
           }
         }),
-      { rootMargin: "0px 0px -12% 0px" },
+      // déclenché juste avant l'entrée à l'écran : jamais de zone vide
+      { rootMargin: "0px 0px 15% 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
