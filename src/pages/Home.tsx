@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useReveal } from "../hooks/useReveal";
 import { useAnnuaire, useBureau, useEvenements } from "../lib/data";
-import Presentation from "../components/Presentation";
+import BureauGrille from "../components/BureauGrille";
 import Partners from "../components/Partners";
 import { FicheCarte } from "../components/Annuaire";
 import { MOT_PRESIDENTE } from "../lib/content";
@@ -34,7 +34,7 @@ function HeroImmersif() {
       const tot = el.offsetHeight - window.innerHeight;
       const p = Math.min(1, Math.max(0, -r.top / tot));
       el.style.setProperty("--p", p.toFixed(4));
-      el.style.setProperty("--t", Math.min(1, Math.max(0, (p - 0.55) / 0.4)).toFixed(4));
+      el.style.setProperty("--t", Math.min(1, Math.max(0, (p - 0.45) / 0.45)).toFixed(4));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(maj);
@@ -134,23 +134,15 @@ export default function Home() {
         </section>
       )}
 
-      <section className="section pres-head">
-        <p className="eyebrow reveal">Le bureau</p>
-        <h2 className="reveal">Des femmes qui portent le réseau</h2>
-      </section>
-      <Presentation
-        label="Présentation du bureau"
-        slides={BUREAU.slice(1, 4).map((b) => ({
-          key: b.slug,
-          photo: b.photo,
-          eyebrow: "Bureau exécutif 2026",
-          title: b.nom,
-          subtitle: b.fonction,
-          accent: "var(--green)",
-        }))}
-      />
-      <section className="section center-text">
-        <Link to="/bureau" className="btn btn-ghost reveal">Découvrir tout le bureau</Link>
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow reveal">Le bureau</p>
+            <h2 className="reveal">Des femmes qui portent le réseau</h2>
+          </div>
+          <Link to="/bureau" className="btn btn-ghost reveal">Découvrir tout le bureau</Link>
+        </div>
+        <BureauGrille membres={BUREAU.slice(1, 5)} />
       </section>
 
       <section className="section">

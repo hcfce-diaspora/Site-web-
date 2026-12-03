@@ -80,8 +80,8 @@ main { position: relative; }
 .scroll-hint { margin-top: 3rem; font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
 .scroll-hint::after { content: ""; display: block; width: 1px; height: 48px; margin-top: 0.8rem; background: linear-gradient(var(--gold), transparent); animation: drip 2s infinite; }
 @keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 60% { transform: scaleY(1); transform-origin: top; } 100% { transform: scaleY(1); opacity: 0; } }
-.section { padding: 6rem clamp(1.2rem, 6vw, 6rem); max-width: 80rem; margin: 0 auto; }
-.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.section { padding: 3.5rem clamp(1.2rem, 6vw, 6rem); max-width: 80rem; margin: 0 auto; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.2rem; }
 .card {
   height: 100%; padding: 2.2rem; border-radius: 22px; border: 1px solid var(--line);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
@@ -207,7 +207,7 @@ body.menu-open { overflow: hidden; }
 
 /* Pages intérieures */
 .page-loading { min-height: 100vh; }
-.page-hero { position: relative; overflow: hidden; padding: 10rem clamp(1.2rem, 6vw, 6rem) 4rem; min-height: 56vh; display: flex; align-items: flex-end; }
+.page-hero { position: relative; overflow: hidden; padding: 8rem clamp(1.2rem, 6vw, 6rem) 1rem; display: flex; align-items: flex-end; max-width: 80rem; margin: 0 auto; }
 .page-hero-text { position: relative; max-width: 52rem; animation: fadeUp 0.9s cubic-bezier(.2,.7,.2,1) both; }
 .page-hero h1 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); }
 .page-hero.has-image { flex-direction: column; align-items: stretch; gap: 2.5rem; min-height: 0; }
@@ -330,7 +330,8 @@ body.menu-open { overflow: hidden; }
   .gallery { grid-template-columns: 1fr; }
   .ring-wrap { --r: 250px; --w: 150px; }
   .event { grid-template-columns: 1fr; gap: 0.6rem; }
-  .page-hero { padding-top: 8rem; min-height: 46vh; }
+  .page-hero { padding-top: 6.5rem; }
+  .section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
 }
 @media (max-width: 560px) {
   .grid4, .members, .form, .steps { grid-template-columns: 1fr; }
@@ -341,47 +342,7 @@ body.menu-open { overflow: hidden; }
   .panorama img { animation: none; }
 }
 
-/* Présentation immersive (membres, départements) */
-.pres { position: relative; }
-.pres-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-.pres-light { position: absolute; left: 8%; width: 46%; top: -10%; height: 100%; background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255, 220, 150, 0.22), transparent 70%), conic-gradient(from 180deg at 50% 0%, transparent 160deg, rgba(255,255,255,0.06) 172deg, rgba(255,255,255,0.1) 180deg, rgba(255,255,255,0.06) 188deg, transparent 200deg); pointer-events: none; }
-.pres-floor { position: absolute; left: 0; width: 62%; bottom: 0; height: 32%; background: radial-gradient(ellipse 45% 40% at 50% 60%, rgba(79, 143, 232, 0.25), transparent 70%); pointer-events: none; }
-.pres-stage { position: absolute; left: 0; top: 0; width: 62%; height: 100%; perspective: 1200px; perspective-origin: 50% 40%; }
-.pres-fig {
-  position: absolute; left: 50%; top: 50%; width: min(28vw, 340px); aspect-ratio: 4 / 5; margin: calc(min(28vw, 340px) * -0.625) 0 0 calc(min(28vw, 340px) * -0.5);
-  border-radius: 50% 50% 28px 28px / 38% 38% 28px 28px; border: 2px solid var(--accent); background: var(--navy);
-  box-shadow: 0 0 0 8px rgba(255,255,255,0.03), 0 30px 80px rgba(0,0,0,0.55), 0 0 90px color-mix(in srgb, var(--accent) 45%, transparent);
-  opacity: 0; transform-style: preserve-3d; backface-visibility: hidden;
-}
-.pres-fig img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: inherit; display: block; image-rendering: auto; }
-.pres-shadow { position: absolute; left: 10%; right: 10%; bottom: -14%; height: 9%; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.6), transparent 70%); }
-.pres-badge { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; font-size: clamp(4rem, 10vw, 8rem); font-weight: 600; color: var(--accent); background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 30%, transparent), var(--navy) 70%); }
-.pres-infos { position: absolute; left: 58%; right: 6%; top: 0; height: 100%; }
-.pres-info { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; visibility: hidden; }
-.pres-info h3 { font-size: clamp(1.8rem, 3.6vw, 3rem); margin: 0 0 0.8rem; line-height: 1.1; }
-.pres-sub { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 600; color: var(--accent); }
-.pres-text { margin: 0; color: var(--muted); max-width: 30rem; }
-.pres-info .eyebrow { color: var(--accent); }
-.pres-dots { position: absolute; right: clamp(0.8rem, 2vw, 2rem); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
-.pres-dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5); background: transparent; cursor: pointer; transition: transform 0.3s, background 0.3s; }
-.pres-dots button.on { background: var(--yellow); border-color: var(--yellow); transform: scale(1.5); }
-.pres-count { margin-top: 0.6rem; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted); writing-mode: vertical-rl; }
-.pres-static { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.5rem; }
-.pres-static li { display: flex; gap: 1.5rem; align-items: center; padding: 1.2rem; border-radius: 20px; border: 1px solid var(--line); background: var(--glass); }
-.pres-static img, .pres-static .pres-badge { width: 120px; height: 120px; flex: none; border-radius: 50%; object-fit: cover; font-size: 2.5rem; }
-.pres-static h3 { margin: 0 0 0.3rem; }
-@media (max-width: 900px) {
-  .pres-stage, .pres-floor { width: 100%; height: 58%; }
-  .pres-light { left: 15%; width: 70%; height: 60%; }
-  .pres-floor { top: 30%; bottom: auto; height: 30%; }
-  .pres-fig { width: min(52vw, 260px); margin: calc(min(52vw, 260px) * -0.625) 0 0 calc(min(52vw, 260px) * -0.5); top: 56%; }
-  .pres-infos { left: 6%; right: 12%; top: 58%; height: 42%; }
-  .pres-info { justify-content: flex-start; padding-top: 1rem; }
-  .pres-info h3 { font-size: 1.6rem; margin-bottom: 0.4rem; }
-  .pres-sub { font-size: 0.95rem; margin-bottom: 0.5rem; }
-  .pres-text { font-size: 0.9rem; }
-}
-.pres-head { padding-bottom: 0; }
+.cta .lead { margin-bottom: 1.4rem; }
 
 /* Bouton « Adhérer » : transparent, bordure lumineuse aux couleurs du logo qui tourne, halo qui respire */
 @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -497,12 +458,6 @@ body.menu-open { overflow: hidden; }
 .skip { background: var(--magenta); color: #fff; }
 .panorama img { box-shadow: var(--ombre); }
 .member img { width: 84px; height: 106px; border-radius: 14px; object-position: 50% 25%; border: 0; }
-.pres-light { display: none; }
-.pres-floor { background: radial-gradient(ellipse 45% 40% at 50% 60%, rgba(112, 155, 210, 0.22), transparent 70%); }
-.pres-fig { box-shadow: var(--ombre); border-width: 0; border-radius: 26px; }
-.pres-shadow { background: radial-gradient(ellipse, rgba(43, 43, 46, 0.15), transparent 70%); }
-.pres-dots button { border-color: var(--grey); }
-.pres-dots button.on { background: var(--magenta); border-color: var(--magenta); }
 .ring-card.is-active { border-color: var(--magenta); box-shadow: var(--ombre); }
 .ring-info p { color: var(--green); }
 @media (max-width: 1180px) {
@@ -527,7 +482,7 @@ main .btn[href="/adherer"]:hover { background: #9c3279; }
 .jb-center p { background: none; color: var(--magenta); }
 
 /* Accueil immersif : photo nette recadrée qui se range dans un cadre ; le texte apparaît dessous */
-.hero-imm { position: relative; height: 200vh; --hh: 96px; /* le cadre laisse toujours ~430 px au texte */ --cadre: max(200px, min(46vh, calc(100vh - var(--hh) - 470px))); }
+.hero-imm { position: relative; height: 160vh; --hh: 96px; /* le cadre laisse toujours ~430 px au texte */ --cadre: max(200px, min(46vh, calc(100vh - var(--hh) - 470px))); }
 .hi-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .hi-cadre {
   position: absolute; overflow: hidden;
@@ -573,13 +528,13 @@ main .btn[href="/adherer"]:hover { background: #9c3279; }
 @media (max-width: 900px) { .presidente { grid-template-columns: 1fr; } .presidente-portrait { max-width: 420px; } }
 
 /* En-tête de section avec texte à droite */
-.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 3rem; margin-bottom: 2rem; }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 3rem; margin-bottom: 1.5rem; }
 .section-head h2 { margin-bottom: 0; }
 .section-head > p { max-width: 26rem; margin: 0; }
 .pilier h3 { margin-top: 0; }
 
 /* Annuaire des membres */
-.annuaire-grille { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+.annuaire-grille { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
 .fiche-carte {
   display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; text-align: left; font: inherit; color: inherit; text-decoration: none; cursor: pointer;
   border: 1px solid var(--line); border-radius: 22px; background: var(--surface); overflow: hidden; box-shadow: var(--ombre);
@@ -662,3 +617,17 @@ main .btn[href="/adherer"]:hover { background: #9c3279; }
   .nav > a:not(.btn):hover::after, .nav > a.active:not(.btn)::after { transform: scaleX(1); }
 }
 
+
+/* Bureau en cartes */
+.fiche-carte.statique { cursor: default; }
+.fiche-carte.statique:hover { transform: none; border-color: var(--line); box-shadow: var(--ombre); }
+.fiche-carte.statique:hover .fc-photo > img { transform: none; }
+.bureau-grille .fc-corps { padding-top: 1rem; }
+.bg-fonction { margin: 0.3rem 0 0; font-size: 0.85rem; font-weight: 600; line-height: 1.4; color: var(--green); }
+.bg-fonction.presidente { color: var(--magenta); }
+.dept-resp span { display: block; }
+@media (max-width: 700px) {
+  .card { padding: 1.4rem; }
+  .num { font-size: 2.2rem; margin-bottom: 0.4rem; }
+  .panel { padding: 1.6rem; }
+}
