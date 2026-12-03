@@ -17,7 +17,7 @@ export default function Evenements() {
   return (
     <>
       <PageHero eyebrow="Agenda" title="Nos rencontres et événements">
-        Des moments pour se rencontrer, apprendre, exposer son savoir-faire et construire de nouvelles collaborations.
+        Rencontres, ateliers et salons du réseau.
       </PageHero>
       <section className="section">
         <ol className="timeline">
@@ -46,7 +46,6 @@ export default function Evenements() {
       </section>
       <section className="section cta reveal">
         <h2>Ne manquez aucun rendez-vous</h2>
-        <p className="lead">Les annonces sont aussi publiées sur nos réseaux sociaux.</p>
         <Link to="/contact" className="btn btn-ghost">Nous contacter</Link>
       </section>
     </>

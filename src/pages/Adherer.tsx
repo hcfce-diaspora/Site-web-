@@ -3,10 +3,10 @@ import MailForm from "../components/MailForm";
 import { FAQ } from "../lib/content";
 
 const AVANTAGES = [
-  { t: "Un réseau", d: "Des dirigeantes et porteuses de projets en France, en Afrique et dans la diaspora." },
-  { t: "De l'accompagnement", d: "Mentorat, formations et partage d'expertise au sein des départements." },
-  { t: "De la visibilité", d: "Vos réussites mises en lumière lors des événements et sur nos supports." },
-  { t: "Des opportunités", d: "Partenariats, achats groupés et ouverture vers de nouveaux marchés." },
+  { t: "Un réseau", d: "Des dirigeantes ici et ailleurs." },
+  { t: "De l'accompagnement", d: "Mentorat et formations." },
+  { t: "De la visibilité", d: "Vos réussites mises en avant." },
+  { t: "Des opportunités", d: "Partenariats et nouveaux marchés." },
 ];
 
 const ETAPES = ["Vous envoyez votre demande", "Le bureau l'étudie et vous contacte", "Vous réglez la cotisation", "Bienvenue dans le réseau !"];
@@ -15,7 +15,7 @@ export default function Adherer() {
   return (
     <>
       <PageHero eyebrow="Rejoindre le HCFCED" title="Votre ambition mérite un réseau à sa hauteur">
-        Vous êtes cheffe d'entreprise ou porteuse de projet ? Rejoignez une communauté de femmes engagées.
+        Cheffe d'entreprise ou porteuse de projet ? Rejoignez-nous.
       </PageHero>
       <section className="section">
         <div className="grid4">
@@ -36,7 +36,7 @@ export default function Adherer() {
           ))}
         </ol>
         <p className="muted reveal">
-          Cotisation : 10 € par mois pour les événements (statuts de l'association). L'envoi d'une demande ne vaut pas validation de l'adhésion.
+          Cotisation : 10 € par mois pour les événements. Votre demande est ensuite étudiée par le bureau.
         </p>
       </section>
       <section className="section">

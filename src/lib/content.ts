@@ -57,11 +57,9 @@ export const GALERIE = [
 
 /** Questions fréquentes (page Adhérer) : répondent aux recherches courantes sur Google. */
 export const FAQ = [
-  { q: "Qui peut adhérer au HCFCED ?", r: "Les femmes chefs d'entreprise et porteuses de projet de France, d'Afrique et de la diaspora, quel que soit leur secteur d'activité." },
-  { q: "Combien coûte l'adhésion ?", r: "Les statuts prévoient une cotisation mensuelle de 10 € pour les événements. Le montant de la cotisation annuelle est fixé par l'assemblée générale." },
-  { q: "Faut-il vivre en France pour rejoindre le réseau ?", r: "Non. Le HCFCED relie les entrepreneures de France, d'Afrique et de toute la diaspora ; le siège de l'association est à Noisy-le-Grand (Seine-Saint-Denis)." },
-  { q: "Que m'apporte le réseau ?", r: "Un réseau de dirigeantes, de l'accompagnement et du mentorat, des formations, de la visibilité pour votre activité et des opportunités d'affaires (partenariats, achats groupés, commerce international)." },
-  { q: "Comment se passe l'adhésion ?", r: "Vous envoyez votre demande via le formulaire, le bureau l'étudie et vous contacte, puis vous réglez la cotisation pour devenir membre." },
+  { q: "Qui peut adhérer ?", r: "Les femmes chefs d'entreprise et porteuses de projet, de tout secteur." },
+  { q: "Combien coûte l'adhésion ?", r: "10 € par mois pour les événements. La cotisation annuelle est fixée par l'assemblée générale." },
+  { q: "Faut-il vivre en France ?", r: "Non. Le réseau est ouvert à la France, à l'Afrique et à toute la diaspora." },
 ];
 
 /**

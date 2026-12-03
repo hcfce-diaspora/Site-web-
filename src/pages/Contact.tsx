@@ -7,7 +7,7 @@ export default function Contact() {
   return (
     <>
       <PageHero eyebrow="Contact" title="Écrivez-nous">
-        Pour rejoindre le réseau, proposer un partenariat ou vous renseigner sur nos actions.
+        Une question ? Nous vous répondons.
       </PageHero>
       <section className="section contact-grid">
         <div className="contact-cards">

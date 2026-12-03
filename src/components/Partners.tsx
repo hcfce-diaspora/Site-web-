@@ -19,7 +19,6 @@ export default function Partners({ titre = "Ils nous accompagnent", cta = true }
           <p className="eyebrow reveal">Partenaires</p>
           <h2 className="reveal" id="titre-partenaires">{titre}</h2>
         </div>
-        <p className="muted reveal">Institutions, entreprises et réseaux qui soutiennent l'entrepreneuriat féminin de la diaspora.</p>
       </div>
       <div className={vides ? "logos statique reveal" : "logos reveal"}>
         <ul className="piste">
@@ -46,7 +45,6 @@ export default function Partners({ titre = "Ils nous accompagnent", cta = true }
         <div className="part-cta reveal">
           <div>
             <strong>Devenir partenaire du HCFCED</strong>
-            <span>Visibilité, engagement et accès à un réseau de dirigeantes de France, d'Afrique et du monde.</span>
           </div>
           <Link to="/partenaires" className="btn btn-plein">Proposer un partenariat</Link>
         </div>

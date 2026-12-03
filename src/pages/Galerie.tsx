@@ -34,8 +34,7 @@ export default function Galerie() {
           <div>
             <p className="eyebrow">Vidéos</p>
             <h2>Retrouvez nos vidéos sur YouTube</h2>
-            <p className="lead">Interviews, temps forts et coulisses des événements du réseau.</p>
-          </div>
+            </div>
           <a className="btn btn-gold" href={youtube.url} target="_blank" rel="noopener noreferrer">Voir la chaîne YouTube</a>
         </div>
       </section>

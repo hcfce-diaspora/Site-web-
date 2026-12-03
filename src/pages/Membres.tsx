@@ -34,7 +34,7 @@ export default function Membres() {
   return (
     <>
       <PageHero eyebrow="Annuaire des membres" title="Les entrepreneures du réseau">
-        Entreprises, savoir-faire et activités des membres du HCFCED, de France, d'Afrique et de la diaspora.
+        Découvrez leurs entreprises et leurs activités.
       </PageHero>
 
       <section className="section">
@@ -69,8 +69,7 @@ export default function Membres() {
       </section>
 
       <section className="section cta reveal">
-        <h2>Vous êtes membre et souhaitez compléter votre fiche ?</h2>
-        <p className="lead">Envoyez-nous votre logo, la présentation de votre activité et vos coordonnées professionnelles.</p>
+        <h2>Vous êtes membre ? Complétez votre fiche</h2>
         <Link to="/contact" className="btn btn-gold">Mettre à jour ma fiche</Link>
       </section>
 

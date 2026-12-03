@@ -35,9 +35,9 @@ const ICONES = {
 };
 
 const PILIERS = [
-  { icone: ICONES.connecter, titre: "Connecter", texte: "Relier les femmes chefs d'entreprise de la diaspora entre la France, l'Afrique et le monde." },
-  { icone: ICONES.accompagner, titre: "Accompagner", texte: "Partager les expériences, ouvrir des portes, soutenir chaque projet à chaque étape." },
-  { icone: ICONES.valoriser, titre: "Valoriser", texte: "Rendre visibles les réussites des femmes entrepreneures et inspirer la génération suivante." },
+  { icone: ICONES.connecter, titre: "Connecter", texte: "Mettre en relation les entrepreneures, ici et ailleurs." },
+  { icone: ICONES.accompagner, titre: "Accompagner", texte: "Conseils, formations et soutien à chaque étape." },
+  { icone: ICONES.valoriser, titre: "Valoriser", texte: "Faire connaître les réussites de nos membres." },
 ];
 
 /**
@@ -99,10 +99,7 @@ function HeroImmersif() {
             <br />
             <em>l'audace des femmes.</em>
           </h1>
-          <p className="lead">
-            Le Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora promeut l'entrepreneuriat féminin et relie celles qui
-            entreprennent entre la France, l'Afrique et le monde.
-          </p>
+          <p className="lead">Le réseau des femmes chefs d'entreprise de France, d'Afrique et de la diaspora.</p>
           <div className="actions">
             <Link to="/adherer" className="btn btn-plein">Rejoindre le réseau</Link>
             <Link to="/le-hcfced" className="btn btn-ghost">Découvrir le HCFCED</Link>
@@ -129,9 +126,6 @@ export default function Home() {
       <section className="section mission">
         <div className="mission-head">
           <h2 className="reveal">Notre mission</h2>
-          <p className="lead reveal">
-            Fédérer, accompagner et faire rayonner les femmes chefs d'entreprise de la diaspora, autour de trois piliers.
-          </p>
         </div>
         <div className="grid3">
           {PILIERS.map((p, i) => (
@@ -179,9 +173,8 @@ export default function Home() {
         <div className="section-head">
           <div>
             <p className="eyebrow reveal">L'annuaire</p>
-            <h2 className="reveal">Nos membres et leurs entreprises</h2>
+            <h2 className="reveal">Nos membres</h2>
           </div>
-          <p className="muted reveal">Découvrez les entrepreneures du réseau, leurs activités et leurs savoir-faire.</p>
         </div>
         <ul className="annuaire-grille">
           {ANNUAIRE.slice(0, 4).map((m, i) => (
@@ -211,7 +204,7 @@ export default function Home() {
                 {next.lieu && `, ${next.lieu}`}. {next.texte}
               </p>
             ) : (
-              <p className="lead">Rencontres, ateliers et soirées du réseau seront publiés ici dès leur annonce.</p>
+              <p className="lead">Les prochaines dates seront annoncées ici.</p>
             );
           })()}
           <Link to="/evenements" className="btn btn-ghost">Voir l'agenda</Link>
@@ -222,7 +215,6 @@ export default function Home() {
 
       <section className="section cta reveal">
         <h2>Vous êtes cheffe d'entreprise de la diaspora ?</h2>
-        <p className="lead">Rejoignez un réseau qui vous ressemble et qui vous fait grandir.</p>
         <Link to="/adherer" className="btn btn-gold">Faire une demande d'adhésion</Link>
       </section>
     </div>

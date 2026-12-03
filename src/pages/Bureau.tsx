@@ -8,7 +8,7 @@ export default function Bureau() {
   return (
     <>
       <PageHero eyebrow="Bureau exécutif 2026" title="Les femmes qui font vivre le Haut Conseil">
-        Leadership, engagement, impact : découvrez les visages et les fonctions des membres du bureau.
+        Les membres du bureau exécutif.
       </PageHero>
       <section className="section">
         <BureauGrille membres={BUREAU} />

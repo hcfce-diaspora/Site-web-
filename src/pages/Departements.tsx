@@ -8,7 +8,7 @@ export default function Departements() {
   return (
     <>
       <PageHero eyebrow="Nos missions" title="Des pôles au service de l'action">
-        Chaque département porte des projets concrets et permet aux membres de contribuer selon leur expérience et leurs aspirations.
+        Six pôles pour agir ensemble.
       </PageHero>
       <section className="section">
         <div className="grid3">
@@ -39,7 +39,6 @@ export default function Departements() {
       </section>
       <section className="section cta reveal">
         <h2>Vous voulez contribuer à un département ?</h2>
-        <p className="lead">Chaque membre peut rejoindre le pôle qui correspond à son expérience.</p>
         <Link to="/adherer" className="btn btn-gold">Devenir membre</Link>
       </section>
     </>
