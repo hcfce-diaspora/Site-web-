@@ -498,3 +498,12 @@ on conflict (slug) do nothing;
 update public.membres_bureau set photo_url = '/img/membres/' || slug || '.webp'
 where (photo_url is null or photo_url like '/img/bureau/%' or photo_url like '%membre-temp%')
   and slug in (select slug from public.annuaire_membres);
+
+-- ---------------------------------------------------------------------
+-- 10. Actualités déjà publiées sur le site (ajoutées une seule fois)
+-- ---------------------------------------------------------------------
+insert into public.actualites (slug, titre, date_pub, resume, contenu, image_url, publie) values
+  ('marche-de-noel-paris-bastille', 'Marché de Noël à Paris Bastille', '2026-12-03', 'Du 4 au 6 décembre, les créatrices du réseau vous attendent pour trois jours d''exception.', 'Mode, beauté, artisanat, gastronomie, décoration et idées cadeaux : venez découvrir le savoir-faire des entrepreneures du réseau. Un moment convivial pour soutenir l''entrepreneuriat féminin avant les fêtes.', null, true),
+  ('presentation-des-voeux-2027', 'Présentation des vœux le 9 janvier', '2026-12-03', 'Une rencontre conviviale pour lancer ensemble une nouvelle année d''actions.', 'Le bureau présentera ses vœux et les projets de l''année aux membres et aux partenaires. Les informations pratiques seront publiées dans l''agenda.', null, true),
+  ('publication-journal-officiel', 'Le HCFCED publié au Journal officiel', '2025-09-23', 'L''association, déclarée le 19 septembre 2025, est officiellement publiée.', 'Le Haut Conseil des Femmes Chefs d''Entreprise de la Diaspora a été déclaré le 19 septembre 2025 et publié au Journal officiel du 23 septembre 2025 (annonce n° 2416). Son objet : promouvoir l''entrepreneuriat féminin.', '/img/galerie/affiche-1-800.webp', true)
+on conflict (slug) do nothing;
