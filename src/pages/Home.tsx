@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useReveal } from "../hooks/useReveal";
-import { useAnnuaire, useBureau, useEvenements } from "../lib/data";
+import { useActualites, useAnnuaire, useBureau, useEvenements } from "../lib/data";
+import ActuCarte from "../components/ActuCarte";
 import Partners from "../components/Partners";
 import { FicheCarte } from "../components/Annuaire";
 import { ACTIVITES, MOT_PRESIDENTE } from "../lib/content";
@@ -115,6 +116,7 @@ export default function Home() {
   const BUREAU = useBureau();
   const ANNUAIRE = useAnnuaire();
   const EVENEMENTS = useEvenements();
+  const ACTUALITES = useActualites();
   const root = useRef<HTMLDivElement>(null);
   useReveal(root);
   const presidente = BUREAU[0];
@@ -229,6 +231,23 @@ export default function Home() {
             );
           })()}
           <Link to="/evenements" className="btn btn-ghost">Voir l'agenda</Link>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow reveal">Actualités</p>
+            <h2 className="reveal">La vie du réseau</h2>
+          </div>
+          <Link to="/actualites" className="btn btn-ghost reveal">Toutes les actualités</Link>
+        </div>
+        <div className="actus">
+          {ACTUALITES.slice(0, 3).map((a, i) => (
+            <div className="reveal" key={a.slug} style={{ transitionDelay: `${i * 0.08}s` }}>
+              <ActuCarte a={a} />
+            </div>
+          ))}
         </div>
       </section>
 

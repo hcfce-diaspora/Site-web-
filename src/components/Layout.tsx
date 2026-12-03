@@ -18,11 +18,17 @@ const NAV: { to: string; label: string; sous?: [string, string][] }[] = [
   },
   { to: "/activites", label: "Nos activités" },
   { to: "/evenements", label: "Événements" },
+  {
+    to: "/actualites",
+    label: "Actualités",
+    sous: [
+      ["/actualites", "Toutes les actualités"],
+      ["/galerie", "Galerie photos et vidéos"],
+    ],
+  },
   { to: "/membres", label: "Annuaire" },
-  { to: "/galerie", label: "Galerie" },
   { to: "/contact", label: "Contact" },
 ];
-const A_PROPOS = ["/a-propos", "/departements", "/partenaires"];
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -55,7 +61,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           {NAV.map((n, i) =>
             n.sous ? (
               <div className="nav-groupe" key={n.to} style={{ ["--d" as string]: `${0.05 + i * 0.05}s` }}>
-                <NavLink to={n.to} className={A_PROPOS.includes(pathname) ? "active" : ""} aria-haspopup="true">
+                <NavLink to={n.to} className={n.sous.some(([to]) => to.split("#")[0] === pathname) ? "active" : ""} aria-haspopup="true">
                   {n.label}
                   <svg className="chevron" viewBox="0 0 12 12" aria-hidden="true">
                     <path d="m3 4.5 3 3 3-3" />
@@ -113,6 +119,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <h2>Agir</h2>
             <Link to="/activites">Nos activités</Link>
             <Link to="/evenements">Événements</Link>
+            <Link to="/actualites">Actualités</Link>
             <Link to="/membres">Annuaire</Link>
             <Link to="/galerie">Galerie</Link>
             <Link to="/adherer">Adhérer</Link>

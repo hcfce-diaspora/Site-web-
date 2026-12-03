@@ -118,3 +118,35 @@ export const HISTOIRE = [
   { date: "23 septembre 2025", titre: "Publication officielle", texte: "Parution au Journal officiel." },
   { date: "2026", titre: "Le bureau exécutif", texte: "Neuf dirigeantes et six départements au service des membres." },
 ];
+
+/**
+ * Actualités : articles courts, du plus récent au plus ancien.
+ * Uniquement des faits vérifiés (événements annoncés, documents officiels).
+ */
+export type Actualite = { slug: string; titre: string; date: string; resume: string; contenu: string; image?: string };
+export const ACTUALITES: Actualite[] = [
+  {
+    slug: "marche-de-noel-paris-bastille",
+    titre: "Marché de Noël à Paris Bastille",
+    date: "2026-12-03",
+    resume: "Du 4 au 6 décembre, les créatrices du réseau vous attendent pour trois jours d'exception.",
+    contenu:
+      "Mode, beauté, artisanat, gastronomie, décoration et idées cadeaux : venez découvrir le savoir-faire des entrepreneures du réseau. Un moment convivial pour soutenir l'entrepreneuriat féminin avant les fêtes.",
+  },
+  {
+    slug: "presentation-des-voeux-2027",
+    titre: "Présentation des vœux le 9 janvier",
+    date: "2026-12-03",
+    resume: "Une rencontre conviviale pour lancer ensemble une nouvelle année d'actions.",
+    contenu: "Le bureau présentera ses vœux et les projets de l'année aux membres et aux partenaires. Les informations pratiques seront publiées dans l'agenda.",
+  },
+  {
+    slug: "publication-journal-officiel",
+    titre: "Le HCFCED publié au Journal officiel",
+    date: "2025-09-23",
+    resume: "L'association, déclarée le 19 septembre 2025, est officiellement publiée.",
+    contenu:
+      "Le Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora a été déclaré le 19 septembre 2025 et publié au Journal officiel du 23 septembre 2025 (annonce n° 2416). Son objet : promouvoir l'entrepreneuriat féminin.",
+    image: "/img/galerie/affiche-1-800.webp",
+  },
+];

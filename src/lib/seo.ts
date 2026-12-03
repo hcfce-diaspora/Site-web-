@@ -1,5 +1,5 @@
 import { SITE } from "./site";
-import { ACTIVITES, ANNUAIRE, BUREAU, EVENEMENTS, FAQ } from "./content";
+import { ACTIVITES, ACTUALITES, ANNUAIRE, BUREAU, EVENEMENTS, FAQ } from "./content";
 
 /**
  * Référencement de chaque page : titre (≤ 60 caractères), description (≤ 155 caractères),
@@ -63,6 +63,32 @@ export const PAGES: PageSeo[] = [
         "@type": "ItemList",
         name: "Activités du HCFCED",
         itemListElement: ACTIVITES.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.titre, description: a.texte })),
+      },
+    ],
+  },
+  {
+    path: "/actualites",
+    breadcrumb: "Actualités",
+    title: "Actualités du réseau des femmes chefs d'entreprise | HCFCED",
+    description: "Les dernières nouvelles du HCFCED : événements, rencontres et vie du réseau des femmes chefs d'entreprise de la diaspora.",
+    jsonld: [
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Actualités du HCFCED",
+        itemListElement: ACTUALITES.map((a, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "NewsArticle",
+            headline: a.titre,
+            datePublished: a.date,
+            description: a.resume,
+            url: abs(`/actualites#${a.slug}`),
+            publisher: { "@id": ORG_ID },
+            ...(a.image ? { image: abs(a.image) } : {}),
+          },
+        })),
       },
     ],
   },

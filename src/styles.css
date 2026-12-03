@@ -747,3 +747,19 @@ h1 em { font-style: italic; }
 .histoire strong { font-size: 1.05rem; }
 .histoire li > span:last-child { color: var(--muted); font-size: 0.92rem; }
 @media (max-width: 800px) { .histoire { grid-template-columns: 1fr; } }
+
+/* Actualités */
+.actus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.actus > div { display: flex; }
+.actu { display: flex; flex-direction: column; width: 100%; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--ombre); overflow: hidden; scroll-margin-top: 110px; }
+.actu-img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+.actu-corps { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.4rem; flex: 1; }
+.actu time { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); }
+.actu h3 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
+.actu-resume { margin: 0; color: var(--muted); }
+.actu-lien, .actu summary { margin-top: auto; padding-top: 0.6rem; font-weight: 600; font-size: 0.9rem; color: var(--magenta); text-decoration: none; cursor: pointer; }
+.actu details { margin-top: auto; }
+.actu details p { margin: 0.6rem 0 0; }
+.actu details[open] summary { color: var(--muted); }
+@media (max-width: 1000px) { .actus { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .actus { grid-template-columns: 1fr; } }

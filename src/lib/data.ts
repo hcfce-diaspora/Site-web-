@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getSupabase, supabaseActif } from "./supabase";
-import { ANNUAIRE, BUREAU, DEPARTEMENTS, EVENEMENTS, GALERIE, PARTENAIRES, PHOTO_PROVISOIRE, type FicheMembre, type Membre, type Partenaire } from "./content";
+import { ACTUALITES, ANNUAIRE, BUREAU, DEPARTEMENTS, EVENEMENTS, GALERIE, PARTENAIRES, PHOTO_PROVISOIRE, type Actualite, type FicheMembre, type Membre, type Partenaire } from "./content";
 
 /**
  * Contenus du site : affichés immédiatement depuis src/lib/content.ts (et dans les pages pré-générées pour Google),
@@ -137,5 +137,14 @@ export function useAnnuaire() {
       return { ...f, nom: b.nom, fonction: b.fonction, photo: f.photo !== PHOTO_PROVISOIRE ? f.photo : b.photo_url || PHOTO_PROVISOIRE };
     });
     return [...duBureau, ...fiches.values()];
+  });
+}
+
+export function useActualites() {
+  return useLive<Actualite[]>(ACTUALITES, async () => {
+    const sb = await getSupabase();
+    const { data, error } = await sb.from("actualites").select("slug, titre, date_pub, resume, contenu, image_url").order("date_pub", { ascending: false });
+    if (error) throw error;
+    return (data ?? []).map((a) => ({ slug: a.slug, titre: a.titre, date: a.date_pub, resume: a.resume, contenu: a.contenu, image: a.image_url ?? undefined }));
   });
 }
