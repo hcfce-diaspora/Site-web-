@@ -1,115 +1,138 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { can3D } from "../hooks/use3DCapable";
-import { useScrollProgress } from "../hooks/useScrollProgress";
 import { useReveal } from "../hooks/useReveal";
-import { useBureau, useEvenements } from "../lib/data";
+import { useAnnuaire, useBureau, useEvenements } from "../lib/data";
 import Presentation from "../components/Presentation";
-
-// La 3D est chargée à part : le texte s'affiche immédiatement, le globe arrive ensuite.
-const loadGlobe = () => import("../three/Globe");
-const Globe = lazy(loadGlobe);
+import Partners from "../components/Partners";
+import { FicheCarte } from "../components/Annuaire";
+import { MOT_PRESIDENTE } from "../lib/content";
+import { SITE } from "../lib/site";
 
 const PILIERS = [
-  { n: "01", accent: "var(--blue-light)", titre: "Connecter", texte: "Relier les femmes chefs d'entreprise de la diaspora entre la France, l'Afrique et le monde." },
-  { n: "02", accent: "var(--green)", titre: "Accompagner", texte: "Partager les expériences, ouvrir des portes, soutenir chaque projet à chaque étape." },
-  { n: "03", accent: "var(--magenta)", titre: "Valoriser", texte: "Rendre visibles les réussites des femmes entrepreneures et inspirer la génération suivante." },
+  { n: "01", titre: "Connecter", texte: "Relier les femmes chefs d'entreprise de la diaspora entre la France, l'Afrique et le monde." },
+  { n: "02", titre: "Accompagner", texte: "Partager les expériences, ouvrir des portes, soutenir chaque projet à chaque étape." },
+  { n: "03", titre: "Valoriser", texte: "Rendre visibles les réussites des femmes entrepreneures et inspirer la génération suivante." },
 ];
 
-/** Effet de carte qui s'incline en 3D sous le pointeur (souris uniquement). */
-function Tilt({ children, accent }: { children: React.ReactNode; accent?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const move = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
-    const el = ref.current!, r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
-  };
-  return (
-    <div ref={ref} className="card tilt" style={{ ["--accent" as string]: accent }} onPointerMove={move} onPointerLeave={() => (ref.current!.style.transform = "")}>
-      {children}
-    </div>
-  );
-}
+/**
+ * Accueil immersif : la photo de groupe occupe l'écran à l'arrivée ; au défilement elle se range dans un cadre
+ * (nette, simplement recadrée) et le texte apparaît en dessous. Le texte est présent dans la page dès le départ (Google).
+ */
+function HeroImmersif() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current!;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.style.setProperty("--p", "1");
+      el.style.setProperty("--t", "1");
+      return;
+    }
+    let raf = 0;
+    const maj = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const tot = el.offsetHeight - window.innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / tot));
+      el.style.setProperty("--p", p.toFixed(4));
+      el.style.setProperty("--t", Math.min(1, Math.max(0, (p - 0.55) / 0.4)).toFixed(4));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(maj);
+    };
+    maj();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
-/** Entrée animée : une seule fois par visite, jamais si les animations sont réduites. */
-function shouldPlayIntro() {
-  if (typeof window === "undefined") return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  try {
-    if (sessionStorage.getItem("hcfced-intro")) return false;
-    sessionStorage.setItem("hcfced-intro", "1");
-  } catch {
-    /* stockage indisponible : on joue l'entrée */
-  }
-  return true;
+  return (
+    <section ref={ref} className="hero-imm" aria-labelledby="titre-accueil">
+      <div className="hi-sticky">
+        <div className="hi-cadre">
+          <picture>
+            <source media="(max-width: 700px)" srcSet="/img/accueil-groupe-mobile.webp" />
+            <img
+              src="/img/accueil-groupe.webp"
+              srcSet="/img/accueil-groupe-1200.webp 1200w, /img/accueil-groupe.webp 2400w"
+              sizes="100vw"
+              alt="Les membres du HCFCED réunies, écharpe bleue aux couleurs du réseau"
+              width="2400"
+              height="734"
+              fetchPriority="high"
+            />
+          </picture>
+        </div>
+        <div className="hi-texte">
+          <p className="eyebrow">Entreprendre · Transmettre · Rayonner</p>
+          <h1 id="titre-accueil">
+            La force d'un réseau,
+            <br />
+            <em>l'audace des femmes.</em>
+          </h1>
+          <p className="lead">
+            Le Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora promeut l'entrepreneuriat féminin et relie celles qui
+            entreprennent entre la France, l'Afrique et le monde.
+          </p>
+          <div className="actions">
+            <Link to="/adherer" className="btn btn-plein">Rejoindre le réseau</Link>
+            <Link to="/le-hcfced" className="btn btn-ghost">Découvrir le HCFCED</Link>
+          </div>
+        </div>
+        <span className="hi-hint" aria-hidden="true">Défiler</span>
+      </div>
+    </section>
+  );
 }
 
 export default function Home() {
   const BUREAU = useBureau();
+  const ANNUAIRE = useAnnuaire();
   const EVENEMENTS = useEvenements();
-  const [with3D] = useState(can3D);
-  const [intro, setIntro] = useState(shouldPlayIntro);
   const root = useRef<HTMLDivElement>(null);
-  useScrollProgress();
   useReveal(root);
-
-  useEffect(() => {
-    if (!intro) return;
-    const t = setTimeout(() => setIntro(false), 1700); // durée de l'animation CSS .intro
-    return () => clearTimeout(t);
-  }, [intro]);
+  const presidente = BUREAU[0];
 
   return (
-    <div ref={root} className={intro ? "home with-intro" : "home"}>
-      {intro && (
-        <div className="intro" aria-hidden="true">
-          <img className="intro-logo" src="/logo-hcfce.webp" alt="" width="510" height="414" fetchPriority="high" />
-          <div className="intro-line" />
-        </div>
-      )}
-      <div className="scene" aria-hidden="true">
-        {with3D ? (
-          <Suspense fallback={<div className="orb" />}>
-            <Globe />
-          </Suspense>
-        ) : (
-          <div className="orb" />
-        )}
-      </div>
-
-      <section className="hero">
-        <p className="eyebrow">Entreprendre • Transmettre • Rayonner</p>
-        <h1>
-          La force d'un réseau,
-          <br />
-          <em>l'audace des femmes.</em>
-        </h1>
-        <p className="lead">
-          Le Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora promeut l'entrepreneuriat féminin et relie celles qui
-          entreprennent entre la France, l'Afrique et le monde.
-        </p>
-        <div className="actions">
-          <Link to="/adherer" className="btn btn-gold">Rejoindre le réseau</Link>
-          <Link to="/le-hcfced" className="btn btn-ghost">Découvrir le HCFCED</Link>
-        </div>
-        <span className="scroll-hint" aria-hidden="true">Défiler</span>
-      </section>
+    <div ref={root} className="home">
+      <HeroImmersif />
 
       <section className="section">
+        <p className="eyebrow reveal">Notre mission</p>
         <h2 className="reveal">Nos trois piliers</h2>
         <div className="grid3">
           {PILIERS.map((p, i) => (
-            <div className="reveal" style={{ transitionDelay: `${i * 0.1}s` }} key={p.n}>
-              <Tilt accent={p.accent}>
-                <span className="num">{p.n}</span>
-                <h3>{p.titre}</h3>
-                <p>{p.texte}</p>
-              </Tilt>
-            </div>
+            <article className="card pilier reveal" style={{ transitionDelay: `${i * 0.1}s` }} key={p.n}>
+              <span className="num">{p.n}</span>
+              <h3>{p.titre}</h3>
+              <p>{p.texte}</p>
+            </article>
           ))}
         </div>
       </section>
+
+      {presidente && (
+        <section className="section presidente">
+          <div className="presidente-portrait reveal">
+            <img src={presidente.photo} alt={`${presidente.nom}, Présidente du HCFCED`} width="900" height="1136" loading="lazy" />
+            <span className="presidente-badge">Présidente</span>
+          </div>
+          <div className="presidente-texte reveal">
+            <p className="eyebrow">Le mot de la Présidente</p>
+            <h2>{presidente.nom}</h2>
+            <p className="presidente-role">Présidente du Haut Conseil</p>
+            {/* Tant que le mot de la Présidente n'est pas fourni, on affiche la devise du réseau (jamais une citation inventée). */}
+            <blockquote className="presidente-mot">« {MOT_PRESIDENTE || SITE.slogan} »</blockquote>
+            <p className="presidente-signature">
+              <span aria-hidden="true" />
+              {MOT_PRESIDENTE ? `${presidente.nom}, Présidente` : `La devise du ${SITE.sigle}`}
+            </p>
+          </div>
+        </section>
+      )}
 
       <section className="section pres-head">
         <p className="eyebrow reveal">Le bureau</p>
@@ -117,17 +140,37 @@ export default function Home() {
       </section>
       <Presentation
         label="Présentation du bureau"
-        slides={BUREAU.slice(0, 3).map((b, i) => ({
+        slides={BUREAU.slice(1, 4).map((b) => ({
           key: b.slug,
           photo: b.photo,
-          eyebrow: ["Elle préside le HCFCED", "Elle seconde la présidence", "Elle fait vivre l'organisation"][i],
+          eyebrow: "Bureau exécutif 2026",
           title: b.nom,
           subtitle: b.fonction,
-          accent: ["var(--yellow)", "var(--magenta)", "var(--blue-light)"][i],
+          accent: "var(--green)",
         }))}
       />
       <section className="section center-text">
         <Link to="/bureau" className="btn btn-ghost reveal">Découvrir tout le bureau</Link>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow reveal">L'annuaire</p>
+            <h2 className="reveal">Nos membres et leurs entreprises</h2>
+          </div>
+          <p className="muted reveal">Découvrez les entrepreneures du réseau, leurs activités et leurs savoir-faire.</p>
+        </div>
+        <ul className="annuaire-grille">
+          {ANNUAIRE.slice(0, 4).map((m, i) => (
+            <li className="reveal" key={m.slug} style={{ transitionDelay: `${i * 0.08}s` }}>
+              <FicheCarte m={m} lien />
+            </li>
+          ))}
+        </ul>
+        <p className="center-text">
+          <Link to="/membres" className="btn btn-ghost reveal">Voir tout l'annuaire</Link>
+        </p>
       </section>
 
       <section className="section">
@@ -152,6 +195,8 @@ export default function Home() {
           <Link to="/evenements" className="btn btn-ghost">Voir l'agenda</Link>
         </div>
       </section>
+
+      <Partners />
 
       <section className="section cta reveal">
         <h2>Vous êtes cheffe d'entreprise de la diaspora ?</h2>

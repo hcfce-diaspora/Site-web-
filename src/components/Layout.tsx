@@ -7,6 +7,7 @@ import JoinTransition from "./JoinTransition";
 const NAV = [
   ["/le-hcfced", "Le HCFCED"],
   ["/bureau", "Le bureau"],
+  ["/membres", "Membres"],
   ["/departements", "Départements"],
   ["/evenements", "Événements"],
   ["/galerie", "Galerie"],
@@ -32,7 +33,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <a className="skip" href="#contenu">Aller au contenu</a>
       <header className="header">
         <Link to="/" className="brand" aria-label="Accueil">
-          <img className="brand-logo" src="/logo-hcfce-sm.webp" alt={SITE.nom} width="255" height="207" fetchPriority="high" />
+          <img className="brand-logo" src="/logo-hcfce-sm.webp" alt={SITE.nom} width="239" height="207" fetchPriority="high" />
           <span className="brand-slogan">« {SITE.slogan} »</span>
         </Link>
         <button className={open ? "burger is-open" : "burger"} aria-expanded={open} aria-controls="menu" aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setOpen(!open)}>
@@ -63,7 +64,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <footer className="footer">
         <div className="footer-grid">
           <div className="footer-brand">
-            <img className="footer-logo" src="/logo-hcfce-sm.webp" alt={SITE.nom} width="255" height="207" loading="lazy" />
+            <img className="footer-logo" src="/logo-hcfce-sm.webp" alt={SITE.nom} width="239" height="207" loading="lazy" />
             <p>{SITE.devise}.</p>
             <div className="socials">
               {SITE.reseaux.map((r) => (
@@ -77,6 +78,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <h2>Le réseau</h2>
             <Link to="/le-hcfced">Le HCFCED</Link>
             <Link to="/bureau">Le bureau</Link>
+            <Link to="/membres">Annuaire des membres</Link>
             <Link to="/departements">Départements</Link>
             <Link to="/partenaires">Partenaires</Link>
           </nav>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
+import Partners from "../components/Partners";
 
 const OFFRES = [
   { t: "Visibilité", d: "Votre marque associée aux événements et aux supports du HCFCED.", c: "var(--yellow)" },
@@ -26,13 +27,7 @@ export default function Partenaires() {
           ))}
         </div>
       </section>
-      <section className="section">
-        <div className="panel reveal">
-          <p className="eyebrow">Ils nous soutiennent</p>
-          <h2>Nos partenaires</h2>
-          <p className="muted">Les logos de nos partenaires seront présentés ici.</p>
-        </div>
-      </section>
+      <Partners titre="Nos partenaires" cta={false} />
       <section className="section cta reveal">
         <h2>Vous souhaitez soutenir le HCFCED ?</h2>
         <p className="lead">Notre département Partenariats & sponsors vous répond.</p>

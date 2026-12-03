@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getSupabase, supabaseActif } from "./supabase";
-import { BUREAU, DEPARTEMENTS, EVENEMENTS, GALERIE, type Membre } from "./content";
+import { ANNUAIRE, BUREAU, DEPARTEMENTS, EVENEMENTS, GALERIE, PARTENAIRES, PHOTO_PROVISOIRE, type FicheMembre, type Membre, type Partenaire } from "./content";
 
 /**
  * Contenus du site : affichés immédiatement depuis src/lib/content.ts (et dans les pages pré-générées pour Google),
@@ -40,7 +40,7 @@ const toMembre = (r: RowMembre): Membre & { biographie?: string } => ({
   slug: r.slug,
   nom: r.nom,
   fonction: r.fonction,
-  photo: r.photo_url || "/og-image.png",
+  photo: r.photo_url || PHOTO_PROVISOIRE,
   biographie: r.biographie ?? undefined,
 });
 
@@ -81,5 +81,42 @@ export function useGalerie() {
     const { data, error } = await sb.from("galerie").select("image_url, mini_url, legende").order("ordre");
     if (error) throw error;
     return (data ?? []).map((g) => ({ src: g.image_url, mini: g.mini_url || g.image_url, legende: g.legende }));
+  });
+}
+
+export function usePartenaires() {
+  return useLive<Partenaire[]>(PARTENAIRES, async () => {
+    const sb = await getSupabase();
+    const { data, error } = await sb.from("partenaires").select("nom, logo_url, site_url, categorie").order("ordre");
+    if (error) throw error;
+    return (data ?? []).map((p) => ({ nom: p.nom, logo: p.logo_url ?? undefined, site: p.site_url ?? undefined, categorie: p.categorie }));
+  });
+}
+
+export function useAnnuaire() {
+  return useLive<FicheMembre[]>(ANNUAIRE, async () => {
+    const sb = await getSupabase();
+    const { data, error } = await sb
+      .from("annuaire_membres")
+      .select("slug, nom, photo_url, fonction, entreprise, logo_url, secteur, ville, pays, activite, services, site_url, email_pro, telephone_pro, reseaux")
+      .order("ordre");
+    if (error) throw error;
+    return (data ?? []).map((m) => ({
+      slug: m.slug,
+      nom: m.nom,
+      photo: m.photo_url || PHOTO_PROVISOIRE,
+      fonction: m.fonction ?? undefined,
+      entreprise: m.entreprise ?? "",
+      logo: m.logo_url ?? undefined,
+      secteur: m.secteur ?? "",
+      ville: m.ville ?? "",
+      pays: m.pays ?? "",
+      activite: m.activite ?? "",
+      services: m.services ?? [],
+      site: m.site_url ?? undefined,
+      email: m.email_pro ?? undefined,
+      telephone: m.telephone_pro ?? undefined,
+      reseaux: m.reseaux ?? [],
+    }));
   });
 }

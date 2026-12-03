@@ -1,5 +1,5 @@
 import { SITE } from "./site";
-import { BUREAU, EVENEMENTS, FAQ } from "./content";
+import { ANNUAIRE, BUREAU, EVENEMENTS, FAQ } from "./content";
 
 /**
  * Référencement de chaque page : titre (≤ 60 caractères), description (≤ 155 caractères),
@@ -57,7 +57,7 @@ export const PAGES: PageSeo[] = [
     breadcrumb: "Bureau exécutif",
     title: "Bureau exécutif 2026 : les dirigeantes du HCFCED",
     description: "Rencontrez les 9 membres du bureau exécutif 2026 du Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora, présidé par Ange Sephora Boua.",
-    image: "/img/bureau/ange-sephora-boua.webp",
+    image: "/img/accueil-groupe-1200.webp",
     jsonld: [
       {
         "@context": "https://schema.org",
@@ -66,7 +66,31 @@ export const PAGES: PageSeo[] = [
         itemListElement: BUREAU.map((b, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          item: { "@type": "Person", name: b.nom, jobTitle: b.fonction, image: abs(b.photo), worksFor: { "@id": ORG_ID } },
+          item: { "@type": "Person", name: b.nom, jobTitle: b.fonction, worksFor: { "@id": ORG_ID } },
+        })),
+      },
+    ],
+  },
+  {
+    path: "/membres",
+    breadcrumb: "Annuaire des membres",
+    title: "Annuaire des membres : femmes entrepreneures | HCFCED",
+    description: "Découvrez les femmes chefs d'entreprise du HCFCED : leurs entreprises, leurs activités et leurs savoir-faire, en France, en Afrique et dans la diaspora.",
+    jsonld: [
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Annuaire des membres du HCFCED",
+        itemListElement: ANNUAIRE.map((m, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: abs(`/membres#${m.slug}`),
+          item: {
+            "@type": "Person",
+            name: m.nom,
+            memberOf: { "@id": ORG_ID },
+            ...(m.entreprise ? { worksFor: { "@type": "Organization", name: m.entreprise, ...(m.site ? { url: m.site } : {}) } } : {}),
+          },
         })),
       },
     ],

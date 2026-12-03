@@ -19,7 +19,7 @@ export default function Bureau() {
           title: b.nom,
           subtitle: b.fonction,
           text: b.biographie,
-          accent: ["var(--yellow)", "var(--magenta)", "var(--blue-light)", "var(--green)"][i % 4],
+          accent: i === 0 ? "var(--magenta)" : "var(--green)",
         }))}
       />
       <section className="section">
@@ -27,7 +27,7 @@ export default function Bureau() {
         <ul className="members">
           {BUREAU.map((b, k) => (
             <li className="member reveal" key={b.slug} style={{ transitionDelay: `${(k % 3) * 0.08}s` }}>
-              <img src={b.photo.replace(".webp", "-400.webp")} alt={`Portrait de ${b.nom}`} width="400" height="400" loading="lazy" />
+              <img src={b.photo.replace(".webp", "-400.webp")} alt={`Portrait de ${b.nom}`} width="400" height="505" loading="lazy" />
               <div>
                 <h3>{b.nom}</h3>
                 <p>{b.fonction}</p>

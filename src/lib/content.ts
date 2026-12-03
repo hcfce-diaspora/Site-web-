@@ -5,6 +5,9 @@
 
 export type Membre = { slug: string; nom: string; fonction: string; photo: string };
 
+/** Photo provisoire (buste) utilisée partout tant que les vraies photos des membres ne sont pas fournies. */
+export const PHOTO_PROVISOIRE = "/img/membres/membre-temp.webp";
+
 export const BUREAU: Membre[] = [
   { slug: "ange-sephora-boua", nom: "Ange Sephora Boua", fonction: "Présidente" },
   { slug: "gylly-jacquet", nom: "Gylly Jacquet", fonction: "Vice-présidente" },
@@ -19,7 +22,10 @@ export const BUREAU: Membre[] = [
   { slug: "claudia-pokou", nom: "Claudia Pokou", fonction: "Responsable de la communication" },
   { slug: "claudia-brooker-loubassa", nom: "Claudia Brooker Loubassa", fonction: "Responsable du bien-être" },
   { slug: "saly-keita", nom: "Saly Keita", fonction: "Responsable de l'événementiel" },
-].map((m) => ({ ...m, photo: `/img/bureau/${m.slug}.webp` }));
+].map((m) => ({ ...m, photo: PHOTO_PROVISOIRE }));
+
+/** Mot de la Présidente (accueil) : à remplir avec son texte validé. Vide = la devise du réseau est affichée. */
+export const MOT_PRESIDENTE = "";
 
 export const AXES = [
   { titre: "Leadership au féminin", texte: "Faire émerger une nouvelle génération de femmes dirigeantes.", couleur: "var(--magenta)" },
@@ -57,3 +63,43 @@ export const FAQ = [
   { q: "Que m'apporte le réseau ?", r: "Un réseau de dirigeantes, de l'accompagnement et du mentorat, des formations, de la visibilité pour votre activité et des opportunités d'affaires (partenariats, achats groupés, commerce international)." },
   { q: "Comment se passe l'adhésion ?", r: "Vous envoyez votre demande via le formulaire, le bureau l'étudie et vous contacte, puis vous réglez la cotisation pour devenir membre." },
 ];
+
+/**
+ * Annuaire des membres : une fiche par entrepreneure (entreprise, logo, activité, coordonnées professionnelles).
+ * Seules des informations professionnelles publiées avec l'accord de chaque membre doivent figurer ici.
+ * Les champs vides affichent « à compléter » sur le site.
+ */
+export type FicheMembre = {
+  slug: string;
+  nom: string;
+  photo: string;
+  fonction?: string; // rôle au sein du HCFCED, s'il y en a un
+  entreprise: string;
+  logo?: string; // logo de l'entreprise (fond transparent de préférence)
+  secteur: string;
+  ville: string;
+  pays: string;
+  activite: string; // présentation de l'activité, quelques phrases
+  services: string[]; // produits ou services proposés
+  site?: string;
+  email?: string; // adresse professionnelle uniquement
+  telephone?: string;
+  reseaux?: { nom: string; url: string }[];
+};
+
+export const ANNUAIRE: FicheMembre[] = BUREAU.map((b) => ({
+  slug: b.slug,
+  nom: b.nom,
+  photo: PHOTO_PROVISOIRE,
+  fonction: b.fonction,
+  entreprise: "",
+  secteur: "",
+  ville: "",
+  pays: "",
+  activite: "",
+  services: [],
+}));
+
+/** Partenaires : remplacer les emplacements par les vrais logos dès réception. */
+export type Partenaire = { nom: string; logo?: string; site?: string; categorie: "sponsor" | "institutionnel" | "media" | "partenaire" };
+export const PARTENAIRES: Partenaire[] = [];

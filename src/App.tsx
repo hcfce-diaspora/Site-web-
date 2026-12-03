@@ -10,6 +10,7 @@ import Head from "./components/Head";
 // Les pages intérieures sont chargées à la demande : l'accueil reste léger.
 const LeHcfced = lazyPage(() => import("./pages/LeHcfced"));
 const Bureau = lazyPage(() => import("./pages/Bureau"));
+const Membres = lazyPage(() => import("./pages/Membres"));
 const Departements = lazyPage(() => import("./pages/Departements"));
 const Evenements = lazyPage(() => import("./pages/Evenements"));
 const Galerie = lazyPage(() => import("./pages/Galerie"));
@@ -55,6 +56,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/le-hcfced" element={page(<LeHcfced />)} />
           <Route path="/bureau" element={page(<Bureau />)} />
+          <Route path="/membres" element={page(<Membres />)} />
           <Route path="/departements" element={page(<Departements />)} />
           <Route path="/evenements" element={page(<Evenements />)} />
           <Route path="/galerie" element={page(<Galerie />)} />
