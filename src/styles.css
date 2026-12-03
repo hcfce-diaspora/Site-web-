@@ -1,3 +1,11 @@
+/* Titres : Cormorant Garamond (licence libre OFL, hébergée sur le site) ; texte courant : Poppins */
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/cormorant-garamond-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 600; font-display: swap; src: url(/fonts/cormorant-garamond-latin-ext-600-italic.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 600; font-display: swap; src: url(/fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
 :root {
   /* Palette du logo hcfce, intensité adoucie (charte validée) */
   --blue: #709bd2;        /* bleu clair : fonds uniquement */
@@ -18,7 +26,7 @@
   --glass: #ffffff;
   --line: rgba(163, 161, 158, 0.38);
   --ombre: 0 18px 40px rgba(43, 43, 46, 0.08);
-  --serif: "Poppins", system-ui, sans-serif;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   color-scheme: light;
 }
@@ -630,4 +638,21 @@ main .btn[href="/adherer"]:hover { background: #9c3279; }
   .card { padding: 1.4rem; }
   .num { font-size: 2.2rem; margin-bottom: 0.4rem; }
   .panel { padding: 1.6rem; }
+}
+
+/* Typographie élégante : grands titres et citations en Cormorant Garamond, petits titres en Poppins (lisibilité) */
+h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: 0; line-height: 1.08; }
+h1 { font-size: clamp(2.8rem, 6.4vw, 5.2rem); }
+h2 { font-size: clamp(2.2rem, 4.2vw, 3.3rem); }
+h3, .fc-corps h3, .event-body h2 { font-family: var(--sans); font-weight: 600; }
+.hi-texte h1 { font-size: clamp(2.5rem, 4.4vw, 4rem); }
+.page-hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.6rem); }
+h1 em { font-style: italic; }
+.num { font-family: var(--serif); font-size: 3.2rem; }
+.presidente-mot { font-family: var(--serif); font-style: italic; font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.4; }
+.fd-texte h2, .presidente-texte h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
+.quote { font-family: var(--serif); }
+@media (max-width: 700px) {
+  .hi-texte h1 { font-size: 2.2rem; }
+  h2 { font-size: 2.1rem; }
 }
