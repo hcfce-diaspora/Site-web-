@@ -72,7 +72,7 @@ insert into public.parametres_site (id, donnees) values (1, jsonb_build_object(
   'mot_presidente', '',
   'chiffres', jsonb_build_array(
     jsonb_build_object('valeur', '2025', 'libelle', 'Création'),
-    jsonb_build_object('valeur', '9', 'libelle', 'Dirigeantes au bureau'),
+    jsonb_build_object('valeur', '6', 'libelle', 'Activités'),
     jsonb_build_object('valeur', '6', 'libelle', 'Départements'),
     jsonb_build_object('valeur', '', 'libelle', 'Membres')
   ),
@@ -589,3 +589,15 @@ update public.actualites set image_url = '/img/actualites/marche-de-noel.webp'
 where image_url is null and slug = 'marche-de-noel-paris-bastille';
 update public.actualites set image_url = '/img/actualites/voeux.webp'
 where image_url is null and slug = 'presentation-des-voeux-2027';
+
+-- 15. Bureau exécutif réduit à la présidente et à la vice-présidente
+-- (les autres restent dans l'annuaire et les départements ; masquées ici, pas supprimées)
+update public.membres_bureau set publie = false
+where slug not in ('ange-sephora-boua', 'gylly-jacquet');
+-- Chiffre clé « Dirigeantes au bureau » remplacé par « Activités »
+update public.parametres_site
+set donnees = jsonb_set(donnees, '{chiffres}',
+  (select jsonb_agg(case when e->>'libelle' = 'Dirigeantes au bureau'
+                         then jsonb_build_object('valeur', '6', 'libelle', 'Activités') else e end)
+   from jsonb_array_elements(donnees->'chiffres') e))
+where id = 1 and donnees->'chiffres' @> '[{"libelle": "Dirigeantes au bureau"}]';

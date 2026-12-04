@@ -12,17 +12,6 @@ export const PHOTO_PROVISOIRE = "/img/membres/membre-temp.webp";
 export const BUREAU: Membre[] = [
   { slug: "ange-sephora-boua", nom: "Ange Sephora Boua", fonction: "Présidente" },
   { slug: "gylly-jacquet", nom: "Gylly Jacquet", fonction: "Vice-présidente" },
-  { slug: "vanessa-mouandza", nom: "Vanessa Charlène Cherile Mouandza", fonction: "Secrétaire" },
-  { slug: "nebre-chantal", nom: "Nebre Chantal", fonction: "Responsable des partenaires sponsors et des relations internationales" },
-  {
-    slug: "manuela-pokou",
-    nom: "Manuela Pokou",
-    fonction: "1re secrétaire adjointe, responsable du commerce international et des achats groupés, responsable formation et renforcement des capacités",
-  },
-  { slug: "sephora-megard", nom: "Sephora Megard", fonction: "Trésorière adjointe" },
-  { slug: "claudia-pokou", nom: "Claudia Pokou", fonction: "Responsable de la communication" },
-  { slug: "claudia-brooker-loubassa", nom: "Claudia Brooker Loubassa", fonction: "Responsable du bien-être" },
-  { slug: "saly-keita", nom: "Saly Keita", fonction: "Responsable de l'événementiel" },
 ].map((m) => ({ ...m, photo: `/img/membres/${m.slug}.webp` }));
 
 /** Mot de la Présidente (accueil) : à remplir avec son texte validé. Vide = la devise du réseau est affichée. */

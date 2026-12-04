@@ -2,13 +2,11 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import { AXES, HISTOIRE } from "../lib/content";
-import { useBureau } from "../lib/data";
 import { useReveal } from "../hooks/useReveal";
 import { SITE } from "../lib/site";
 
 /** À propos : qui sommes-nous, histoire, valeurs, bureau, carte d'identité. */
 export default function APropos() {
-  const BUREAU = useBureau();
   const root = useRef<HTMLDivElement>(null);
   useReveal(root);
 
@@ -61,21 +59,16 @@ export default function APropos() {
           </div>
           <Link to="/departements" className="btn btn-ghost reveal">Nos départements</Link>
         </div>
-        <ul className="annuaire-grille">
-          {BUREAU.map((b, i) => (
-            <li className="reveal" key={b.slug} style={{ transitionDelay: `${(i % 4) * 0.06}s` }}>
-              <article className="fiche-carte statique">
-                <div className="fc-photo">
-                  <img src={b.photo.replace(".webp", "-400.webp")} alt={`Portrait de ${b.nom}`} width="400" height="505" loading="lazy" />
-                </div>
-                <div className="fc-corps">
-                  <h3>{b.nom}</h3>
-                  <p className={i === 0 ? "bg-fonction presidente" : "bg-fonction"}>{b.fonction}</p>
-                </div>
-              </article>
-            </li>
+        <div className="affiches-bureau">
+          {[
+            { slug: "ange-sephora-boua", img: "/img/bureau/affiche-presidente.webp", alt: "Affiche : Ange Sephora Boua, présidente, bureau exécutif 2026" },
+            { slug: "gylly-jacquet", img: "/img/bureau/affiche-vice-presidente.webp", alt: "Affiche : Gylly Jacquet, vice-présidente, bureau exécutif 2026" },
+          ].map((a) => (
+            <Link to={`/membres/${a.slug}`} className="affiche reveal" key={a.slug}>
+              <img src={a.img} alt={a.alt} width="793" height="1122" loading="lazy" />
+            </Link>
           ))}
-        </ul>
+        </div>
       </section>
 
       <section className="section">

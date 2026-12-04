@@ -1246,3 +1246,10 @@ h1 em {
   .annuaire-grille .fc-corps h3 { font-size: 1rem; }
   .annuaire-grille .fc-corps { font-size: 0.88rem; }
 }
+
+/* Bureau exécutif : affiches officielles */
+.affiches-bureau { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; gap: 2rem; }
+.affiche { display: block; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 18px 44px rgba(43, 43, 46, 0.14); transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.affiche img { display: block; width: 100%; height: auto; }
+.affiche:hover { transform: translateY(-6px); box-shadow: 0 28px 60px rgba(43, 43, 46, 0.2); }
+@media (max-width: 640px) { .affiches-bureau { grid-template-columns: minmax(0, 360px); gap: 1.2rem; } }
