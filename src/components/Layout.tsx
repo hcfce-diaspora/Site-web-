@@ -33,6 +33,25 @@ const NAV: { to: string; label: string; sous?: [string, string][] }[] = [
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [defile, setDefile] = useState(false);
+  const [haut, setHaut] = useState(false);
+  useEffect(() => {
+    // Barre de progression de lecture + en-tête « posé » après défilement (léger, sans bibliothèque)
+    let attente = 0;
+    const maj = () => {
+      attente = 0;
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      document.documentElement.style.setProperty("--lu", String(max > 0 ? Math.min(1, y / max) : 0));
+      setDefile(y > 12);
+      setHaut(y > 900);
+    };
+    const surDefil = () => { if (!attente) attente = requestAnimationFrame(maj); };
+    maj();
+    window.addEventListener("scroll", surDefil, { passive: true });
+    window.addEventListener("resize", surDefil);
+    return () => { window.removeEventListener("scroll", surDefil); window.removeEventListener("resize", surDefil); };
+  }, []);
   const { pathname } = useLocation();
   useEffect(() => {
     setOpen(false);
@@ -56,7 +75,8 @@ export default function Layout({ children }: { children: ReactNode }) {
           <button onClick={() => setBandeauFerme(true)} aria-label="Fermer l'annonce">✕</button>
         </div>
       )}
-      <header className="header">
+      <div className="progression" aria-hidden="true" />
+      <header className={defile ? "header defile" : "header"}>
         <Link to="/" className="brand" aria-label="Accueil">
           <img className="brand-logo" src="/logo-hcfce-sm.webp" alt={SITE.nom} width="239" height="207" fetchPriority="high" />
           <span className="brand-slogan">« {R.slogan} »</span>
@@ -104,6 +124,9 @@ export default function Layout({ children }: { children: ReactNode }) {
       <JoinTransition />
       <main id="contenu">{children}</main>
 
+      <button className={haut ? "remonter visible" : "remonter"} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Remonter en haut de la page" tabIndex={haut ? 0 : -1}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
       <footer className="footer">
         <div className="footer-grid">
           <div className="footer-brand">

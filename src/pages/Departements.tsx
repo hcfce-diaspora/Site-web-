@@ -19,7 +19,13 @@ export default function Departements() {
             const n = d.equipe.length;
             return (
               <Link to={`/departements/${d.slug}`} className="card dept dept-lien reveal" key={d.slug} style={{ ["--accent" as string]: d.couleur, transitionDelay: `${(i % 3) * 0.08}s` }}>
-                <span className="num">{d.n}</span>
+                {d.image && (
+                  <span className="dept-img">
+                    <img src={d.image} alt="" width="800" height="600" loading="lazy" />
+                    <span className="num">{d.n}</span>
+                  </span>
+                )}
+                {!d.image && <span className="num">{d.n}</span>}
                 <h3>{d.titre}</h3>
                 <p>{d.texte}</p>
                 <div className="dept-resp">
