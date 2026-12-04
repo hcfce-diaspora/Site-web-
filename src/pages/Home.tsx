@@ -285,7 +285,7 @@ export default function Home() {
       <Partners />
 
       <section className="section cta reveal">
-        <h2>Vous êtes cheffe d'entreprise de la diaspora ?</h2>
+        <h2>Vous êtes cheffe d'entreprise de la diaspora ou porteuse de projets&nbsp;?</h2>
         <Link to="/adherer" className="btn btn-gold">Faire une demande d'adhésion</Link>
       </section>
     </div>

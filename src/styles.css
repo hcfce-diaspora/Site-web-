@@ -190,7 +190,7 @@ body.menu-open { overflow: hidden; }
 .reveal {
   opacity: 0; transform: translateY(24px);
   transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-  transition-delay: calc(var(--ri, 0) * 110ms);
+  transition-delay: calc(min(var(--ri, 0), 3) * 110ms);
 }
 .reveal.in { opacity: 1; transform: none; filter: none; }
 
@@ -1194,3 +1194,19 @@ h1 em {
 @media (prefers-reduced-motion: reduce) {
   h1 em { background-size: 100% 0.16em; }
 }
+
+/* Corrections mobile : menu, apparitions, espaces */
+@media (max-width: 1180px) {
+  .nav { top: 5.4rem; padding-top: 1.2rem; padding-bottom: 3rem; background: var(--bg); }
+  .nav > *, .nav-socials > * { flex-shrink: 0; }
+  .nav a.btn { display: inline-flex; align-items: center; padding: 0.85rem 2rem; line-height: 1.2; font-size: 1.05rem; }
+  .header:has(.nav.open) { background: var(--bg); box-shadow: 0 1px 0 var(--line); }
+}
+@media (max-width: 760px) {
+  /* Sur téléphone, tout est visible immédiatement : jamais de zone vide pendant le défilement */
+  .reveal, .event.reveal, .act-etapes.reveal li { opacity: 1 !important; transform: none !important; transition-delay: 0s !important; }
+  .section { padding-top: 2rem; padding-bottom: 2rem; }
+  .section-head { margin-bottom: 1rem; }
+}
+.section { padding-top: 3rem; padding-bottom: 3rem; }
+@media (max-width: 760px) { .section { padding-top: 2rem; padding-bottom: 2rem; } }
