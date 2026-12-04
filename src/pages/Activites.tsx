@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import Icone from "../components/Icone";
+import ActCarte from "../components/ActCarte";
 import { useActivites } from "../lib/data";
 import { useReveal } from "../hooks/useReveal";
 
@@ -30,19 +31,7 @@ export default function Activites() {
           <li><Icone nom="international" /> Se développer</li>
         </ul>
         <div className="act-grille">
-          {ACTIVITES.map((a, i) => (
-            <article className="act-carte reveal" key={a.cle} style={{ transitionDelay: `${(i % 3) * 0.08}s`, ["--ac" as string]: COULEURS[i % 3] }}>
-              <div className="act-img">
-                <img src={a.image ?? `/img/activites/${a.cle}.webp`} alt="" width="960" height="600" loading="lazy" />
-                <span className="act-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              </div>
-              <div className="act-corps">
-                <span className="act-icone"><Icone nom={a.cle} /></span>
-                <h3>{a.titre}</h3>
-                <p>{a.texte}</p>
-              </div>
-            </article>
-          ))}
+          {ACTIVITES.map((a, i) => <ActCarte a={a} i={i} key={a.cle} />)}
         </div>
       </section>
 

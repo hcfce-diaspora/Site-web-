@@ -12,7 +12,7 @@ export default function Departements() {
         Six pôles pour agir ensemble. Choisissez-en un pour découvrir son équipe.
       </PageHero>
       <section className="section">
-        <div className="grid3">
+        <div className="grid3 dept-liste">
           {DEPARTEMENTS.map((d, i) => {
             const r = d.equipe.find((e) => e.role === "responsable");
             const resp = r && PERSONNES.find((p) => p.slug === r.slug);

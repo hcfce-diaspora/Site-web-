@@ -7,7 +7,7 @@ import Compteur from "../components/Compteur";
 import EventCarte from "../components/EventCarte";
 import Partners from "../components/Partners";
 import { FicheCarte } from "../components/Annuaire";
-import Icone from "../components/Icone";
+import ActCarte from "../components/ActCarte";
 
 const ICONES = {
   // Réseau : des points reliés entre eux
@@ -211,16 +211,9 @@ export default function Home() {
           </div>
           <Link to="/activites" className="btn btn-ghost reveal">Toutes nos activités</Link>
         </div>
-        <ul className="activites-ligne">
-          {ACTIVITES.map((a, i) => (
-            <li className="reveal" key={a.cle} style={{ transitionDelay: `${i * 0.05}s` }}>
-              <span className="pilier-icone">
-                <Icone nom={a.cle} />
-              </span>
-              <strong>{a.titre}</strong>
-            </li>
-          ))}
-        </ul>
+        <div className="act-grille act-accueil">
+          {ACTIVITES.map((a, i) => <ActCarte a={a} i={i} key={a.cle} />)}
+        </div>
       </section>
 
       <section className="section">

@@ -1210,3 +1210,34 @@ h1 em {
 }
 .section { padding-top: 3rem; padding-bottom: 3rem; }
 @media (max-width: 760px) { .section { padding-top: 2rem; padding-bottom: 2rem; } }
+
+/* ===================================================================
+   Grilles de cartes harmonisées sur tout le site
+   4 par ligne sur grand écran, 3 sur portable, 2 sur tablette, 1 sur téléphone.
+   La dernière ligne incomplète est centrée.
+   =================================================================== */
+.act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste {
+  --cols: 4; --gap: 1.3rem;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); list-style: none; padding: 0;
+}
+.act-grille > *, .ev-grille > *, .actus > *, .annuaire-grille > *, .dept-liste > * {
+  flex: 0 1 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); min-width: 0;
+}
+@media (max-width: 1199px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 3; } }
+@media (max-width: 899px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 2; --gap: 1rem; } }
+@media (max-width: 599px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 1; } }
+
+/* Cartes plus compactes quand elles sont 4 par ligne */
+.dept-liste .card { padding: 1.6rem; }
+.dept-liste .dept-img { margin: -1.6rem -1.6rem 1.2rem; }
+.dept-liste h3 { font-size: 1.2rem; }
+.act-grille .act-corps h3 { font-size: 1.15rem; }
+.act-grille .act-carte, .ev-grille .ev-carte { height: 100%; }
+/* Accueil, téléphone : activités en 2 colonnes compactes pour ne pas allonger la page */
+@media (max-width: 599px) {
+  .act-accueil { --cols: 2; --gap: 0.7rem; }
+  .act-accueil .act-corps { padding: 0.8rem; }
+  .act-accueil .act-corps h3 { font-size: 0.95rem; }
+  .act-accueil .act-corps p { font-size: 0.8rem; }
+  .act-accueil .act-num { font-size: 1.4rem; }
+}
