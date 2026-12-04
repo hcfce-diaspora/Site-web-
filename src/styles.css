@@ -1223,9 +1223,9 @@ h1 em {
 .act-grille > *, .ev-grille > *, .actus > *, .annuaire-grille > *, .dept-liste > * {
   flex: 0 1 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); min-width: 0;
 }
-@media (max-width: 1199px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 3; } }
-@media (max-width: 899px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 2; --gap: 1rem; } }
-@media (max-width: 599px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 1; } }
+@media (max-width: 999px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 3; } }
+@media (max-width: 759px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 2; --gap: 1rem; } }
+@media (max-width: 519px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 1; } }
 
 /* Cartes plus compactes quand elles sont 4 par ligne */
 .dept-liste .card { padding: 1.6rem; }
@@ -1234,10 +1234,15 @@ h1 em {
 .act-grille .act-corps h3 { font-size: 1.15rem; }
 .act-grille .act-carte, .ev-grille .ev-carte { height: 100%; }
 /* Accueil, téléphone : activités en 2 colonnes compactes pour ne pas allonger la page */
-@media (max-width: 599px) {
+@media (max-width: 519px) {
   .act-accueil { --cols: 2; --gap: 0.7rem; }
   .act-accueil .act-corps { padding: 0.8rem; }
   .act-accueil .act-corps h3 { font-size: 0.95rem; }
   .act-accueil .act-corps p { font-size: 0.8rem; }
   .act-accueil .act-num { font-size: 1.4rem; }
+}
+/* Cartes du bureau et de l'annuaire à 4 par ligne sur petit ordinateur : textes légèrement réduits */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .annuaire-grille .fc-corps h3 { font-size: 1rem; }
+  .annuaire-grille .fc-corps { font-size: 0.88rem; }
 }

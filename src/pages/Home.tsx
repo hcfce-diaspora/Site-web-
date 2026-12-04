@@ -225,7 +225,11 @@ export default function Home() {
           <Link to="/a-propos#bureau" className="btn btn-ghost reveal">Voir tout le bureau</Link>
         </div>
         <ul className="annuaire-grille">
-          {ANNUAIRE.filter((m) => m.fonction).slice(1, 5).map((m, i) => (
+          {BUREAU.filter((b) => !/^présidente$/i.test(b.fonction)).slice(0, 4).map((b) => {
+            // fiche complète si elle existe dans l'annuaire, sinon carte simple à partir du bureau
+            const f = ANNUAIRE.find((m) => m.slug === b.slug);
+            return f ? { ...f, fonction: b.fonction } : { slug: b.slug, nom: b.nom, photo: b.photo, fonction: b.fonction, entreprise: "", secteur: "", ville: "", pays: "", activite: "", services: [] };
+          }).map((m, i) => (
             <li className="reveal" key={m.slug} style={{ transitionDelay: `${i * 0.08}s` }}>
               <FicheCarte m={m} lien />
             </li>
