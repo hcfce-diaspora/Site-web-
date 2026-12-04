@@ -129,7 +129,7 @@ insert into public.faq (question, reponse, ordre)
 select * from (values
   ('Qui peut adhérer ?', 'Les femmes chefs d''entreprise et porteuses de projet, de tout secteur.', 1),
   ('Combien coûte l''adhésion ?', '10 € par mois pour les événements. La cotisation annuelle est fixée par l''assemblée générale.', 2),
-  ('Faut-il vivre en France ?', 'Non. Le réseau est ouvert à la France, à l''Afrique et à toute la diaspora.', 3)
+  ('Le réseau est-il réservé à un pays ?', 'Non. Le réseau est ouvert aux femmes entrepreneures de toute la diaspora, où qu''elles vivent.', 3)
 ) v(question, reponse, ordre)
 where not exists (select 1 from public.faq);
 
@@ -561,3 +561,15 @@ grant select, update, delete on public.demandes_adhesion, public.messages_contac
 -- Comptes et journal : réservés aux comptes connectés (puis filtrés par rôle)
 grant select, insert, update, delete on public.administrateurs to authenticated;
 grant select on public.journal_activite to authenticated;
+
+-- ---------------------------------------------------------------------
+-- 13. Discours centré sur la diaspora (question fréquente reformulée, si non modifiée)
+-- ---------------------------------------------------------------------
+update public.faq
+set question = 'Le réseau est-il réservé à un pays ?',
+    reponse = 'Non. Le réseau est ouvert aux femmes entrepreneures de toute la diaspora, où qu''elles vivent.'
+where question = 'Faut-il vivre en France ?';
+
+-- Nouvelle image « Ateliers et formations »
+update public.activites set image_url = '/img/activites/formation-2.webp'
+where cle = 'formation' and image_url = '/img/activites/formation.webp';

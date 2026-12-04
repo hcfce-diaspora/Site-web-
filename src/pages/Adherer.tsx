@@ -3,7 +3,7 @@ import MailForm from "../components/MailForm";
 import { useFaq } from "../lib/data";
 
 const AVANTAGES = [
-  { t: "Un réseau", d: "Des dirigeantes ici et ailleurs." },
+  { t: "Un réseau", d: "Des dirigeantes de toute la diaspora." },
   { t: "De l'accompagnement", d: "Mentorat et formations." },
   { t: "De la visibilité", d: "Vos réussites mises en avant." },
   { t: "Des opportunités", d: "Partenariats et nouveaux marchés." },

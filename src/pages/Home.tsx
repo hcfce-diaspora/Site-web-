@@ -36,7 +36,7 @@ const ICONES = {
 };
 
 const PILIERS = [
-  { icone: ICONES.connecter, titre: "Connecter", texte: "Mettre en relation les entrepreneures, ici et ailleurs." },
+  { icone: ICONES.connecter, titre: "Connecter", texte: "Mettre en relation les entrepreneures de la diaspora." },
   { icone: ICONES.accompagner, titre: "Accompagner", texte: "Conseils, formations et soutien à chaque étape." },
   { icone: ICONES.valoriser, titre: "Valoriser", texte: "Faire connaître les réussites de nos membres." },
 ];

@@ -32,7 +32,7 @@ export const AXES = [
   { titre: "Leadership au féminin", texte: "Faire émerger une nouvelle génération de femmes dirigeantes.", couleur: "var(--magenta)" },
   { titre: "Réseau & solidarité", texte: "Mettre en commun expériences, compétences et carnets d'adresses.", couleur: "var(--blue-light)" },
   { titre: "Entrepreneuriat & innovation", texte: "Développer les activités et créer de nouvelles opportunités.", couleur: "var(--green)" },
-  { titre: "Diaspora en action", texte: "Bâtir des ponts économiques entre la France, l'Afrique et le monde.", couleur: "var(--yellow)" },
+  { titre: "Diaspora en action", texte: "Bâtir des ponts économiques entre les entrepreneures de la diaspora.", couleur: "var(--yellow)" },
 ];
 
 /** Rôle d'une personne dans un département (reliée par son identifiant, comme le bureau et l'annuaire). */
@@ -91,7 +91,7 @@ export const GALERIE = [
 export const FAQ = [
   { q: "Qui peut adhérer ?", r: "Les femmes chefs d'entreprise et porteuses de projet, de tout secteur." },
   { q: "Combien coûte l'adhésion ?", r: "10 € par mois pour les événements. La cotisation annuelle est fixée par l'assemblée générale." },
-  { q: "Faut-il vivre en France ?", r: "Non. Le réseau est ouvert à la France, à l'Afrique et à toute la diaspora." },
+  { q: "Le réseau est-il réservé à un pays ?", r: "Non. Le réseau est ouvert aux femmes entrepreneures de toute la diaspora, où qu'elles vivent." },
 ];
 
 /**

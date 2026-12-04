@@ -20,12 +20,11 @@ export const ORGANISATION = {
   url: SITE.url,
   logo: abs("/icon-512.png"),
   image: abs("/og-image.png"),
-  description: "Association loi 1901 qui promeut l'entrepreneuriat féminin et fédère les femmes chefs d'entreprise de France, d'Afrique et de la diaspora.",
+  description: "Association loi 1901 qui promeut l'entrepreneuriat féminin et fédère les femmes chefs d'entreprise de la diaspora.",
   slogan: SITE.devise,
   email: SITE.email,
   foundingDate: "2025-09-19",
   address: { "@type": "PostalAddress", streetAddress: "7 allée Hervé Bazin", postalCode: "93160", addressLocality: "Noisy-le-Grand", addressRegion: "Île-de-France", addressCountry: "FR" },
-  areaServed: ["France", "Afrique", "Diaspora africaine"],
   knowsAbout: ["Entrepreneuriat féminin", "Diaspora africaine", "Leadership féminin", "Commerce international", "Mentorat"],
   identifier: [
     { "@type": "PropertyValue", propertyID: "SIREN", value: SITE.siren.replace(/\s/g, "") },
@@ -41,7 +40,7 @@ export const PAGES: PageSeo[] = [
   {
     path: "/",
     title: "HCFCED — Réseau des femmes chefs d'entreprise de la diaspora",
-    description: "Le Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora relie les entrepreneures de France, d'Afrique et du monde : réseau, mentorat, visibilité.",
+    description: "Le Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora fédère les entrepreneures de la diaspora : réseau, mentorat, formation, visibilité.",
     jsonld: [ORGANISATION, WEBSITE],
   },
   {
