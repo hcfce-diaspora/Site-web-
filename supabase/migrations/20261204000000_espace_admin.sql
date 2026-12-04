@@ -538,3 +538,26 @@ grant execute on function public.diagnostic_acces() to authenticated;
 drop policy if exists medias_lecture on storage.objects;
 create policy medias_lecture on storage.objects for select to authenticated
   using (bucket_id = 'medias' and public.a_le_role(array['super_admin', 'bureau', 'communication']));
+
+-- ---------------------------------------------------------------------
+-- 12. Autorisations d'accès aux tables (indispensables sur les projets Supabase récents,
+--     qui ne les accordent plus automatiquement). Les règles RLS restent le vrai contrôle :
+--     ces autorisations permettent seulement à la base d'appliquer ces règles.
+-- ---------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+
+-- Contenus publics : lecture pour tous, écriture pour les comptes connectés (filtrée par les règles RLS)
+grant select on public.membres_bureau, public.departements, public.evenements, public.galerie, public.partenaires,
+  public.annuaire_membres, public.actualites, public.parametres_site, public.activites, public.faq, public.departement_membres
+  to anon, authenticated;
+grant insert, update, delete on public.membres_bureau, public.departements, public.evenements, public.galerie, public.partenaires,
+  public.annuaire_membres, public.actualites, public.parametres_site, public.activites, public.faq, public.departement_membres
+  to authenticated;
+
+-- Formulaires : le public peut seulement envoyer ; l'équipe lit et traite (selon son rôle)
+grant insert on public.demandes_adhesion, public.messages_contact to anon, authenticated;
+grant select, update, delete on public.demandes_adhesion, public.messages_contact to authenticated;
+
+-- Comptes et journal : réservés aux comptes connectés (puis filtrés par rôle)
+grant select, insert, update, delete on public.administrateurs to authenticated;
+grant select on public.journal_activite to authenticated;
