@@ -51,9 +51,9 @@ export default function Activites() {
           <p className="eyebrow reveal">En pratique</p>
           <h2 className="reveal">Comment participer ?</h2>
         </div>
-        <ol className="act-etapes">
+        <ol className="act-etapes reveal">
           {ETAPES.map((e, i) => (
-            <li className="reveal" key={e.titre} style={{ transitionDelay: `${i * 0.1}s`, ["--ac" as string]: COULEURS[i] }}>
+            <li className="reveal" key={e.titre} style={{ transitionDelay: `${i * 0.25}s`, ["--ac" as string]: COULEURS[i], ["--i" as string]: i }}>
               <span className="act-etape-icone"><Icone nom={e.icone} /></span>
               <span className="act-etape-num">Étape {i + 1}</span>
               <strong>{e.titre}</strong>

@@ -1056,3 +1056,36 @@ button.btn { font: inherit; font-weight: 600; cursor: pointer; }
   .act-etapes::before { top: 34px; bottom: 34px; left: 50%; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--grey) 0 6px, transparent 6px 12px); }
   .act-etapes li { background: var(--bg); }
 }
+
+/* Comment participer : le fil se trace d'une étape à l'autre, chaque étape s'allume à son tour */
+.act-etapes.reveal { opacity: 1; transform: none; }
+.act-etapes::before { transform-origin: left; transform: scaleX(0); transition: transform 1.6s cubic-bezier(.6,.1,.2,1) 0.3s; }
+.act-etapes.in::before { transform: scaleX(1); }
+.act-etape-icone { position: relative; transition: transform 0.35s cubic-bezier(.2,.7,.2,1), background 0.3s, color 0.3s; }
+.act-etapes li.reveal .act-etape-icone { transform: scale(0.6); }
+.act-etapes li.reveal.in .act-etape-icone { transform: scale(1); transition-delay: calc(var(--i) * 0.45s + 0.2s); }
+/* halo qui s'élargit une fois, quand l'étape s'allume */
+.act-etape-icone::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--ac); opacity: 0; }
+.act-etapes li.reveal.in .act-etape-icone::after { animation: halo 1.4s ease-out calc(var(--i) * 0.45s + 0.5s) 1; }
+/* l'icône se dessine trait par trait */
+.act-etape-icone .icone * { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.act-etapes li.reveal .act-etape-icone .icone * { stroke-dashoffset: 100; }
+.act-etapes li.reveal.in .act-etape-icone .icone * { animation: trace 1.3s ease-out calc(var(--i) * 0.45s + 0.4s) forwards; }
+/* numéro d'étape qui glisse */
+.act-etape-num { transition: letter-spacing 0.4s, opacity 0.4s; }
+.act-etapes li.reveal .act-etape-num { opacity: 0; letter-spacing: 0.4em; }
+.act-etapes li.reveal.in .act-etape-num { opacity: 1; letter-spacing: 0.14em; transition-delay: calc(var(--i) * 0.45s + 0.4s); }
+/* survol : l'étape se soulève et son icône se colore */
+.act-etapes li { transition: transform 0.3s; }
+.act-etapes li:hover { transform: translateY(-4px); }
+.act-etapes li:hover .act-etape-icone { background: var(--ac); color: #fff; transform: scale(1.06); transition-delay: 0s; }
+@media (max-width: 640px) {
+  .act-etapes::before { transform-origin: top; transform: scaleY(0); }
+  .act-etapes.in::before { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .act-etapes::before { transform: none; transition: none; }
+  .act-etapes li.reveal .act-etape-icone, .act-etapes li.reveal .act-etape-num { transform: none; opacity: 1; letter-spacing: 0.14em; }
+  .act-etapes li.reveal .act-etape-icone .icone * { stroke-dashoffset: 0; animation: none; }
+  .act-etapes li.reveal.in .act-etape-icone::after { animation: none; }
+}
