@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useSearchParams } from "react-router-dom";
+import I from "./Icones";
 import type { Champ, Collection as Def } from "./collections";
 import { client, envoyerImage, erreurLisible, exporterCsv } from "./lib";
 
@@ -14,6 +16,7 @@ export default function Collection({ def, notifier }: { def: Def; notifier: (m: 
   const [q, setQ] = useState("");
   const [edition, setEdition] = useState<Ligne | null>(null);
   const [refs, setRefs] = useState<Record<string, [string, string][]>>({});
+  const [params, setParams] = useSearchParams();
 
   async function charger() {
     setCharge(true);
@@ -33,6 +36,10 @@ export default function Collection({ def, notifier }: { def: Def; notifier: (m: 
       const { data } = await (await client()).from(c.ref!.table).select(`id, ${c.ref!.label}`).order(c.ref!.label);
       setRefs((r) => ({ ...r, [c.nom]: ((data as unknown as Ligne[]) ?? []).map((d) => [String(d.id), String(d[c.ref!.label])]) }));
     });
+    if (params.get("nouveau")) {
+      nouveau();
+      setParams({}, { replace: true });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [def.id]);
 
@@ -57,7 +64,7 @@ export default function Collection({ def, notifier }: { def: Def; notifier: (m: 
     void charger();
   }
 
-  const nouveau = () => {
+  function nouveau() {
     const l: Ligne = {};
     def.champs.forEach((c) => {
       if (c.defaut !== undefined) l[c.nom] = c.defaut;
@@ -65,7 +72,7 @@ export default function Collection({ def, notifier }: { def: Def; notifier: (m: 
       if (c.type === "liste" || c.type === "images" || c.type === "activites" || c.type === "reseaux") l[c.nom] = [];
     });
     setEdition(l);
-  };
+  }
 
   const aPublie = def.champs.some((c) => c.nom === "publie");
 
@@ -78,7 +85,7 @@ export default function Collection({ def, notifier }: { def: Def; notifier: (m: 
         </div>
         <div className="a-actions">
           <button className="a-btn" onClick={() => exporterCsv(def.id, lignes)} disabled={!lignes.length}>Exporter</button>
-          <button className="a-btn a-btn-plein" onClick={nouveau}>+ Ajouter</button>
+          <button className="a-btn a-btn-plein" onClick={nouveau}><I n="plus" /> Ajouter</button>
         </div>
       </header>
 
@@ -90,7 +97,11 @@ export default function Collection({ def, notifier }: { def: Def; notifier: (m: 
       {charge ? (
         <p className="a-aide">Chargement…</p>
       ) : filtrees.length === 0 ? (
-        <p className="a-vide">Aucun élément pour l'instant. Cliquez sur « + Ajouter ».</p>
+        <div className="a-vide a-vide-grand">
+          <I n={def.id} />
+          <p>{q ? "Aucun résultat pour cette recherche." : "Rien ici pour l'instant."}</p>
+          {!q && <button className="a-btn a-btn-plein" onClick={nouveau}><I n="plus" /> Ajouter</button>}
+        </div>
       ) : (
         <ul className="a-liste">
           {filtrees.map((l) => (
@@ -195,7 +206,10 @@ function Editeur({
         </header>
         <div className="a-tiroir-corps">
           {def.champs.map((c) => (
-            <ChampSaisie key={c.nom} c={c} val={v[c.nom]} maj={(x) => maj(c.nom, x)} refs={refs[c.nom]} notifier={notifier} dossier={def.id} />
+            <div key={c.nom} className="a-champ-bloc">
+              {c.section && <h3 className="a-section">{c.section}</h3>}
+              <ChampSaisie c={c} val={v[c.nom]} maj={(x) => maj(c.nom, x)} refs={refs[c.nom]} notifier={notifier} dossier={def.id} />
+            </div>
           ))}
         </div>
         <footer>

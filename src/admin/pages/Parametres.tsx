@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { client, erreurLisible } from "../lib";
+import { REGLAGES_DEFAUT } from "../../lib/data";
 
 type P = Record<string, unknown> & { chiffres?: { valeur: string; libelle: string }[] };
 
@@ -49,7 +50,14 @@ export default function Parametres({ notifier }: { notifier: (m: string, ok?: bo
     (async () => {
       const { data, error } = await (await client()).from("parametres_site").select("donnees").eq("id", 1).maybeSingle();
       if (error) notifier(erreurLisible(error), false);
-      setP((data?.donnees as P) ?? {});
+      // Valeurs affichées sur le site quand un réglage n'a jamais été enregistré : on les montre pour les modifier
+      const d = (data?.donnees as P) ?? {};
+      const defauts: P = { chiffres: REGLAGES_DEFAUT.chiffres };
+      for (const [k, v] of Object.entries(REGLAGES_DEFAUT)) if (typeof v === "string") defauts[k] = v;
+      for (const r of REGLAGES_DEFAUT.reseaux) defauts[r.nom.toLowerCase()] = r.url;
+      const fusion: P = { ...defauts };
+      for (const [k, v] of Object.entries(d)) if (v !== null && v !== undefined && !(typeof v === "string" && v === "" && k !== "bandeau" && k !== "mot_presidente" && k !== "telephone")) fusion[k] = v;
+      setP(fusion);
     })();
   }, []);
 

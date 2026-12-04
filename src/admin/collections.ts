@@ -11,6 +11,7 @@ export type Champ = {
   ref?: { table: string; label: string };
   source?: string; // pour « slug » : champ à partir duquel l'identifiant est proposé
   defaut?: unknown;
+  section?: string; // titre de partie affiché avant ce champ dans le formulaire
 };
 
 export type Collection = {
@@ -62,9 +63,9 @@ export const COLLECTIONS: Collection[] = [
     detail: "entreprise",
     vignette: "photo_url",
     champs: [
-      { nom: "nom", label: "Nom complet", type: "texte", requis: true, max: 120 },
+      { nom: "nom", label: "Nom complet", type: "texte", requis: true, max: 120, section: "Fiche" },
       { nom: "slug", label: "Identifiant", type: "slug", source: "nom", requis: true, aide: "Pour un membre du bureau : le même identifiant que dans « Bureau »." },
-      { nom: "photo_url", label: "Portrait", type: "image" },
+      { nom: "photo_url", label: "Portrait", type: "image", section: "Identité" },
       { nom: "titre", label: "Titre (accroche)", type: "texte", max: 200, aide: "Ex. : Fondatrice de SublimCake" },
       { nom: "entreprise", label: "Entreprise(s)", type: "texte", max: 160, aide: "Plusieurs marques : séparez par « · »" },
       { nom: "logo_url", label: "Logo de l'entreprise", type: "image" },
@@ -83,17 +84,17 @@ export const COLLECTIONS: Collection[] = [
       { nom: "pays", label: "Région / pays", type: "texte", max: 80 },
       { nom: "origine", label: "Origine", type: "texte", max: 120, aide: "Ex. : Ivoirienne" },
       { nom: "statut", label: "Statut et ancienneté", type: "texte", max: 200, aide: "Ex. : Micro-entreprise · Depuis 2019" },
-      { nom: "resume", label: "Résumé (carte de l'annuaire)", type: "texte_long", max: 400, aide: "Une ou deux phrases." },
+      { nom: "resume", section: "Présentation et activités", label: "Résumé (carte de l'annuaire)", type: "texte_long", max: 400, aide: "Une ou deux phrases." },
       { nom: "bio", label: "Présentation (page de la membre)", type: "texte_long", max: 5000, aide: "Laissez une ligne vide entre deux paragraphes." },
       { nom: "activites", label: "Activités", type: "activites", aide: "Une fiche par activité ou par marque (8 maximum)." },
       { nom: "services", label: "Produits et services (recherche)", type: "liste", aide: "Un par ligne. Servent à la recherche de l'annuaire." },
-      { nom: "galerie", label: "Photos (réalisations, produits)", type: "images" },
-      { nom: "telephone_pro", label: "Téléphone", type: "tel" },
+      { nom: "galerie", label: "Photos (réalisations, produits)", type: "images", section: "Photos" },
+      { nom: "telephone_pro", label: "Téléphone", type: "tel", section: "Contact" },
       { nom: "whatsapp", label: "WhatsApp", type: "tel" },
       { nom: "email_pro", label: "E-mail", type: "email" },
       { nom: "site_url", label: "Site web", type: "url" },
       { nom: "reseaux", label: "Réseaux sociaux", type: "reseaux" },
-      { nom: "consentement", label: "Accord écrit de la membre pour publier sa fiche", type: "booleen", defaut: false },
+      { nom: "consentement", label: "Accord écrit de la membre pour publier sa fiche", type: "booleen", defaut: false, section: "Publication" },
       ordre,
       { ...publie, defaut: false, aide: "Impossible sans l'accord de la membre." },
     ],
@@ -139,16 +140,16 @@ export const COLLECTIONS: Collection[] = [
     champs: [
       { nom: "titre", label: "Titre", type: "texte", requis: true, max: 160 },
       { nom: "slug", label: "Identifiant (adresse de la page)", type: "slug", source: "titre", requis: true, aide: "Ex. : marche-de-noel-2026. Ajoutez l'année pour les événements qui reviennent." },
-      { nom: "debut", label: "Date de début", type: "date", requis: true },
+      { nom: "debut", label: "Date de début", type: "date", requis: true, section: "Date et lieu" },
       { nom: "fin", label: "Date de fin", type: "date", requis: true, aide: "Identique au début pour un événement d'une journée." },
       { nom: "horaires", label: "Horaires", type: "texte", max: 120, aide: "Ex. : 14 h – 20 h" },
       { nom: "lieu", label: "Lieu (court)", type: "texte", max: 200, aide: "Ex. : Paris Bastille" },
       { nom: "adresse", label: "Adresse complète", type: "texte", max: 300, aide: "Affiche un lien « Itinéraire »." },
       { nom: "tarif", label: "Tarif", type: "texte", max: 120, aide: "Ex. : Entrée libre, 15 €…" },
       { nom: "lien_inscription", label: "Lien d'inscription ou de billetterie", type: "url" },
-      { nom: "description", label: "Résumé (cartes de l'agenda)", type: "texte_long", requis: true, max: 2000 },
+      { nom: "description", section: "Textes", label: "Résumé (cartes de l'agenda)", type: "texte_long", requis: true, max: 2000 },
       { nom: "contenu", label: "Description complète (page de l'événement)", type: "texte_long", max: 6000 },
-      { nom: "image_url", label: "Affiche ou photo principale", type: "image" },
+      { nom: "image_url", label: "Affiche ou photo principale", type: "image", section: "Images" },
       { nom: "photos", label: "Photos de l'événement", type: "images", aide: "Ajoutez les photos après l'événement : elles forment la galerie de la page." },
       publie,
     ],

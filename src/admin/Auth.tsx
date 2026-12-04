@@ -96,8 +96,16 @@ export default function Auth({ children }: { children: (u: Utilisatrice, deconne
 function Ecran({ titre, children }: { titre: string; children?: ReactNode }) {
   return (
     <main className="a-auth">
+      <aside className="a-auth-marque" aria-hidden="true">
+        <div>
+          <img src="/logo-hcfce-sm.webp" alt="" width="120" height="104" />
+          <p className="a-auth-titre">Espace d'administration</p>
+          <p className="a-auth-texte">Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora</p>
+        </div>
+        <p className="a-auth-securite">🔒 Connexion protégée par double authentification</p>
+      </aside>
       <div className="a-auth-carte">
-        <img src="/logo-hcfce-sm.webp" alt="HCFCED" width="120" height="104" />
+        <img className="a-auth-logo" src="/logo-hcfce-sm.webp" alt="HCFCED" width="96" height="83" />
         <h1>{titre}</h1>
         {children}
       </div>
