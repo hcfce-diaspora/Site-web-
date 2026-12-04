@@ -52,12 +52,12 @@ export type Departement = {
 
 const resp = (slug: string): MembreDept[] => [{ slug, role: "responsable" }];
 export const DEPARTEMENTS: Departement[] = [
-  { n: "01", slug: "01-entrepreneuriat-developpement-economique", titre: "Entrepreneuriat & développement économique", texte: "Accompagnement, mentorat et création d'opportunités économiques.", couleur: "var(--blue-light)", actions: [], equipe: [] },
-  { n: "02", slug: "02-partenariats-sponsors", titre: "Partenariats & sponsors", texte: "Coopérations avec les institutions, entreprises et réseaux internationaux.", couleur: "var(--green)", actions: [], equipe: resp("nebre-chantal") },
-  { n: "03", slug: "03-formation-renforcement-capacites", titre: "Formation & renforcement des capacités", texte: "Ateliers pratiques, partage d'expertise et montée en compétences.", couleur: "var(--magenta)", actions: [], equipe: resp("manuela-pokou") },
-  { n: "04", slug: "04-culture-evenementiel", titre: "Culture & événementiel", texte: "Rencontres inspirantes, événements professionnels et rayonnement culturel.", couleur: "var(--yellow)", actions: [], equipe: resp("saly-keita") },
-  { n: "05", slug: "05-actions-sociales-leadership-feminin", titre: "Actions sociales & leadership féminin", texte: "Initiatives solidaires et programmes dédiés à l'autonomie des femmes.", couleur: "var(--magenta)", actions: [], equipe: [] },
-  { n: "06", slug: "06-commerce-international", titre: "Commerce international", texte: "Mise en réseau, achats groupés et ouverture vers de nouveaux marchés.", couleur: "var(--blue-light)", actions: [], equipe: resp("manuela-pokou") },
+  { n: "01", slug: "01-entrepreneuriat-developpement-economique", image: "/img/departements/dept-01.webp", titre: "Entrepreneuriat & développement économique", texte: "Accompagnement, mentorat et création d'opportunités économiques.", couleur: "var(--blue-light)", actions: [], equipe: [] },
+  { n: "02", slug: "02-partenariats-sponsors", image: "/img/departements/dept-02.webp", titre: "Partenariats & sponsors", texte: "Coopérations avec les institutions, entreprises et réseaux internationaux.", couleur: "var(--green)", actions: [], equipe: resp("nebre-chantal") },
+  { n: "03", slug: "03-formation-renforcement-capacites", image: "/img/departements/dept-03.webp", titre: "Formation & renforcement des capacités", texte: "Ateliers pratiques, partage d'expertise et montée en compétences.", couleur: "var(--magenta)", actions: [], equipe: resp("manuela-pokou") },
+  { n: "04", slug: "04-culture-evenementiel", image: "/img/departements/dept-04.webp", titre: "Culture & événementiel", texte: "Rencontres inspirantes, événements professionnels et rayonnement culturel.", couleur: "var(--yellow)", actions: [], equipe: resp("saly-keita") },
+  { n: "05", slug: "05-actions-sociales-leadership-feminin", image: "/img/departements/dept-05.webp", titre: "Actions sociales & leadership féminin", texte: "Initiatives solidaires et programmes dédiés à l'autonomie des femmes.", couleur: "var(--magenta)", actions: [], equipe: [] },
+  { n: "06", slug: "06-commerce-international", image: "/img/departements/dept-06.webp", titre: "Commerce international", texte: "Mise en réseau, achats groupés et ouverture vers de nouveaux marchés.", couleur: "var(--blue-light)", actions: [], equipe: resp("manuela-pokou") },
 ];
 
 /** Agenda : « debut » et « fin » au format AAAA-MM-JJ ; le statut (à venir, en cours, passé) est calculé automatiquement. */
@@ -77,8 +77,8 @@ export type Evenement = {
   photos: string[]; // photos de l'événement (après coup)
 };
 export const EVENEMENTS: Evenement[] = [
-  { slug: "journee-portes-ouvertes-2026", titre: "Journée portes ouvertes", debut: "2026-10-17", fin: "2026-10-17", lieu: "", horaires: "14 h – 20 h", texte: "Rencontre, présentation des départements et échanges avec les membres.", photos: [] },
-  { slug: "marche-de-noel-2026", titre: "Marché de Noël — 3 jours d'exception", debut: "2026-12-04", fin: "2026-12-06", lieu: "Paris Bastille", texte: "Mode, beauté, artisanat, gastronomie, décoration et idées cadeaux.", photos: [] },
+  { slug: "journee-portes-ouvertes-2026", image: "/img/evenements/journee-portes-ouvertes-2026.webp", titre: "Journée portes ouvertes", debut: "2026-10-17", fin: "2026-10-17", lieu: "", horaires: "14 h – 20 h", texte: "Rencontre, présentation des départements et échanges avec les membres.", photos: [] },
+  { slug: "marche-de-noel-2026", image: "/img/evenements/marche-de-noel-2026.webp", titre: "Marché de Noël — 3 jours d'exception", debut: "2026-12-04", fin: "2026-12-06", lieu: "Paris Bastille", texte: "Mode, beauté, artisanat, gastronomie, décoration et idées cadeaux.", photos: [] },
   { slug: "presentation-des-voeux-2027", titre: "Présentation des vœux", debut: "2027-01-09", fin: "2027-01-09", lieu: "", texte: "Une rencontre conviviale pour lancer ensemble une nouvelle année d'actions.", photos: [] },
 ];
 
@@ -174,6 +174,7 @@ export type Actualite = { slug: string; titre: string; date: string; resume: str
 export const ACTUALITES: Actualite[] = [
   {
     slug: "marche-de-noel-paris-bastille",
+    image: "/img/actualites/marche-de-noel.webp",
     titre: "Marché de Noël à Paris Bastille",
     date: "2026-12-03",
     resume: "Du 4 au 6 décembre, les créatrices du réseau vous attendent pour trois jours d'exception.",

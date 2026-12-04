@@ -577,3 +577,13 @@ where cle = 'formation' and image_url = '/img/activites/formation.webp';
 -- Nouvelle image « Mentorat »
 update public.activites set image_url = '/img/activites/mentorat-2.webp'
 where cle = 'mentorat' and image_url = '/img/activites/mentorat.webp';
+
+-- 14. Images générées (activités, départements, événements, actualité)
+update public.activites set image_url = '/img/activites/' || cle || '-2.webp'
+where cle in ('reseau','projets','international','visibilite') and image_url = '/img/activites/' || cle || '.webp';
+update public.departements set image_url = '/img/departements/dept-' || numero || '.webp'
+where image_url is null and numero in ('01','02','03','04','05','06');
+update public.evenements set image_url = '/img/evenements/' || slug || '.webp'
+where image_url is null and slug in ('marche-de-noel-2026','journee-portes-ouvertes-2026');
+update public.actualites set image_url = '/img/actualites/marche-de-noel.webp'
+where image_url is null and slug = 'marche-de-noel-paris-bastille';
