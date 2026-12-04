@@ -291,3 +291,11 @@ dd { margin: 0.15rem 0 0; font-weight: 500; word-break: break-word; }
   .a-rapides { grid-template-columns: 1fr 1fr; }
   .a-rapides a { padding: 0.65rem; font-size: 0.82rem; }
 }
+
+.a-diag { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.4rem; font-size: 0.9rem; }
+.a-diag li { padding: 0.55rem 0.8rem; border-radius: 10px; }
+.a-diag li.ok { background: var(--green-doux); color: #2f6b26; }
+.a-diag li.ok::before { content: "✓ "; font-weight: 700; }
+.a-diag li.ko { background: var(--rouge-doux); color: #8a2a1f; }
+.a-diag li.ko::before { content: "✗ "; font-weight: 700; }
+.a-diag small { display: block; margin-top: 0.2rem; }

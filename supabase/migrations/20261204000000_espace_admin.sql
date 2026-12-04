@@ -511,3 +511,30 @@ insert into public.actualites (slug, titre, date_pub, resume, contenu, image_url
   ('presentation-des-voeux-2027', 'Présentation des vœux le 9 janvier', '2026-12-03', 'Une rencontre conviviale pour lancer ensemble une nouvelle année d''actions.', 'Le bureau présentera ses vœux et les projets de l''année aux membres et aux partenaires. Les informations pratiques seront publiées dans l''agenda.', null, true),
   ('publication-journal-officiel', 'Le HCFCED publié au Journal officiel', '2025-09-23', 'L''association, déclarée le 19 septembre 2025, est officiellement publiée.', 'Le Haut Conseil des Femmes Chefs d''Entreprise de la Diaspora a été déclaré le 19 septembre 2025 et publié au Journal officiel du 23 septembre 2025 (annonce n° 2416). Son objet : promouvoir l''entrepreneuriat féminin.', '/img/galerie/affiche-1-800.webp', true)
 on conflict (slug) do nothing;
+
+-- ---------------------------------------------------------------------
+-- 11. Diagnostic des accès (affiché dans « Mon compte ») et lecture de la médiathèque
+-- ---------------------------------------------------------------------
+create or replace function public.diagnostic_acces()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select jsonb_build_object(
+    'connectee', auth.uid() is not null,
+    'niveau', coalesce(auth.jwt() ->> 'aal', 'inconnu'),
+    'role', (select a.role from public.administrateurs a where a.user_id = auth.uid()),
+    'droits_contenus', public.a_le_role(array['super_admin','bureau','communication']),
+    'droits_adhesions', public.a_le_role(array['super_admin','bureau','secretariat']),
+    'droits_comptes', public.a_le_role(array['super_admin'])
+  );
+$$;
+revoke all on function public.diagnostic_acces() from public, anon;
+grant execute on function public.diagnostic_acces() to authenticated;
+
+-- La médiathèque doit pouvoir lister les images envoyées
+drop policy if exists medias_lecture on storage.objects;
+create policy medias_lecture on storage.objects for select to authenticated
+  using (bucket_id = 'medias' and public.a_le_role(array['super_admin', 'bureau', 'communication']));

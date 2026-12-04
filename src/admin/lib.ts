@@ -27,7 +27,8 @@ export async function client(): Promise<SupabaseClient> {
 /** Message d'erreur lisible pour une personne non technique. */
 export function erreurLisible(e: unknown): string {
   const m = (e as { message?: string })?.message ?? String(e);
-  if (/row-level security|permission denied|Accès refusé/i.test(m)) return "Vous n'avez pas les droits pour cette action.";
+  if (/row-level security|permission denied|Accès refusé/i.test(m))
+    return `Action refusée par la base de données. Vérifiez vos accès dans « Mon compte ». (Détail : ${m})`;
   if (/duplicate key/i.test(m)) return "Cet élément existe déjà (identifiant en double).";
   if (/violates check constraint/i.test(m)) return "Une valeur ne respecte pas le format attendu (longueur, adresse https://…).";
   if (/Invalid login credentials/i.test(m)) return "Adresse e-mail ou mot de passe incorrect.";
