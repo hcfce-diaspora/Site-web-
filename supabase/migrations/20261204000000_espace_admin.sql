@@ -573,3 +573,7 @@ where question = 'Faut-il vivre en France ?';
 -- Nouvelle image « Ateliers et formations »
 update public.activites set image_url = '/img/activites/formation-2.webp'
 where cle = 'formation' and image_url = '/img/activites/formation.webp';
+
+-- Nouvelle image « Mentorat »
+update public.activites set image_url = '/img/activites/mentorat-2.webp'
+where cle = 'mentorat' and image_url = '/img/activites/mentorat.webp';

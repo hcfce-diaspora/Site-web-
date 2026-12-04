@@ -241,7 +241,7 @@ export function useReglages() {
 
 type Activite = { cle: string; titre: string; texte: string; image?: string };
 export function useActivites() {
-  return useLive<Activite[]>(ACTIVITES.map((a) => ({ ...a, image: a.cle === "formation" ? "/img/activites/formation-2.webp" : `/img/activites/${a.cle}.webp` })), async () => {
+  return useLive<Activite[]>(ACTIVITES.map((a) => ({ ...a, image: ["formation", "mentorat"].includes(a.cle) ? `/img/activites/${a.cle}-2.webp` : `/img/activites/${a.cle}.webp` })), async () => {
     const sb = await getSupabase();
     const { data, error } = await sb.from("activites").select("cle, titre, texte, image_url").order("ordre");
     if (error) throw error;
