@@ -584,6 +584,8 @@ where cle in ('reseau','projets','international','visibilite') and image_url = '
 update public.departements set image_url = '/img/departements/dept-' || numero || '.webp'
 where image_url is null and numero in ('01','02','03','04','05','06');
 update public.evenements set image_url = '/img/evenements/' || slug || '.webp'
-where image_url is null and slug in ('marche-de-noel-2026','journee-portes-ouvertes-2026');
+where image_url is null and slug in ('marche-de-noel-2026','journee-portes-ouvertes-2026','presentation-des-voeux-2027');
 update public.actualites set image_url = '/img/actualites/marche-de-noel.webp'
 where image_url is null and slug = 'marche-de-noel-paris-bastille';
+update public.actualites set image_url = '/img/actualites/voeux.webp'
+where image_url is null and slug = 'presentation-des-voeux-2027';
