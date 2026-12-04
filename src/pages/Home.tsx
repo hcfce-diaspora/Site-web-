@@ -8,7 +8,6 @@ import EventCarte from "../components/EventCarte";
 import Partners from "../components/Partners";
 import { FicheCarte } from "../components/Annuaire";
 import Icone from "../components/Icone";
-import { SITE } from "../lib/site";
 
 const ICONES = {
   // Réseau : des points reliés entre eux
@@ -102,6 +101,7 @@ function HeroImmersif() {
             <br />
             <em>{R.accueil_titre_accent}</em>
           </h1>
+          <span className="hi-filet" aria-hidden="true"><i /><i /><i /></span>
           <p className="lead">{R.accueil_texte}</p>
           <div className="actions">
             <Link to="/adherer" className="btn btn-plein">Rejoindre le réseau</Link>
@@ -124,6 +124,7 @@ export default function Home() {
   const root = useRef<HTMLDivElement>(null);
   useReveal(root);
   const presidente = BUREAU[0];
+  const fichePresidente = presidente && ANNUAIRE.find((m) => m.slug === presidente.slug);
 
   return (
     <div ref={root} className="home">
@@ -159,21 +160,45 @@ export default function Home() {
       </section>
 
       {presidente && (
-        <section className="section presidente">
-          <div className="presidente-portrait reveal">
-            <img src={presidente.photo} alt={`${presidente.nom}, Présidente du HCFCED`} width="900" height="1136" loading="lazy" />
-            <span className="presidente-badge">Présidente</span>
-          </div>
-          <div className="presidente-texte reveal">
-            <p className="eyebrow">Le mot de la Présidente</p>
-            <h2>{presidente.nom}</h2>
-            <p className="presidente-role">Présidente du Haut Conseil</p>
-            {/* Tant que le mot de la Présidente n'est pas fourni, on affiche la devise du réseau (jamais une citation inventée). */}
-            <blockquote className="presidente-mot">« {R.mot_presidente || R.slogan} »</blockquote>
-            <p className="presidente-signature">
-              <span aria-hidden="true" />
-              {R.mot_presidente ? `${presidente.nom}, Présidente` : `La devise du ${SITE.sigle}`}
-            </p>
+        <section className="section pres-bloc" aria-labelledby="titre-presidente">
+          <div className="pres-carte reveal">
+            <figure className="pres-portrait">
+              <span className="pres-cadre">
+                <img
+                  src={presidente.slug === "ange-sephora-boua" ? "/img/membres/ange-sephora-boua-rond.webp" : presidente.photo}
+                  alt={`${presidente.nom}, Présidente du HCFCED`}
+                  width="640"
+                  height="640"
+                  loading="lazy"
+                />
+              </span>
+              <figcaption>
+                <span>Présidente du HCFCED</span>
+              </figcaption>
+            </figure>
+            <div className="pres-texte">
+              <p className="eyebrow">Le mot de la Présidente</p>
+              <h2 id="titre-presidente" className="sr">Le mot de la Présidente</h2>
+              <blockquote className="pres-citation">
+                <span className="pres-guillemet" aria-hidden="true">“</span>
+                <p>{R.mot_presidente || R.slogan}</p>
+              </blockquote>
+              {!R.mot_presidente && <p className="pres-source">La devise du réseau</p>}
+              {fichePresidente?.titre && (
+                <p className="pres-parcours">
+                  {fichePresidente.titre}
+                  {fichePresidente.statut ? ` · ${fichePresidente.statut}` : ""}
+                </p>
+              )}
+              <div className="pres-signature">
+                <span className="pres-nom">{fichePresidente?.nom ?? presidente.nom}</span>
+                <span className="pres-role">Présidente du Haut Conseil des Femmes Chefs d'Entreprise de la Diaspora</span>
+              </div>
+              <div className="actions">
+                <Link to={`/membres/${presidente.slug}`} className="btn btn-plein">Découvrir son parcours</Link>
+                <Link to="/a-propos#bureau" className="btn btn-ghost">Le bureau exécutif</Link>
+              </div>
+            </div>
           </div>
         </section>
       )}

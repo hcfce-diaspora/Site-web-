@@ -5,33 +5,39 @@ import Icone from "../components/Icone";
 import { useActivites } from "../lib/data";
 import { useReveal } from "../hooks/useReveal";
 
+const COULEURS = ["var(--green)", "var(--magenta)", "#d9a800"];
 const ETAPES = [
-  { titre: "Adhérez", texte: "Remplissez la demande en ligne." },
-  { titre: "Choisissez", texte: "Ateliers, mentorat, rencontres : selon vos besoins." },
-  { titre: "Participez", texte: "Les dates sont publiées dans l'agenda." },
+  { icone: "reseau", titre: "Adhérez", texte: "Une demande en ligne, étudiée par le bureau." },
+  { icone: "projets", titre: "Choisissez", texte: "Ateliers, mentorat ou rencontres, selon vos besoins." },
+  { icone: "visibilite", titre: "Participez", texte: "Les dates sont publiées dans l'agenda." },
 ];
 
+/** Nos activités : cartes illustrées (photos de membres), parcours en 3 étapes, appel à rejoindre. */
 export default function Activites() {
   const ACTIVITES = useActivites();
   const root = useRef<HTMLDivElement>(null);
   useReveal(root);
   return (
-    <div ref={root}>
+    <div ref={root} className="page-activites">
       <PageHero eyebrow="Nos activités" title="Ce que nous faisons ensemble">
-        Pour apprendre, se rencontrer et faire grandir son entreprise.
+        Apprendre, se rencontrer et faire grandir son entreprise, entre femmes qui entreprennent.
       </PageHero>
 
       <section className="section">
-        <div className="grid3 activites">
+        <ul className="act-mots reveal" aria-label="Nos priorités">
+          <li><Icone nom="formation" /> Se former</li>
+          <li><Icone nom="reseau" /> Se rencontrer</li>
+          <li><Icone nom="international" /> Se développer</li>
+        </ul>
+        <div className="act-grille">
           {ACTIVITES.map((a, i) => (
-            <article className="activite reveal" key={a.cle} style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>
-              <div className="activite-img">
+            <article className="act-carte reveal" key={a.cle} style={{ transitionDelay: `${(i % 3) * 0.08}s`, ["--ac" as string]: COULEURS[i % 3] }}>
+              <div className="act-img">
                 <img src={a.image ?? `/img/activites/${a.cle}.webp`} alt="" width="960" height="600" loading="lazy" />
-                <span className="pilier-icone">
-                  <Icone nom={a.cle} />
-                </span>
+                <span className="act-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               </div>
-              <div className="activite-corps">
+              <div className="act-corps">
+                <span className="act-icone"><Icone nom={a.cle} /></span>
                 <h3>{a.titre}</h3>
                 <p>{a.texte}</p>
               </div>
@@ -41,23 +47,32 @@ export default function Activites() {
       </section>
 
       <section className="section">
-        <h2 className="reveal">Comment participer ?</h2>
-        <ol className="histoire etapes">
+        <div className="mission-head">
+          <p className="eyebrow reveal">En pratique</p>
+          <h2 className="reveal">Comment participer ?</h2>
+        </div>
+        <ol className="act-etapes">
           {ETAPES.map((e, i) => (
-            <li className="reveal" key={e.titre} style={{ transitionDelay: `${i * 0.08}s` }}>
-              <span className="h-date">Étape {i + 1}</span>
+            <li className="reveal" key={e.titre} style={{ transitionDelay: `${i * 0.1}s`, ["--ac" as string]: COULEURS[i] }}>
+              <span className="act-etape-icone"><Icone nom={e.icone} /></span>
+              <span className="act-etape-num">Étape {i + 1}</span>
               <strong>{e.titre}</strong>
-              <span>{e.texte}</span>
+              <span className="act-etape-texte">{e.texte}</span>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="section cta reveal">
-        <h2>Prête à participer ?</h2>
-        <div className="actions center">
-          <Link to="/adherer" className="btn btn-gold">Adhérer</Link>
-          <Link to="/evenements" className="btn btn-ghost">Voir l'agenda</Link>
+      <section className="section">
+        <div className="act-appel reveal">
+          <div>
+            <h2>Prête à participer ?</h2>
+            <p>Rejoignez le réseau et accédez à toutes nos activités.</p>
+          </div>
+          <div className="actions">
+            <Link to="/adherer" className="btn btn-plein">Adhérer</Link>
+            <Link to="/evenements" className="btn btn-ghost">Voir l'agenda</Link>
+          </div>
         </div>
       </section>
     </div>

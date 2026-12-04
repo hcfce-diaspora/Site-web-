@@ -68,7 +68,7 @@ insert into public.parametres_site (id, donnees) values (1, jsonb_build_object(
   'accueil_surtitre', 'Entreprendre · Transmettre · Rayonner',
   'accueil_titre', 'La force d''un réseau,',
   'accueil_titre_accent', 'l''audace des femmes.',
-  'accueil_texte', 'Le réseau des femmes chefs d''entreprise de France, d''Afrique et de la diaspora.',
+  'accueil_texte', 'Le Haut Conseil des Femmes Chefs d’Entreprise de la Diaspora (HCFCED) est une association engagée dans la promotion de l’entrepreneuriat féminin au sein de la diaspora.',
   'mot_presidente', '',
   'chiffres', jsonb_build_array(
     jsonb_build_object('valeur', '2025', 'libelle', 'Création'),
@@ -79,6 +79,10 @@ insert into public.parametres_site (id, donnees) values (1, jsonb_build_object(
   'bandeau', ''
 ))
 on conflict (id) do nothing;
+
+-- Accueil : nouvelle phrase de présentation (si l'ancienne n'a pas été modifiée)
+update public.parametres_site set donnees = jsonb_set(donnees, '{accueil_texte}', to_jsonb('Le Haut Conseil des Femmes Chefs d’Entreprise de la Diaspora (HCFCED) est une association engagée dans la promotion de l’entrepreneuriat féminin au sein de la diaspora.'::text))
+where id = 1 and donnees ->> 'accueil_texte' = 'Le réseau des femmes chefs d''entreprise de France, d''Afrique et de la diaspora.';
 
 -- Chiffres clés : « Cotisation par mois » remplacé par « Membres » (vide = calcul automatique)
 update public.parametres_site

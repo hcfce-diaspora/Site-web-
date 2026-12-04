@@ -953,3 +953,106 @@ button.btn { font: inherit; font-weight: 600; cursor: pointer; }
   .membre-portrait { max-width: 340px; }
   .membre-cote { position: static; }
 }
+
+/* =====================================================================
+   Accueil : filet aux couleurs du logo entre le titre et la présentation
+   ===================================================================== */
+.hi-filet { display: flex; justify-content: center; gap: 6px; margin: 1rem auto 0.2rem; }
+.hi-filet i { display: block; height: 3px; border-radius: 3px; }
+.hi-filet i:nth-child(1) { width: 34px; background: var(--green); }
+.hi-filet i:nth-child(2) { width: 14px; background: var(--magenta); }
+.hi-filet i:nth-child(3) { width: 8px; background: var(--yellow); }
+.hi-texte .lead { max-width: 44rem; font-size: 1rem; line-height: 1.65; color: var(--muted); margin-top: 0.8rem; }
+
+/* =====================================================================
+   Le mot de la Présidente : carte de prestige
+   ===================================================================== */
+.pres-bloc { padding-top: 2rem; }
+.pres-carte {
+  position: relative; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+  padding: clamp(2rem, 4vw, 3.5rem); border-radius: 28px; overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #f6f9fd 55%, #edf3fb 100%);
+  border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(43, 43, 46, 0.08);
+}
+/* liseré tricolore en haut et grand guillemet en filigrane */
+.pres-carte::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--green) 0 45%, var(--magenta) 45% 80%, var(--yellow) 80% 100%); }
+.pres-carte::after { content: "“"; position: absolute; right: 2rem; bottom: -5.5rem; font-family: var(--serif); font-size: 22rem; line-height: 1; color: var(--magenta); opacity: 0.05; pointer-events: none; }
+.pres-portrait { margin: 0; display: grid; justify-items: center; gap: 1.2rem; }
+.pres-cadre { position: relative; display: block; width: min(100%, 300px); aspect-ratio: 1; padding: 10px; border-radius: 50%; background: conic-gradient(from 200deg, var(--yellow), #f4dd8a, var(--yellow) 40%, rgba(252, 206, 41, 0.25) 60%, var(--yellow)); box-shadow: 0 20px 45px rgba(43, 43, 46, 0.15); }
+.pres-cadre::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgba(176, 59, 138, 0.25); }
+.pres-cadre img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 6px solid #fff; background: #fff; }
+.pres-portrait figcaption { text-align: center; display: grid; gap: 0.15rem; }
+.pres-portrait figcaption strong { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+.pres-portrait figcaption span { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--magenta); }
+.pres-texte { position: relative; z-index: 1; }
+.pres-texte .eyebrow { color: var(--green); }
+.pres-citation { position: relative; margin: 0.6rem 0 0; padding: 0; border: 0; }
+.pres-guillemet { display: block; height: 2.6rem; font-family: var(--serif); font-size: 5.5rem; line-height: 1; color: var(--magenta); }
+.pres-citation p { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.35; color: var(--text); }
+.pres-source { margin: 0.6rem 0 0; font-size: 0.8rem; color: var(--muted); }
+.pres-parcours { margin: 1.4rem 0 0; padding-left: 1rem; border-left: 3px solid var(--yellow); color: var(--muted); font-size: 0.95rem; }
+.pres-signature { display: grid; gap: 0.1rem; margin: 1.6rem 0 1.6rem; }
+.pres-nom { font-family: var(--serif); font-style: italic; font-size: 1.7rem; color: var(--text); }
+.pres-role { font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 860px) {
+  .pres-carte { grid-template-columns: 1fr; text-align: center; }
+  .pres-parcours { border-left: 0; padding-left: 0; }
+  .pres-texte .actions { justify-content: center; }
+  .pres-cadre { width: min(100%, 240px); }
+  .pres-carte::after { font-size: 14rem; bottom: -3.5rem; }
+}
+
+/* =====================================================================
+   Mobile : une carte par ligne (membres, bureau, activités) pour bien voir
+   ===================================================================== */
+@media (max-width: 640px) {
+  .annuaire-grille { grid-template-columns: 1fr; gap: 1.1rem; }
+  .annuaire-grille .fc-photo { aspect-ratio: 4 / 4.2; }
+  .activites-ligne { grid-template-columns: 1fr; gap: 0.6rem; }
+  .activites-ligne li { grid-template-columns: auto 1fr; justify-items: start; align-items: center; text-align: left; padding: 0.8rem 1rem; }
+  .activites-ligne .pilier-icone { width: 48px; height: 48px; }
+  .activites-ligne strong { font-size: 1rem; }
+}
+
+/* Titres des pages intérieures : plus mesurés */
+.page-hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.3rem); }
+.page-hero .lead { font-size: 1.02rem; max-width: 38rem; }
+
+/* =====================================================================
+   Nos activités
+   ===================================================================== */
+.act-mots { list-style: none; margin: 0 0 1.6rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.act-mots li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem 0.5rem 0.7rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 0.88rem; font-weight: 600; }
+.act-mots .icone { width: 20px; height: 20px; color: var(--magenta); }
+.act-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+.act-carte { display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(43, 43, 46, 0.06); transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; }
+.act-carte:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--ac) 45%, transparent); box-shadow: 0 18px 36px rgba(43, 43, 46, 0.1); }
+.act-img { position: relative; overflow: hidden; }
+.act-img img { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; transition: transform 0.6s; }
+.act-carte:hover .act-img img { transform: scale(1.04); }
+.act-img::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(180deg, transparent, rgba(43, 43, 46, 0.35)); }
+.act-num { position: absolute; z-index: 1; right: 0.9rem; bottom: 0.5rem; font-family: var(--serif); font-size: 2.4rem; font-weight: 600; line-height: 1; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+.act-corps { position: relative; padding: 1.9rem 1.2rem 1.2rem; }
+.act-icone { position: absolute; top: -24px; left: 1.1rem; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--surface); color: var(--ac); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 35%, transparent), 0 6px 14px rgba(43, 43, 46, 0.1); }
+.act-icone .icone { width: 22px; height: 22px; }
+.act-corps h3 { margin: 0 0 0.25rem; font-size: 1.02rem; }
+.act-corps h3::after { content: ""; display: block; width: 24px; height: 2px; margin-top: 0.4rem; background: var(--ac); border-radius: 2px; }
+.act-corps p { margin: 0.5rem 0 0; font-size: 0.88rem; color: var(--muted); }
+.act-etapes { position: relative; list-style: none; margin: 0 auto; padding: 0; max-width: 58rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.act-etapes::before { content: ""; position: absolute; top: 34px; left: 17%; right: 17%; height: 2px; background: repeating-linear-gradient(90deg, var(--grey) 0 6px, transparent 6px 12px); opacity: 0.6; }
+.act-etapes li { position: relative; display: grid; justify-items: center; gap: 0.3rem; text-align: center; padding: 0 0.6rem; }
+.act-etape-icone { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--surface); color: var(--ac); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 35%, transparent), 0 0 0 8px var(--bg); }
+.act-etape-icone .icone { width: 28px; height: 28px; }
+.act-etape-num { margin-top: 0.6rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ac); }
+.act-etapes strong { font-size: 1.05rem; }
+.act-etape-texte { font-size: 0.88rem; color: var(--muted); }
+.act-appel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.2rem; padding: clamp(1.6rem, 3vw, 2.4rem); border-radius: 24px; background: linear-gradient(135deg, #fff, #f3e7f0); border: 1px solid var(--line); border-left: 4px solid var(--magenta); }
+.act-appel h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.act-appel p { margin: 0.3rem 0 0; color: var(--muted); }
+@media (max-width: 1000px) { .act-grille { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .act-grille { grid-template-columns: 1fr; }
+  .act-etapes { grid-template-columns: 1fr; gap: 1.6rem; }
+  .act-etapes::before { top: 34px; bottom: 34px; left: 50%; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--grey) 0 6px, transparent 6px 12px); }
+  .act-etapes li { background: var(--bg); }
+}
