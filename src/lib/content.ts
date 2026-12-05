@@ -130,12 +130,12 @@ export const ANNUAIRE: FicheMembre[] = (annuaireJson as unknown as FicheMembre[]
 /** Partenaires : remplacer les emplacements par les vrais logos dès réception. */
 export type Partenaire = { nom: string; logo?: string; site?: string; categorie: "sponsor" | "institutionnel" | "media" | "partenaire" };
 export const PARTENAIRES: Partenaire[] = [
-  { nom: "UBA — United Bank for Africa", logo: "/img/partenaires/uba.webp", site: "https://www.ubagroup.com", categorie: "partenaire" },
-  { nom: "Orange", logo: "/img/partenaires/orange.webp", site: "https://www.orange.com", categorie: "partenaire" },
-  { nom: "Chevron", logo: "/img/partenaires/chevron.webp", site: "https://www.chevron.com", categorie: "partenaire" },
-  { nom: "Coca-Cola", logo: "/img/partenaires/coca-cola.webp", site: "https://www.coca-cola.com", categorie: "partenaire" },
-  { nom: "Hikvision", logo: "/img/partenaires/hikvision.webp", site: "https://www.hikvision.com", categorie: "partenaire" },
-  { nom: "HP", logo: "/img/partenaires/hp.webp", site: "https://www.hp.com", categorie: "partenaire" },
+  { nom: "Inguewa Défilé", logo: "/img/partenaires/inguewa-defile.webp", categorie: "partenaire" },
+  { nom: "Kwinda Events", logo: "/img/partenaires/kwinda-events.webp", categorie: "partenaire" },
+  { nom: "NatShow", logo: "/img/partenaires/natshow.webp", categorie: "media" },
+  { nom: "LemFi", logo: "/img/partenaires/lemfi.webp", categorie: "partenaire" },
+  { nom: "Ange Traiteur & Déco", logo: "/img/partenaires/ange-traiteur-deco.webp", categorie: "partenaire" },
+  { nom: "Afrocast", logo: "/img/partenaires/afrocast.webp", categorie: "media" },
 ];
 
 /** Nos activités (inspirées des départements et des statuts) : une ligne chacune. */

@@ -1253,3 +1253,8 @@ h1 em {
 .affiche img { display: block; width: 100%; height: auto; }
 .affiche:hover { transform: translateY(-6px); box-shadow: 0 28px 60px rgba(43, 43, 46, 0.2); }
 @media (max-width: 640px) { .affiches-bureau { grid-template-columns: minmax(0, 360px); gap: 1.2rem; } }
+
+/* Logos partenaires carrés (fonds colorés) : vignettes plus grandes, coins arrondis */
+.logos.statique .logo-slot { height: auto; aspect-ratio: 1; padding: 0; overflow: hidden; background: #fff; }
+.logos.statique .logo-slot img { width: 100%; height: 100%; max-height: none; object-fit: cover; display: block; }
+@media (max-width: 760px) { .logos.statique .piste { grid-template-columns: repeat(3, 1fr); } }

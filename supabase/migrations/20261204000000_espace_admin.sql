@@ -601,3 +601,13 @@ set donnees = jsonb_set(donnees, '{chiffres}',
                          then jsonb_build_object('valeur', '6', 'libelle', 'Activités') else e end)
    from jsonb_array_elements(donnees->'chiffres') e))
 where id = 1 and donnees->'chiffres' @> '[{"libelle": "Dirigeantes au bureau"}]';
+
+-- 16. Partenaires : nouveaux logos (les anciens sont retirés)
+delete from public.partenaires;
+insert into public.partenaires (nom, logo_url, categorie, ordre) values
+  ('Inguewa Défilé', '/img/partenaires/inguewa-defile.webp', 'partenaire', 1),
+  ('Kwinda Events', '/img/partenaires/kwinda-events.webp', 'partenaire', 2),
+  ('NatShow', '/img/partenaires/natshow.webp', 'media', 3),
+  ('LemFi', '/img/partenaires/lemfi.webp', 'partenaire', 4),
+  ('Ange Traiteur & Déco', '/img/partenaires/ange-traiteur-deco.webp', 'partenaire', 5),
+  ('Afrocast', '/img/partenaires/afrocast.webp', 'media', 6);
