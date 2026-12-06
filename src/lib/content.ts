@@ -72,6 +72,7 @@ export const EVENEMENTS: Evenement[] = [
 ];
 
 export const GALERIE = [
+  { src: "/img/galerie/distinction-ddday-ange-boua.webp", mini: "/img/galerie/distinction-ddday-ange-boua-800.webp", legende: "Ange Boua, présidente du HCFCED, lauréate de la distinction DDDAY « Femme inspirante et d'exception » (PLAMFE, 7 mars 2026)" },
   { src: "/img/galerie/affiche-1.webp", mini: "/img/galerie/affiche-1-800.webp", legende: "HCFCE Diaspora — Femmes leaders : ensemble, pour une égalité de chance et une diaspora plus forte" },
   { src: "/img/galerie/affiche-2.webp", mini: "/img/galerie/affiche-2-800.webp", legende: "Leadership, engagement, impact : les membres du réseau" },
 ];
@@ -136,6 +137,7 @@ export const PARTENAIRES: Partenaire[] = [
   { nom: "LemFi", logo: "/img/partenaires/lemfi.webp", categorie: "partenaire" },
   { nom: "Ange Traiteur & Déco", logo: "/img/partenaires/ange-traiteur-deco.webp", categorie: "partenaire" },
   { nom: "Afrocast", logo: "/img/partenaires/afrocast.webp", categorie: "media" },
+  { nom: "GESFI Group", logo: "/img/partenaires/gesfi-group.webp", categorie: "partenaire" },
 ];
 
 /** Nos activités (inspirées des départements et des statuts) : une ligne chacune. */

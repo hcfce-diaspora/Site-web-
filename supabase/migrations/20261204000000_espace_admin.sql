@@ -619,3 +619,12 @@ update storage.buckets
 set allowed_mime_types = array['image/webp', 'image/jpeg', 'image/png', 'application/pdf'],
     file_size_limit = 10485760
 where id = 'medias';
+
+-- 18. Nouveau partenaire GESFI Group et photo de galerie (distinction DDDAY de la présidente)
+insert into public.partenaires (nom, logo_url, categorie, ordre)
+select 'GESFI Group', '/img/partenaires/gesfi-group.webp', 'partenaire', 7
+where not exists (select 1 from public.partenaires where nom = 'GESFI Group');
+insert into public.galerie (image_url, mini_url, legende, ordre)
+select '/img/galerie/distinction-ddday-ange-boua.webp', '/img/galerie/distinction-ddday-ange-boua-800.webp',
+       'Ange Boua, présidente du HCFCED, lauréate de la distinction DDDAY « Femme inspirante et d''exception » (PLAMFE, 7 mars 2026)', 0
+where not exists (select 1 from public.galerie where image_url = '/img/galerie/distinction-ddday-ange-boua.webp');

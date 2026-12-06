@@ -1286,3 +1286,8 @@ h1 em {
 .cta-don { margin: 1rem 0 0; }
 .cta-don a { color: var(--magenta); font-weight: 600; text-decoration: none; }
 .cta-don a:hover { text-decoration: underline; }
+/* Partenaires : lignes centrées quel que soit le nombre de logos */
+.logos.statique .piste { display: flex; flex-wrap: wrap; justify-content: center; }
+.logos.statique .logo-slot { flex: 0 0 calc((100% - 6 * 1.2rem) / 7); }
+@media (max-width: 999px) { .logos.statique .logo-slot { flex-basis: calc((100% - 3 * 1.2rem) / 4); } }
+@media (max-width: 760px) { .logos.statique .logo-slot { flex-basis: calc((100% - 2 * 1.2rem) / 3); } }
