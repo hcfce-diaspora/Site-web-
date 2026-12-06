@@ -204,4 +204,12 @@ export type Reglages = {
   mot_presidente: string;
   chiffres: { valeur: string; libelle: string }[];
   bandeau: string;
+  /** Paiements en ligne (liens HelloAsso ou autre plateforme) et règlement intérieur */
+  don_lien: string;
+  don_lien_5: string;
+  adhesion_lien: string;
+  cotisation_lien: string;
+  adhesion_tarif: string;
+  reglement_url: string;
+  reglement_version: string;
 };

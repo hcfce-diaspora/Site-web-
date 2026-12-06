@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { client, erreurLisible } from "../lib";
+import { client, erreurLisible, envoyerPdf } from "../lib";
 import { REGLAGES_DEFAUT } from "../../lib/data";
 
 type P = Record<string, unknown> & { chiffres?: { valeur: string; libelle: string }[] };
@@ -30,6 +30,16 @@ const GROUPES: { titre: string; champs: [string, string, "texte" | "long" | "url
     ],
   },
   {
+    titre: "Dons et paiements en ligne",
+    champs: [
+      ["don_lien", "Lien du formulaire de don (montant libre), ex. HelloAsso", "url"],
+      ["don_lien_5", "Lien du don de 5 € (facultatif : sinon le lien ci-dessus est utilisé)", "url"],
+      ["adhesion_lien", "Lien de paiement de l'adhésion", "url"],
+      ["cotisation_lien", "Lien de paiement de la cotisation", "url"],
+      ["adhesion_tarif", "Phrase sur les tarifs (page Adhésion)", "texte"],
+    ],
+  },
+  {
     titre: "Réseaux sociaux",
     champs: [
       ["facebook", "Facebook", "url"],
@@ -45,6 +55,7 @@ const GROUPES: { titre: string; champs: [string, string, "texte" | "long" | "url
 export default function Parametres({ notifier }: { notifier: (m: string, ok?: boolean) => void }) {
   const [p, setP] = useState<P | null>(null);
   const [occupe, setOccupe] = useState(false);
+  const [pdfEnvoi, setPdfEnvoi] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -103,6 +114,40 @@ export default function Parametres({ notifier }: { notifier: (m: string, ok?: bo
           ))}
         </fieldset>
       ))}
+      <fieldset className="a-carte a-groupe">
+        <legend>Règlement intérieur</legend>
+        <p className="a-aide">PDF de 10 Mo maximum. Il est consultable et téléchargeable sur la page Adhésion ; les adhérentes cochent une case pour confirmer l'avoir lu et accepté. Pensez à « Enregistrer » après l'envoi.</p>
+        {p.reglement_url ? (
+          <p className="a-aide">
+            Version en ligne : <a href={String(p.reglement_url)} target="_blank" rel="noopener noreferrer">{String(p.reglement_version || "ouvrir le PDF")}</a>
+          </p>
+        ) : (
+          <p className="a-aide">Aucun règlement publié pour l'instant.</p>
+        )}
+        <div className="a-ligne">
+          <label className="a-btn a-petit">
+            {pdfEnvoi ? "Envoi…" : p.reglement_url ? "Remplacer le PDF" : "Envoyer le PDF"}
+            <input type="file" accept="application/pdf" hidden disabled={pdfEnvoi} onChange={async (e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              if (!f) return;
+              setPdfEnvoi(true);
+              try {
+                const url = await envoyerPdf(f, "reglement");
+                setP({ ...p, reglement_url: url, reglement_version: `Version du ${new Date().toLocaleDateString("fr-FR")}` });
+                notifier("PDF envoyé. Cliquez sur « Enregistrer » pour le publier.");
+              } catch (err) {
+                notifier(erreurLisible(err), false);
+              } finally {
+                setPdfEnvoi(false);
+              }
+            }} />
+          </label>
+          {p.reglement_url ? (
+            <button type="button" className="a-btn a-petit a-danger" onClick={() => setP({ ...p, reglement_url: "", reglement_version: "" })}>Retirer</button>
+          ) : null}
+        </div>
+      </fieldset>
       <fieldset className="a-carte a-groupe">
         <legend>Chiffres clés (accueil)</legend>
         <p className="a-aide">Valeur vide pour « Membres » = nombre de membres présentes sur le site, calculé automatiquement. Les chiffres défilent à l'affichage.</p>

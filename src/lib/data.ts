@@ -205,6 +205,13 @@ export const REGLAGES_DEFAUT: Reglages = {
     { valeur: "", libelle: "Membres" }, // vide = nombre de membres présentes sur le site, calculé automatiquement
   ],
   bandeau: "",
+  don_lien: "",
+  don_lien_5: "",
+  adhesion_lien: "",
+  cotisation_lien: "",
+  adhesion_tarif: "Cotisation : 10 € par mois pour les événements.",
+  reglement_url: "",
+  reglement_version: "",
 };
 
 /** Une seule lecture des réglages, partagée par tout le site. */
@@ -216,6 +223,8 @@ export function useReglages() {
       if (error || !data) return null;
       const d = data.donnees as Record<string, unknown>;
       const txt = (k: keyof Reglages) => (typeof d[k] === "string" && (d[k] as string).trim() !== "" ? (d[k] as string) : (REGLAGES_DEFAUT[k] as string));
+      // Lien externe : uniquement https (jamais de javascript: ou autre schéma)
+      const lien = (k: string) => (typeof d[k] === "string" && /^https:\/\//.test(d[k] as string) ? (d[k] as string) : "");
       const reseaux = (["Facebook", "TikTok", "YouTube", "Instagram", "LinkedIn"] as const)
         .map((nom) => ({ nom, url: String(d[nom.toLowerCase()] ?? "") }))
         .filter((r) => /^https:\/\//.test(r.url));
@@ -234,6 +243,13 @@ export function useReglages() {
         mot_presidente: typeof d.mot_presidente === "string" ? d.mot_presidente : "",
         chiffres: chiffres.length ? chiffres : REGLAGES_DEFAUT.chiffres,
         bandeau: typeof d.bandeau === "string" ? d.bandeau : "",
+        don_lien: lien("don_lien"),
+        don_lien_5: lien("don_lien_5"),
+        adhesion_lien: lien("adhesion_lien"),
+        cotisation_lien: lien("cotisation_lien"),
+        adhesion_tarif: txt("adhesion_tarif"),
+        reglement_url: lien("reglement_url"),
+        reglement_version: typeof d.reglement_version === "string" ? d.reglement_version : "",
       };
     })),
   );

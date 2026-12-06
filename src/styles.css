@@ -1258,3 +1258,31 @@ h1 em {
 .logos.statique .logo-slot { height: auto; aspect-ratio: 1; padding: 0; overflow: hidden; background: #fff; }
 .logos.statique .logo-slot img { width: 100%; height: 100%; max-height: none; object-fit: cover; display: block; }
 @media (max-width: 760px) { .logos.statique .piste { grid-template-columns: repeat(3, 1fr); } }
+
+/* Faire un don */
+.don-carte { max-width: 640px; margin: 0 auto; text-align: center; padding: 2.4rem 2rem; border-radius: 24px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(43, 43, 46, 0.1); position: relative; overflow: hidden; }
+.don-carte::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--green), var(--magenta), var(--yellow)); }
+.don-montants { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.4rem 0; }
+.don-choix { display: grid; gap: 0.3rem; padding: 1.3rem 1rem; border-radius: 18px; border: 2px solid var(--line); text-decoration: none; color: var(--text); transition: border-color 0.25s, transform 0.25s, background 0.25s; }
+.don-choix strong { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.2rem; color: var(--magenta); line-height: 1; }
+.don-choix span { font-size: 0.9rem; color: var(--muted, #6b6b70); }
+.don-choix:hover { border-color: var(--magenta); background: rgba(176, 59, 138, 0.05); transform: translateY(-3px); }
+.don-btn { font-size: 1.05rem; padding: 0.95rem 2.2rem; margin-bottom: 0.8rem; }
+
+/* Adhésion et paiement */
+.paiement-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin: 1rem 0; }
+.paiement { padding: 1.6rem; border-radius: 20px; background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(43, 43, 46, 0.06); }
+.paiement h3 { margin: 0 0 0.3rem; }
+.paiement p { margin: 0 0 1rem; }
+.reglement iframe { width: 100%; height: 70vh; min-height: 420px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.reglement-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-top: 1rem; }
+@media (max-width: 640px) {
+  .paiement-grille { grid-template-columns: 1fr; }
+  .reglement iframe { height: 60vh; }
+  .don-carte { padding: 1.8rem 1.2rem; }
+}
+.nav-don { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--magenta) !important; font-weight: 600; }
+.nav-don svg { width: 16px; height: 16px; }
+.cta-don { margin: 1rem 0 0; }
+.cta-don a { color: var(--magenta); font-weight: 600; text-decoration: none; }
+.cta-don a:hover { text-decoration: underline; }

@@ -19,6 +19,7 @@ const Evenements = lazyPage(() => import("./pages/Evenements"));
 const Evenement = lazyPage(() => import("./pages/Evenement"));
 const Galerie = lazyPage(() => import("./pages/Galerie"));
 const Adherer = lazyPage(() => import("./pages/Adherer"));
+const Don = lazyPage(() => import("./pages/Don"));
 const Partenaires = lazyPage(() => import("./pages/Partenaires"));
 const Contact = lazyPage(() => import("./pages/Contact"));
 const MentionsLegales = lazyPage(() => import("./pages/MentionsLegales"));
@@ -83,6 +84,7 @@ export default function App() {
           <Route path="/evenements/:slug" element={page(<Evenement />)} />
           <Route path="/galerie" element={page(<Galerie />)} />
           <Route path="/adherer" element={page(<Adherer />)} />
+          <Route path="/faire-un-don" element={page(<Don />)} />
           <Route path="/partenaires" element={page(<Partenaires />)} />
           <Route path="/contact" element={page(<Contact />)} />
           <Route path="/mentions-legales" element={page(<MentionsLegales />)} />

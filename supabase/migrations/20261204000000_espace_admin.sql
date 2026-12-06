@@ -611,3 +611,11 @@ insert into public.partenaires (nom, logo_url, categorie, ordre) values
   ('LemFi', '/img/partenaires/lemfi.webp', 'partenaire', 4),
   ('Ange Traiteur & Déco', '/img/partenaires/ange-traiteur-deco.webp', 'partenaire', 5),
   ('Afrocast', '/img/partenaires/afrocast.webp', 'media', 6);
+
+-- 17. Adhésion et paiement : acceptation du règlement intérieur, PDF dans la médiathèque
+alter table public.demandes_adhesion add column if not exists reglement_accepte boolean not null default false;
+alter table public.demandes_adhesion add column if not exists reglement_version text check (char_length(reglement_version) <= 60);
+update storage.buckets
+set allowed_mime_types = array['image/webp', 'image/jpeg', 'image/png', 'application/pdf'],
+    file_size_limit = 10485760
+where id = 'medias';

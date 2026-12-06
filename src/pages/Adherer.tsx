@@ -1,6 +1,7 @@
+import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import MailForm from "../components/MailForm";
-import { useFaq } from "../lib/data";
+import { useFaq, useReglages } from "../lib/data";
 
 const AVANTAGES = [
   { t: "Un réseau", d: "Des dirigeantes de toute la diaspora." },
@@ -9,13 +10,19 @@ const AVANTAGES = [
   { t: "Des opportunités", d: "Partenariats et nouveaux marchés." },
 ];
 
-const ETAPES = ["Vous envoyez votre demande", "Le bureau l'étudie et vous contacte", "Vous réglez la cotisation", "Bienvenue dans le réseau !"];
+const ETAPES = ["Vous envoyez votre demande", "Le bureau l'étudie et vous contacte", "Vous réglez en ligne", "Bienvenue dans le réseau !"];
 
+/** Adhésion et paiement : avantages, étapes, paiement en ligne, règlement intérieur, FAQ, demande d'adhésion. */
 export default function Adherer() {
   const FAQ = useFaq();
+  const R = useReglages();
+  const paiements = [
+    { t: "Adhésion", d: "Pour devenir membre du réseau.", lien: R.adhesion_lien, btn: "Régler mon adhésion" },
+    { t: "Cotisation", d: "Pour participer aux événements.", lien: R.cotisation_lien, btn: "Régler ma cotisation" },
+  ];
   return (
     <>
-      <PageHero eyebrow="Rejoindre le HCFCED" title="Votre ambition mérite un réseau à sa hauteur">
+      <PageHero eyebrow="Adhésion et paiement" title="Votre ambition mérite un réseau à sa hauteur">
         Cheffe d'entreprise ou porteuse de projet ? Rejoignez-nous.
       </PageHero>
       <section className="section">
@@ -36,9 +43,39 @@ export default function Adherer() {
             <li key={e}><span>{i + 1}</span>{e}</li>
           ))}
         </ol>
-        <p className="muted reveal">
-          Cotisation : 10 € par mois pour les événements. Votre demande est ensuite étudiée par le bureau.
-        </p>
+      </section>
+      <section className="section" id="paiement">
+        <h2 className="reveal">Régler en ligne</h2>
+        <p className="muted reveal">{R.adhesion_tarif}</p>
+        <div className="paiement-grille">
+          {paiements.map((p) => (
+            <article className="paiement reveal" key={p.t}>
+              <h3>{p.t}</h3>
+              <p>{p.d}</p>
+              {p.lien ? (
+                <a className="btn btn-plein" href={p.lien} target="_blank" rel="noopener noreferrer">{p.btn}</a>
+              ) : (
+                <p className="muted">Paiement en ligne bientôt disponible. Le bureau vous indique les modalités après votre demande.</p>
+              )}
+            </article>
+          ))}
+        </div>
+        <p className="muted reveal">Paiement sécurisé sur une plateforme dédiée aux associations. Un reçu vous est envoyé par e-mail.</p>
+      </section>
+      <section className="section" id="reglement">
+        <h2 className="reveal">Règlement intérieur</h2>
+        {R.reglement_url ? (
+          <div className="reglement reveal">
+            <iframe src={`${R.reglement_url}#view=FitH`} title="Règlement intérieur du HCFCED" loading="lazy" />
+            <div className="reglement-actions">
+              <a className="btn btn-ghost" href={R.reglement_url} target="_blank" rel="noopener noreferrer">Ouvrir en plein écran</a>
+              <a className="btn btn-plein" href={`${R.reglement_url}?download=reglement-interieur-HCFCED.pdf`}>Télécharger (PDF)</a>
+              {R.reglement_version && <span className="muted">{R.reglement_version}</span>}
+            </div>
+          </div>
+        ) : (
+          <p className="muted reveal">Le règlement intérieur sera bientôt consultable ici. Il vous est remis avec votre adhésion.</p>
+        )}
       </section>
       <section className="section">
         <h2 className="reveal">Questions fréquentes</h2>
@@ -51,13 +88,14 @@ export default function Adherer() {
           ))}
         </div>
       </section>
-      <section className="section">
+      <section className="section" id="demande">
         <div className="panel reveal">
           <h2>Votre demande d'adhésion</h2>
           <MailForm
             subject={(v) => `Demande d'adhésion — ${v.prenom ?? ""} ${v.nom ?? ""}`.trim()}
             table="demandes_adhesion"
             submitLabel="Envoyer ma demande"
+            reglement={R.reglement_url ? { url: R.reglement_url, version: R.reglement_version } : undefined}
             fields={[
               { name: "prenom", label: "Prénom", required: true, autoComplete: "given-name" },
               { name: "nom", label: "Nom", required: true, autoComplete: "family-name" },
@@ -70,7 +108,7 @@ export default function Adherer() {
               { name: "site_web", label: "Site professionnel (facultatif)", type: "url" },
               { name: "message", label: "Quelques mots sur vous", type: "textarea" },
             ]}
-            notice={<>Vos informations servent uniquement à traiter votre demande. Voir la <a href="/confidentialite">politique de confidentialité</a>.</>}
+            notice={<>Vos informations servent uniquement à traiter votre demande. Voir la <Link to="/confidentialite">politique de confidentialité</Link>.</>}
           />
         </div>
       </section>

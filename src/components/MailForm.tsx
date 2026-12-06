@@ -9,7 +9,7 @@ export type Field = { name: string; label: string; type?: "text" | "email" | "te
  * Protections : case de consentement obligatoire (RGPD), champ piège invisible contre les robots,
  * délai minimal de saisie. Si la base n'est pas joignable, propose l'envoi par e-mail.
  */
-export default function MailForm({ fields, subject, submitLabel, notice, table }: { fields: Field[]; subject: (v: Record<string, string>) => string; submitLabel: string; notice?: ReactNode; table: "demandes_adhesion" | "messages_contact" }) {
+export default function MailForm({ fields, subject, submitLabel, notice, table, reglement }: { fields: Field[]; subject: (v: Record<string, string>) => string; submitLabel: string; notice?: ReactNode; table: "demandes_adhesion" | "messages_contact"; reglement?: { url: string; version: string } }) {
   const [etat, setEtat] = useState<"idle" | "envoi" | "ok" | "erreur">("idle");
   const [mailto, setMailto] = useState("");
   const debut = useRef(Date.now());
@@ -35,6 +35,10 @@ export default function MailForm({ fields, subject, submitLabel, notice, table }
     try {
       const ligne: Record<string, string | boolean | null> = { consentement: data.consentement === "on" };
       fields.forEach((f) => (ligne[f.name] = data[f.name]?.trim() || null));
+      if (reglement) {
+        ligne.reglement_accepte = data.reglement === "on";
+        ligne.reglement_version = reglement.version || null;
+      }
       const sb = await getSupabase();
       const { error } = await sb.from(table).insert(ligne);
       if (error) throw error;
@@ -82,6 +86,15 @@ export default function MailForm({ fields, subject, submitLabel, notice, table }
         Site internet
         <input name="site_internet" tabIndex={-1} autoComplete="off" />
       </label>
+      {reglement && (
+        <label className="consent full">
+          <input type="checkbox" name="reglement" required />
+          <span>
+            J'ai lu et j'accepte le{" "}
+            <a href={reglement.url} target="_blank" rel="noopener noreferrer">règlement intérieur</a> du HCFCED. *
+          </span>
+        </label>
+      )}
       <label className="consent full">
         <input type="checkbox" name="consentement" required />
         <span>J'accepte que le HCFCED utilise ces informations pour traiter ma demande. *</span>

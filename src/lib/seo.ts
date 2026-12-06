@@ -214,9 +214,15 @@ export const PAGES: PageSeo[] = [
     image: "/img/galerie/affiche-1.webp",
   },
   {
+    path: "/faire-un-don",
+    breadcrumb: "Faire un don",
+    title: "Faire un don au HCFCED | Soutenir l'entrepreneuriat féminin de la diaspora",
+    description: "Soutenez les actions du HCFCED par un don de 5 € ou d'un montant libre : formations, mentorat et événements pour les entrepreneures de la diaspora.",
+  },
+  {
     path: "/adherer",
-    breadcrumb: "Adhérer",
-    title: "Adhérer au réseau des femmes chefs d'entreprise | HCFCED",
+    breadcrumb: "Adhésion et paiement",
+    title: "Adhésion et paiement en ligne | HCFCED",
     description: "Rejoignez le HCFCED : réseau, mentorat, formations et visibilité pour les femmes entrepreneures de la diaspora. Demande d'adhésion en ligne.",
     jsonld: [
       {

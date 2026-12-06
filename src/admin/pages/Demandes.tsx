@@ -96,6 +96,7 @@ export default function Demandes({ role, notifier }: { role: Role; notifier: (m:
                     <div><dt>Secteur</dt><dd>{d.secteur}</dd></div>
                     <div><dt>Attentes</dt><dd>{d.attentes}</dd></div>
                     <div><dt>Site web</dt><dd>{d.site_web || "—"}</dd></div>
+                    <div><dt>Règlement intérieur</dt><dd>{d.reglement_accepte ? `Lu et accepté${d.reglement_version ? ` (${d.reglement_version})` : ""}` : "—"}</dd></div>
                   </dl>
                   {d.message && <p className="a-message">{d.message}</p>}
                   <label className="a-champ">

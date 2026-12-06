@@ -61,6 +61,17 @@ export async function envoyerImage(f: File, dossier: string): Promise<string> {
   return s.storage.from("medias").getPublicUrl(nom).data.publicUrl;
 }
 
+/** Envoi d'un PDF (règlement intérieur…) dans la médiathèque ; renvoie son adresse publique. */
+export async function envoyerPdf(f: File, dossier: string): Promise<string> {
+  if (f.type !== "application/pdf") throw new Error("Format accepté : PDF.");
+  if (f.size > 10 * 1024 * 1024) throw new Error("PDF trop lourd (10 Mo maximum).");
+  const s = await client();
+  const nom = `${dossier}/${new Date().toISOString().slice(0, 10)}-${crypto.randomUUID().slice(0, 8)}.pdf`;
+  const { error } = await s.storage.from("medias").upload(nom, f, { contentType: "application/pdf", upsert: false });
+  if (error) throw error;
+  return s.storage.from("medias").getPublicUrl(nom).data.publicUrl;
+}
+
 /** Export CSV (séparateur « ; » pour Excel en français, BOM pour les accents). */
 export function exporterCsv(nom: string, lignes: Record<string, unknown>[]) {
   if (!lignes.length) return;
