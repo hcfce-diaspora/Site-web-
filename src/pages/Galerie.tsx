@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import PageHero from "../components/PageHero";
 import { useGalerie } from "../lib/data";
 import { SITE } from "../lib/site";
+import { VIDEOS } from "../lib/content";
 
 export default function Galerie() {
   const GALERIE = useGalerie();
@@ -28,6 +29,19 @@ export default function Galerie() {
           ))}
         </div>
         <p className="muted center-text">Les photos des prochains événements seront ajoutées ici.</p>
+      </section>
+      <section className="section">
+        <h2 className="reveal">En vidéo</h2>
+        <div className="videos">
+          {VIDEOS.map((v) => (
+            <figure className="video-carte reveal" key={v.src}>
+              <video controls playsInline preload="none" poster={v.poster} width="464" height="832">
+                <source src={v.src} type="video/mp4" />
+              </video>
+              <figcaption>{v.legende}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
       <section className="section">
         <div className="panel video reveal">

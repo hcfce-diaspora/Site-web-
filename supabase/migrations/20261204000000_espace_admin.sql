@@ -628,3 +628,14 @@ insert into public.galerie (image_url, mini_url, legende, ordre)
 select '/img/galerie/distinction-ddday-ange-boua.webp', '/img/galerie/distinction-ddday-ange-boua-800.webp',
        'Ange Boua, présidente du HCFCED, lauréate de la distinction DDDAY « Femme inspirante et d''exception » (PLAMFE, 7 mars 2026)', 0
 where not exists (select 1 from public.galerie where image_url = '/img/galerie/distinction-ddday-ange-boua.webp');
+
+-- 19. Galerie : photos de soirée
+insert into public.galerie (image_url, mini_url, legende, ordre)
+select '/img/galerie/soiree-membre-1.webp', '/img/galerie/soiree-membre-1-800.webp', 'Moment de convivialité lors d''une rencontre du HCFCED', 1
+where not exists (select 1 from public.galerie where image_url = '/img/galerie/soiree-membre-1.webp');
+insert into public.galerie (image_url, mini_url, legende, ordre)
+select '/img/galerie/soiree-presidente.webp', '/img/galerie/soiree-presidente-800.webp', 'La présidente du HCFCED avec une invitée, devant le mur des partenaires', 2
+where not exists (select 1 from public.galerie where image_url = '/img/galerie/soiree-presidente.webp');
+insert into public.galerie (image_url, mini_url, legende, ordre)
+select '/img/galerie/soiree-membre-2.webp', '/img/galerie/soiree-membre-2-800.webp', 'Une entrepreneure du réseau devant le mur des partenaires', 3
+where not exists (select 1 from public.galerie where image_url = '/img/galerie/soiree-membre-2.webp');

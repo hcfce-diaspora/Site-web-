@@ -73,8 +73,16 @@ export const EVENEMENTS: Evenement[] = [
 
 export const GALERIE = [
   { src: "/img/galerie/distinction-ddday-ange-boua.webp", mini: "/img/galerie/distinction-ddday-ange-boua-800.webp", legende: "Ange Boua, présidente du HCFCED, lauréate de la distinction DDDAY « Femme inspirante et d'exception » (PLAMFE, 7 mars 2026)" },
+  { src: "/img/galerie/soiree-membre-1.webp", mini: "/img/galerie/soiree-membre-1-800.webp", legende: "Moment de convivialité lors d'une rencontre du HCFCED" },
+  { src: "/img/galerie/soiree-presidente.webp", mini: "/img/galerie/soiree-presidente-800.webp", legende: "La présidente du HCFCED avec une invitée, devant le mur des partenaires" },
+  { src: "/img/galerie/soiree-membre-2.webp", mini: "/img/galerie/soiree-membre-2-800.webp", legende: "Une entrepreneure du réseau devant le mur des partenaires" },
   { src: "/img/galerie/affiche-1.webp", mini: "/img/galerie/affiche-1-800.webp", legende: "HCFCE Diaspora — Femmes leaders : ensemble, pour une égalité de chance et une diaspora plus forte" },
   { src: "/img/galerie/affiche-2.webp", mini: "/img/galerie/affiche-2-800.webp", legende: "Leadership, engagement, impact : les membres du réseau" },
+];
+
+/** Vidéos hébergées sur le site (page Galerie). */
+export const VIDEOS = [
+  { src: "/videos/soiree-hcfced.mp4", poster: "/videos/soiree-hcfced.webp", legende: "Retour en images sur une soirée du HCFCED" },
 ];
 
 /** Questions fréquentes (page Adhérer) : répondent aux recherches courantes sur Google. */
