@@ -8,6 +8,7 @@ import EventCarte from "../components/EventCarte";
 import Partners from "../components/Partners";
 import { FicheCarte } from "../components/Annuaire";
 import ActCarte from "../components/ActCarte";
+import Diaporama from "../components/Diaporama";
 
 const ICONES = {
   // Réseau : des points reliés entre eux
@@ -81,18 +82,7 @@ function HeroImmersif() {
     <section ref={ref} className="hero-imm" aria-labelledby="titre-accueil">
       <div className="hi-sticky">
         <div className="hi-cadre">
-          <picture>
-            <source media="(max-width: 700px)" srcSet="/img/accueil-groupe-mobile.webp" />
-            <img
-              src="/img/accueil-groupe.webp"
-              srcSet="/img/accueil-groupe-1200.webp 1200w, /img/accueil-groupe.webp 2400w"
-              sizes="100vw"
-              alt="Les membres du HCFCED réunies, écharpe bleue aux couleurs du réseau"
-              width="2400"
-              height="734"
-              fetchPriority="high"
-            />
-          </picture>
+          <Diaporama />
         </div>
         <div className="hi-texte">
           <p className="eyebrow">{R.accueil_surtitre}</p>

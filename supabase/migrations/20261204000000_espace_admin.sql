@@ -699,3 +699,9 @@ select 'programme-annuel-2027', 'Découvrez le programme 2027', '2026-12-09',
 where not exists (select 1 from public.actualites where slug = 'programme-annuel-2027');
 update public.parametres_site set donnees = jsonb_set(donnees, '{telephone}', '"07 64 41 40 33"')
 where id = 1 and coalesce(donnees->>'telephone', '') = '';
+
+-- 21. Journée Octobre rose 2026
+insert into public.evenements (slug, titre, debut, fin, description, horaires, image_url)
+select 'journee-octobre-rose-2026', 'Journée Octobre rose', '2026-10-24', '2026-10-24',
+  'Ensemble contre le cancer du sein : prévenir, sensibiliser, soutenir.', '13 h – 18 h', '/videos/octobre-rose-2026.webp'
+where not exists (select 1 from public.evenements where slug = 'journee-octobre-rose-2026');

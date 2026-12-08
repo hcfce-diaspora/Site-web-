@@ -84,6 +84,7 @@ export type Evenement = {
 export const EVENEMENTS: Evenement[] = [
   { slug: "rencontre-inaugurale-2026", image: "/img/accueil-groupe-1200.webp", titre: "Rencontre inaugurale de la nouvelle année", debut: "2026-01-24", fin: "2026-01-24", lieu: "", texte: "Orientations stratégiques de l'année, liens entre les membres et vision du Haut Conseil.", photos: [] },
   { slug: "lancement-officiel-2026", image: "/img/galerie/affiche-1.webp", titre: "Lancement officiel du HCFCED", debut: "2026-03-27", fin: "2026-03-27", lieu: "", texte: "Reconnaissance officielle de l'association, présentation des instances dirigeantes, de la mission et des valeurs.", photos: [] },
+  { slug: "journee-octobre-rose-2026", image: "/videos/octobre-rose-2026.webp", titre: "Journée Octobre rose", debut: "2026-10-24", fin: "2026-10-24", lieu: "", horaires: "13 h – 18 h", texte: "Ensemble contre le cancer du sein : prévenir, sensibiliser, soutenir.", photos: [] },
   { slug: "journee-portes-ouvertes-2026", image: "/img/evenements/journee-portes-ouvertes-2026.webp", titre: "Journée portes ouvertes", debut: "2026-10-17", fin: "2026-10-17", lieu: "", horaires: "14 h – 20 h", texte: "Rencontre, présentation des départements et échanges avec les membres.", photos: [] },
   { slug: "marche-de-noel-2026", image: "/img/evenements/marche-de-noel-2026.webp", titre: "Marché de Noël — 3 jours d'exception", debut: "2026-12-04", fin: "2026-12-06", lieu: "Paris Bastille", texte: "Mode, beauté, artisanat, gastronomie, décoration et idées cadeaux.", photos: [] },
   { slug: "diner-gala-2026", image: "/img/departements/dept-04.webp", titre: "Dîner gala de fin d'année", debut: "2026-12-12", fin: "2026-12-12", lieu: "", texte: "Célébrer les réalisations de l'année et récompenser l'engagement des membres, dans l'élégance et la convivialité.", photos: [] },
@@ -113,6 +114,10 @@ export const GALERIE = [
 /** Vidéos hébergées sur le site (page Galerie). */
 export const VIDEOS = [
   { src: "/videos/soiree-hcfced.mp4", poster: "/videos/soiree-hcfced.webp", legende: "Retour en images sur une soirée du HCFCED" },
+  { src: "/videos/marche-de-noel-2027.mp4", poster: "/videos/marche-de-noel-2027.webp", legende: "Marché de Noël du Haut Conseil, 3, 4 et 5 décembre 2027" },
+  { src: "/videos/octobre-rose-2026.mp4", poster: "/videos/octobre-rose-2026.webp", legende: "Journée Octobre rose, ensemble contre le cancer du sein" },
+  { src: "/videos/ensemble-contre-les-cancers.mp4", poster: "/videos/ensemble-contre-les-cancers.webp", legende: "Octobre rose : ensemble contre les cancers féminins" },
+  { src: "/videos/distinction-ddday.mp4", poster: "/videos/distinction-ddday.webp", legende: "Soirée de distinction DDDAY : Ange Boua lauréate" },
 ];
 
 /** Questions fréquentes (page Adhérer) : répondent aux recherches courantes sur Google. */

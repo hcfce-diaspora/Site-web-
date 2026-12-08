@@ -1223,9 +1223,9 @@ h1 em {
 .act-grille > *, .ev-grille > *, .actus > *, .annuaire-grille > *, .dept-liste > * {
   flex: 0 1 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); min-width: 0;
 }
-@media (max-width: 999px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 3; } }
-@media (max-width: 759px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 2; --gap: 1rem; } }
-@media (max-width: 519px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 1; } }
+@media (max-width: 1199px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 3; } }
+@media (max-width: 899px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 2; --gap: 1rem; } }
+@media (max-width: 599px) { .act-grille, .ev-grille, .actus, .annuaire-grille, .dept-liste { --cols: 1; } }
 
 /* Cartes plus compactes quand elles sont 4 par ligne */
 .dept-liste .card { padding: 1.6rem; }
@@ -1233,14 +1233,6 @@ h1 em {
 .dept-liste h3 { font-size: 1.2rem; }
 .act-grille .act-corps h3 { font-size: 1.15rem; }
 .act-grille .act-carte, .ev-grille .ev-carte { height: 100%; }
-/* Accueil, téléphone : activités en 2 colonnes compactes pour ne pas allonger la page */
-@media (max-width: 519px) {
-  .act-accueil { --cols: 2; --gap: 0.7rem; }
-  .act-accueil .act-corps { padding: 0.8rem; }
-  .act-accueil .act-corps h3 { font-size: 0.95rem; }
-  .act-accueil .act-corps p { font-size: 0.8rem; }
-  .act-accueil .act-num { font-size: 1.4rem; }
-}
 /* Cartes du bureau et de l'annuaire à 4 par ligne sur petit ordinateur : textes légèrement réduits */
 @media (min-width: 1000px) and (max-width: 1279px) {
   .annuaire-grille .fc-corps h3 { font-size: 1rem; }
@@ -1359,3 +1351,44 @@ h1 em {
 /* Agenda : bandeau programme */
 .prog-bandeau { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.5rem !important; padding-bottom: 0 !important; }
 .prog-bandeau p { margin: 0; }
+
+/* Accueil : diaporama photos + vidéos dans le cadre */
+.diapo { position: absolute; inset: 0; background: #eef4fb; }
+.diapo-vue { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s 1.2s; }
+.diapo-vue.active { opacity: 1; visibility: visible; transition: opacity 1.2s ease, visibility 0s; z-index: 1; }
+.diapo-photo picture, .diapo-photo img { display: block; width: 100%; height: 100%; }
+.diapo-photo img { object-fit: cover; transform: scale(1.06); transition: transform 7s ease-out; }
+.diapo-photo.active img { transform: scale(1); }
+/* Vues « mosaïque » et « vidéos » : formats verticaux côte à côte sur fond aux couleurs du logo */
+.diapo-mosaique, .diapo-videos {
+  display: flex; justify-content: center; align-items: center; gap: clamp(6px, 1vw, 16px); padding: clamp(8px, 1.4vw, 20px);
+  background: radial-gradient(60% 90% at 15% 20%, rgba(76, 168, 62, 0.18), transparent 70%), radial-gradient(60% 90% at 85% 80%, rgba(176, 59, 138, 0.2), transparent 70%), linear-gradient(120deg, #eef4fb, #f8eef5);
+}
+.diapo-mosaique img, .diapo-videos video {
+  height: 100%; width: auto; max-width: 24%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: clamp(8px, 1vw, 16px); background: #fff;
+  box-shadow: 0 12px 30px rgba(43, 43, 46, 0.18); transform: translateY(14px); opacity: 0; transition: transform 0.9s cubic-bezier(.2,.7,.2,1), opacity 0.9s;
+}
+.diapo-mosaique img { aspect-ratio: 3 / 4; }
+.diapo-mosaique video { aspect-ratio: 464 / 832; }
+.diapo-vue.active img, .diapo-vue.active video { transform: none; opacity: 1; }
+.diapo-vue.active > :nth-child(2) { transition-delay: 0.12s; }
+.diapo-vue.active > :nth-child(3) { transition-delay: 0.24s; }
+.diapo-vue.active > :nth-child(4) { transition-delay: 0.36s; }
+.diapo-commandes { position: absolute; z-index: 3; right: 14px; bottom: 12px; display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); box-shadow: 0 4px 14px rgba(43, 43, 46, 0.15); }
+.diapo-commandes button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: rgba(43, 43, 46, 0.3); cursor: pointer; transition: width 0.3s, background 0.3s; }
+.diapo-commandes button.actif { width: 24px; background: var(--magenta); }
+.diapo-commandes .diapo-pause { width: auto; height: auto; background: none; font-size: 0.65rem; color: var(--text); margin-left: 3px; line-height: 1; }
+@media (max-width: 1000px) { .diapo-mosaique > :nth-child(n + 4), .diapo-videos > :nth-child(n + 4) { display: none; } .diapo-mosaique img, .diapo-videos video { max-width: 32%; } }
+@media (max-width: 700px) { .diapo-mosaique > :nth-child(n + 3), .diapo-videos > :nth-child(n + 3) { display: none; } .diapo-mosaique img, .diapo-videos video { max-width: 48%; } }
+@media (prefers-reduced-motion: reduce) { .diapo-vue, .diapo-photo img, .diapo-mosaique img, .diapo-videos video { transition: none; transform: none; } }
+
+/* Règle commune de toutes les grilles : 1 colonne sur téléphone, 2 sur grand téléphone / tablette, 3 sur portable, 4 sur grand écran */
+@media (min-width: 600px) and (max-width: 899px) {
+  .grid3, .grid4, .docs, .members { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .valeurs > * { flex-basis: calc((100% - 1.2rem) / 2); }
+}
+@media (max-width: 599px) {
+  .grid3, .grid4, .docs, .members, .paiement-grille { grid-template-columns: 1fr; }
+  .valeurs > * { flex-basis: 100%; }
+}
+.diapo-mosaique > * { flex: 0 1 auto; min-width: 0; }
