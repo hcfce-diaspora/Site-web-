@@ -639,3 +639,63 @@ where not exists (select 1 from public.galerie where image_url = '/img/galerie/s
 insert into public.galerie (image_url, mini_url, legende, ordre)
 select '/img/galerie/soiree-membre-2.webp', '/img/galerie/soiree-membre-2-800.webp', 'Une entrepreneure du réseau devant le mur des partenaires', 3
 where not exists (select 1 from public.galerie where image_url = '/img/galerie/soiree-membre-2.webp');
+
+-- 20. Programme 2026-2027 (calendrier officiel), actualité, téléphone du secrétariat
+update public.evenements set titre = 'Présentation des vœux et des activités', debut = '2027-01-02', fin = '2027-01-02',
+  lieu = 'Salle Jacqueline Zatloukal', horaires = '12 h – 17 h',
+  description = 'Les orientations et projets 2027 présentés aux membres, pour se mobiliser autour du programme annuel.'
+where slug = 'presentation-des-voeux-2027';
+insert into public.evenements (slug, titre, debut, fin, lieu, description, horaires, adresse, tarif, image_url)
+select 'rencontre-inaugurale-2026', 'Rencontre inaugurale de la nouvelle année', '2026-01-24', '2026-01-24', null, 'Orientations stratégiques de l''année, liens entre les membres et vision du Haut Conseil.', null, null, null, '/img/accueil-groupe-1200.webp'
+where not exists (select 1 from public.evenements where slug = 'rencontre-inaugurale-2026');
+insert into public.evenements (slug, titre, debut, fin, lieu, description, horaires, adresse, tarif, image_url)
+select 'lancement-officiel-2026', 'Lancement officiel du HCFCED', '2026-03-27', '2026-03-27', null, 'Reconnaissance officielle de l''association, présentation des instances dirigeantes, de la mission et des valeurs.', null, null, null, '/img/galerie/affiche-1.webp'
+where not exists (select 1 from public.evenements where slug = 'lancement-officiel-2026');
+insert into public.evenements (slug, titre, debut, fin, lieu, description, horaires, adresse, tarif, image_url)
+select 'diner-gala-2026', 'Dîner gala de fin d''année', '2026-12-12', '2026-12-12', null, 'Célébrer les réalisations de l''année et récompenser l''engagement des membres, dans l''élégance et la convivialité.', null, null, null, '/img/departements/dept-04.webp'
+where not exists (select 1 from public.evenements where slug = 'diner-gala-2026');
+insert into public.evenements (slug, titre, debut, fin, lieu, description, horaires, adresse, tarif, image_url)
+select 'galette-2027', 'La galette du Haut Conseil', '2027-01-30', '2027-01-30', 'Salle Jacqueline Zatloukal', 'Un moment convivial entre membres autour de la galette.', 'Horaires à définir', null, 'Participation : 10 €', '/img/activites/reseau-2.webp'
+where not exists (select 1 from public.evenements where slug = 'galette-2027');
+insert into public.evenements (slug, titre, debut, fin, lieu, description, horaires, adresse, tarif, image_url)
+select 'gala-remise-de-prix-2027', 'Cérémonie de remise de prix & Gala des Femmes Entrepreneures', '2027-03-20', '2027-03-20', 'Paris 15e', 'Mettre à l''honneur les femmes entrepreneures, valoriser leurs parcours et réunir acteurs économiques et associatifs.', '19 h – 1 h', '18–20 rue du Colonel Pierre Avia, 75015 Paris', null, '/img/departements/dept-04.webp'
+where not exists (select 1 from public.evenements where slug = 'gala-remise-de-prix-2027');
+insert into public.evenements (slug, titre, debut, fin, lieu, description, horaires, adresse, tarif, image_url)
+select 'formation-montage-floral-2027', 'Formation : montage floral pour événements et maison', '2027-04-24', '2027-04-24', 'Salle Jacqueline Zatloukal', 'Des compétences pratiques et de nouvelles perspectives d''activité dans l''art floral.', '12 h – 18 h', null, null, '/img/activites/formation-2.webp'
+where not exists (select 1 from public.evenements where slug = 'formation-montage-floral-2027');
+insert into public.evenements (slug, titre, debut, fin, lieu, description, horaires, adresse, tarif, image_url)
+select 'atelier-bien-etre-2027', 'Rencontre bien-être : gestion du stress', '2027-05-22', '2027-05-22', 'Salle Jacqueline Zatloukal', 'Prendre soin de soi et gérer le stress dans la vie d''entrepreneure.', '12 h – 18 h', null, null, '/img/activites/mentorat-2.webp'
+where not exists (select 1 from public.evenements where slug = 'atelier-bien-etre-2027');
+insert into public.evenements (slug, titre, debut, fin, lieu, description, horaires, adresse, tarif, image_url)
+select 'formation-developper-son-activite-2027', 'Formation : développer son activité', '2027-06-12', '2027-06-12', 'Salle Jacqueline Zatloukal et en visio', 'Renforcer ses compétences pour développer son activité. Créneaux de formation sur réservation.', '12 h – 18 h', null, null, '/img/activites/projets-2.webp'
+where not exists (select 1 from public.evenements where slug = 'formation-developper-son-activite-2027');
+insert into public.evenements (slug, titre, debut, fin, lieu, description, horaires, adresse, tarif, image_url)
+select 'brunch-femmes-entrepreneures-2027', 'Le brunch des femmes entrepreneures', '2027-06-26', '2027-06-26', 'Lieu à venir', 'Rencontres, partage et connexions. Ouvert à toutes les femmes entrepreneures.', 'Horaires à venir', null, null, '/img/galerie/soiree-presidente.webp'
+where not exists (select 1 from public.evenements where slug = 'brunch-femmes-entrepreneures-2027');
+insert into public.evenements (slug, titre, debut, fin, lieu, description, horaires, adresse, tarif, image_url)
+select 'sortie-femmes-entrepreneures-2027', 'La sortie des femmes entrepreneures', '2027-07-16', '2027-07-18', 'Lieu à préciser', 'Trois jours d''escapade entre femmes entrepreneures.', 'Horaires à préciser', null, null, '/img/activites/international-2.webp'
+where not exists (select 1 from public.evenements where slug = 'sortie-femmes-entrepreneures-2027');
+insert into public.evenements (slug, titre, debut, fin, lieu, description, horaires, adresse, tarif, image_url)
+select 'formation-import-groupage-2027', 'Formation import et lancement du groupage', '2027-09-25', '2027-09-25', 'Lieu à définir', 'S''initier à l''import et lancer le groupage, avec dédicace de livres et créneaux de formation.', '14 h – 18 h', null, null, '/img/departements/dept-06.webp'
+where not exists (select 1 from public.evenements where slug = 'formation-import-groupage-2027');
+insert into public.evenements (slug, titre, debut, fin, lieu, description, horaires, adresse, tarif, image_url)
+select 'formation-vendre-communiquer-2027', 'Formation : vendre et communiquer pour mieux gagner', '2027-11-20', '2027-11-20', 'En ligne', 'Renforcer ses compétences en vente et en communication. Créneaux de formation sur réservation.', '10 h – 17 h', null, null, '/img/activites/visibilite-2.webp'
+where not exists (select 1 from public.evenements where slug = 'formation-vendre-communiquer-2027');
+insert into public.evenements (slug, titre, debut, fin, lieu, description, horaires, adresse, tarif, image_url)
+select 'marche-de-noel-2027', 'Marché de Noël du Haut Conseil', '2027-12-03', '2027-12-05', 'Espace Guiffi, Paris 11e', 'Les exposantes du réseau : mode, beauté, artisanat, gastronomie, décoration et idées cadeaux.', 'Horaires à définir', 'Espace Guiffi, 18 rue Sedaine, 75011 Paris', null, '/img/evenements/marche-de-noel-2026.webp'
+where not exists (select 1 from public.evenements where slug = 'marche-de-noel-2027');
+insert into public.evenements (slug, titre, debut, fin, lieu, description, horaires, adresse, tarif, image_url)
+select 'bilan-annee-2027', 'Remise des commandes du groupage et bilan de l''année', '2027-12-11', '2027-12-11', 'Lieu à définir', 'Remise des commandes aux membres et bilan de l''année 2027.', 'Horaires à définir', null, null, '/img/departements/dept-01.webp'
+where not exists (select 1 from public.evenements where slug = 'bilan-annee-2027');
+update public.actualites set titre = 'Présentation des vœux le 2 janvier',
+  resume = 'Les orientations et projets 2027 présentés aux membres, salle Jacqueline Zatloukal.',
+  contenu = 'Le bureau présentera ses vœux, les orientations et les projets 2027 aux membres le samedi 2 janvier 2027, de 12 h à 17 h, salle Jacqueline Zatloukal. Une rencontre pour se mobiliser ensemble autour du programme annuel.'
+where slug = 'presentation-des-voeux-2027';
+insert into public.actualites (slug, titre, date_pub, resume, contenu, image_url, publie)
+select 'programme-annuel-2027', 'Découvrez le programme 2027', '2026-12-09',
+  'Formations, rencontres, gala et marché de Noël : toute l''année du Haut Conseil.',
+  'Le programme 2027 du HCFCED est en ligne. Au rendez-vous : la présentation des vœux le 2 janvier, la galette le 30 janvier, la cérémonie de remise de prix et le gala des femmes entrepreneures le 20 mars, des formations (art floral, développement d''activité, import, vente et communication), un atelier bien-être, le brunch des femmes entrepreneures, une sortie de trois jours en juillet, le Village rose en octobre et le marché de Noël du 3 au 5 décembre. Retrouvez chaque date dans l''agenda et téléchargez le programme complet en PDF.',
+  '/img/departements/dept-04.webp', true
+where not exists (select 1 from public.actualites where slug = 'programme-annuel-2027');
+update public.parametres_site set donnees = jsonb_set(donnees, '{telephone}', '"07 64 41 40 33"')
+where id = 1 and coalesce(donnees->>'telephone', '') = '';

@@ -1342,3 +1342,20 @@ h1 em {
 @media (prefers-reduced-motion: reduce) {
   .btn-don, .btn-don::before, .btn-don::after, .btn-don svg { animation: none; }
 }
+
+/* À propos : valeurs (5) et documents */
+.valeurs { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+.valeurs > * { flex: 0 1 calc((100% - 4 * 1.2rem) / 5); min-width: 0; }
+@media (max-width: 999px) { .valeurs > * { flex-basis: calc((100% - 2 * 1.2rem) / 3); } }
+@media (max-width: 599px) { .valeurs > * { flex-basis: 100%; } }
+.docs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.doc { display: flex; gap: 1rem; align-items: flex-start; padding: 1.3rem; border-radius: 18px; background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--text); transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; }
+.doc:hover { transform: translateY(-4px); border-color: var(--magenta); box-shadow: 0 18px 40px rgba(43, 43, 46, 0.1); }
+.doc-icone { flex: none; width: 52px; height: 62px; border-radius: 8px; display: grid; place-items: center; font-weight: 700; font-size: 0.8rem; color: #fff; background: linear-gradient(160deg, var(--magenta), #8e2a6e); box-shadow: 0 6px 14px rgba(176, 59, 138, 0.3); }
+.doc-texte { display: grid; gap: 0.25rem; }
+.doc-texte span { font-size: 0.9rem; color: var(--muted, #6b6b70); }
+.doc-texte em { font-style: normal; font-weight: 600; font-size: 0.85rem; color: var(--magenta); }
+@media (max-width: 899px) { .docs { grid-template-columns: 1fr; } }
+/* Agenda : bandeau programme */
+.prog-bandeau { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.5rem !important; padding-bottom: 0 !important; }
+.prog-bandeau p { margin: 0; }

@@ -24,6 +24,22 @@ export const AXES = [
   { titre: "Diaspora en action", texte: "Bâtir des ponts économiques entre les entrepreneures de la diaspora.", couleur: "var(--yellow)" },
 ];
 
+/** Valeurs du Haut Conseil (dossier de présentation). */
+export const VALEURS = [
+  { titre: "Solidarité", texte: "L'entraide et le soutien mutuel.", couleur: "var(--green)" },
+  { titre: "Excellence", texte: "La compétence, la rigueur et la performance.", couleur: "var(--magenta)" },
+  { titre: "Leadership féminin", texte: "La confiance et la légitimité des femmes.", couleur: "var(--blue-light)" },
+  { titre: "Transmission", texte: "Partager les savoirs et les expériences.", couleur: "var(--yellow)" },
+  { titre: "Impact", texte: "Chaque action au service d'une transformation durable.", couleur: "var(--green)" },
+];
+
+/** Documents à télécharger. */
+export const DOCUMENTS = [
+  { titre: "Dossier de présentation", texte: "L'association, sa mission, ses valeurs et sa gouvernance.", url: "/docs/dossier-presentation-hcfced.pdf", poids: "2 Mo" },
+  { titre: "Programme annuel 2027", texte: "Toutes les dates de l'année 2027.", url: "/docs/programme-2027-hcfced.pdf", poids: "1,4 Mo" },
+  { titre: "Programme annuel 2026", texte: "Les rendez-vous de l'année 2026.", url: "/docs/programme-2026-hcfced.pdf", poids: "2,3 Mo" },
+];
+
 /** Rôle d'une personne dans un département (reliée par son identifiant, comme le bureau et l'annuaire). */
 export type MembreDept = { slug: string; role: "responsable" | "adjointe" | "membre"; mission?: string };
 export type Departement = {
@@ -66,9 +82,23 @@ export type Evenement = {
   photos: string[]; // photos de l'événement (après coup)
 };
 export const EVENEMENTS: Evenement[] = [
+  { slug: "rencontre-inaugurale-2026", image: "/img/accueil-groupe-1200.webp", titre: "Rencontre inaugurale de la nouvelle année", debut: "2026-01-24", fin: "2026-01-24", lieu: "", texte: "Orientations stratégiques de l'année, liens entre les membres et vision du Haut Conseil.", photos: [] },
+  { slug: "lancement-officiel-2026", image: "/img/galerie/affiche-1.webp", titre: "Lancement officiel du HCFCED", debut: "2026-03-27", fin: "2026-03-27", lieu: "", texte: "Reconnaissance officielle de l'association, présentation des instances dirigeantes, de la mission et des valeurs.", photos: [] },
   { slug: "journee-portes-ouvertes-2026", image: "/img/evenements/journee-portes-ouvertes-2026.webp", titre: "Journée portes ouvertes", debut: "2026-10-17", fin: "2026-10-17", lieu: "", horaires: "14 h – 20 h", texte: "Rencontre, présentation des départements et échanges avec les membres.", photos: [] },
   { slug: "marche-de-noel-2026", image: "/img/evenements/marche-de-noel-2026.webp", titre: "Marché de Noël — 3 jours d'exception", debut: "2026-12-04", fin: "2026-12-06", lieu: "Paris Bastille", texte: "Mode, beauté, artisanat, gastronomie, décoration et idées cadeaux.", photos: [] },
-  { slug: "presentation-des-voeux-2027", image: "/img/evenements/presentation-des-voeux-2027.webp", titre: "Présentation des vœux", debut: "2027-01-09", fin: "2027-01-09", lieu: "", texte: "Une rencontre conviviale pour lancer ensemble une nouvelle année d'actions.", photos: [] },
+  { slug: "diner-gala-2026", image: "/img/departements/dept-04.webp", titre: "Dîner gala de fin d'année", debut: "2026-12-12", fin: "2026-12-12", lieu: "", texte: "Célébrer les réalisations de l'année et récompenser l'engagement des membres, dans l'élégance et la convivialité.", photos: [] },
+  { slug: "presentation-des-voeux-2027", image: "/img/evenements/presentation-des-voeux-2027.webp", titre: "Présentation des vœux et des activités", debut: "2027-01-02", fin: "2027-01-02", lieu: "Salle Jacqueline Zatloukal", horaires: "12 h – 17 h", texte: "Les orientations et projets 2027 présentés aux membres, pour se mobiliser autour du programme annuel.", photos: [] },
+  { slug: "galette-2027", image: "/img/activites/reseau-2.webp", titre: "La galette du Haut Conseil", debut: "2027-01-30", fin: "2027-01-30", lieu: "Salle Jacqueline Zatloukal", horaires: "Horaires à définir", tarif: "Participation : 10 €", texte: "Un moment convivial entre membres autour de la galette.", photos: [] },
+  { slug: "gala-remise-de-prix-2027", image: "/img/departements/dept-04.webp", titre: "Cérémonie de remise de prix & Gala des Femmes Entrepreneures", debut: "2027-03-20", fin: "2027-03-20", lieu: "Paris 15e", horaires: "19 h – 1 h", adresse: "18–20 rue du Colonel Pierre Avia, 75015 Paris", texte: "Mettre à l'honneur les femmes entrepreneures, valoriser leurs parcours et réunir acteurs économiques et associatifs.", photos: [] },
+  { slug: "formation-montage-floral-2027", image: "/img/activites/formation-2.webp", titre: "Formation : montage floral pour événements et maison", debut: "2027-04-24", fin: "2027-04-24", lieu: "Salle Jacqueline Zatloukal", horaires: "12 h – 18 h", texte: "Des compétences pratiques et de nouvelles perspectives d'activité dans l'art floral.", photos: [] },
+  { slug: "atelier-bien-etre-2027", image: "/img/activites/mentorat-2.webp", titre: "Rencontre bien-être : gestion du stress", debut: "2027-05-22", fin: "2027-05-22", lieu: "Salle Jacqueline Zatloukal", horaires: "12 h – 18 h", texte: "Prendre soin de soi et gérer le stress dans la vie d'entrepreneure.", photos: [] },
+  { slug: "formation-developper-son-activite-2027", image: "/img/activites/projets-2.webp", titre: "Formation : développer son activité", debut: "2027-06-12", fin: "2027-06-12", lieu: "Salle Jacqueline Zatloukal et en visio", horaires: "12 h – 18 h", texte: "Renforcer ses compétences pour développer son activité. Créneaux de formation sur réservation.", photos: [] },
+  { slug: "brunch-femmes-entrepreneures-2027", image: "/img/galerie/soiree-presidente.webp", titre: "Le brunch des femmes entrepreneures", debut: "2027-06-26", fin: "2027-06-26", lieu: "Lieu à venir", horaires: "Horaires à venir", texte: "Rencontres, partage et connexions. Ouvert à toutes les femmes entrepreneures.", photos: [] },
+  { slug: "sortie-femmes-entrepreneures-2027", image: "/img/activites/international-2.webp", titre: "La sortie des femmes entrepreneures", debut: "2027-07-16", fin: "2027-07-18", lieu: "Lieu à préciser", horaires: "Horaires à préciser", texte: "Trois jours d'escapade entre femmes entrepreneures.", photos: [] },
+  { slug: "formation-import-groupage-2027", image: "/img/departements/dept-06.webp", titre: "Formation import et lancement du groupage", debut: "2027-09-25", fin: "2027-09-25", lieu: "Lieu à définir", horaires: "14 h – 18 h", texte: "S'initier à l'import et lancer le groupage, avec dédicace de livres et créneaux de formation.", photos: [] },
+  { slug: "formation-vendre-communiquer-2027", image: "/img/activites/visibilite-2.webp", titre: "Formation : vendre et communiquer pour mieux gagner", debut: "2027-11-20", fin: "2027-11-20", lieu: "En ligne", horaires: "10 h – 17 h", texte: "Renforcer ses compétences en vente et en communication. Créneaux de formation sur réservation.", photos: [] },
+  { slug: "marche-de-noel-2027", image: "/img/evenements/marche-de-noel-2026.webp", titre: "Marché de Noël du Haut Conseil", debut: "2027-12-03", fin: "2027-12-05", lieu: "Espace Guiffi, Paris 11e", horaires: "Horaires à définir", adresse: "Espace Guiffi, 18 rue Sedaine, 75011 Paris", texte: "Les exposantes du réseau : mode, beauté, artisanat, gastronomie, décoration et idées cadeaux.", photos: [] },
+  { slug: "bilan-annee-2027", image: "/img/departements/dept-01.webp", titre: "Remise des commandes du groupage et bilan de l'année", debut: "2027-12-11", fin: "2027-12-11", lieu: "Lieu à définir", horaires: "Horaires à définir", texte: "Remise des commandes aux membres et bilan de l'année 2027.", photos: [] },
 ];
 
 export const GALERIE = [
@@ -162,7 +192,9 @@ export const ACTIVITES = [
 export const HISTOIRE = [
   { date: "19 septembre 2025", titre: "Naissance de l'association", texte: "Déclaration du HCFCED, association loi 1901." },
   { date: "23 septembre 2025", titre: "Publication officielle", texte: "Parution au Journal officiel." },
-  { date: "2026", titre: "Le bureau exécutif", texte: "Neuf dirigeantes et six départements au service des membres." },
+  { date: "24 janvier 2026", titre: "Rencontre inaugurale", texte: "Les orientations de l'année partagées avec les membres." },
+  { date: "27 mars 2026", titre: "Lancement officiel", texte: "Présentation des instances dirigeantes, de la mission et des valeurs." },
+  { date: "2027", titre: "Un programme annuel", texte: "Formations, rencontres, gala et marché de Noël tout au long de l'année." },
 ];
 
 /**
@@ -171,6 +203,14 @@ export const HISTOIRE = [
  */
 export type Actualite = { slug: string; titre: string; date: string; resume: string; contenu: string; image?: string };
 export const ACTUALITES: Actualite[] = [
+  {
+    slug: "programme-annuel-2027",
+    image: "/img/departements/dept-04.webp",
+    titre: "Découvrez le programme 2027",
+    date: "2026-12-09",
+    resume: "Formations, rencontres, gala et marché de Noël : toute l'année du Haut Conseil.",
+    contenu: "Le programme 2027 du HCFCED est en ligne. Au rendez-vous : la présentation des vœux le 2 janvier, la galette le 30 janvier, la cérémonie de remise de prix et le gala des femmes entrepreneures le 20 mars, des formations (art floral, développement d'activité, import, vente et communication), un atelier bien-être, le brunch des femmes entrepreneures, une sortie de trois jours en juillet, le Village rose en octobre et le marché de Noël du 3 au 5 décembre. Retrouvez chaque date dans l'agenda et téléchargez le programme complet en PDF.",
+  },
   {
     slug: "marche-de-noel-paris-bastille",
     image: "/img/actualites/marche-de-noel.webp",
@@ -183,10 +223,10 @@ export const ACTUALITES: Actualite[] = [
   {
     slug: "presentation-des-voeux-2027",
     image: "/img/actualites/voeux.webp",
-    titre: "Présentation des vœux le 9 janvier",
+    titre: "Présentation des vœux le 2 janvier",
     date: "2026-12-03",
-    resume: "Une rencontre conviviale pour lancer ensemble une nouvelle année d'actions.",
-    contenu: "Le bureau présentera ses vœux et les projets de l'année aux membres et aux partenaires. Les informations pratiques seront publiées dans l'agenda.",
+    resume: "Les orientations et projets 2027 présentés aux membres, salle Jacqueline Zatloukal.",
+    contenu: "Le bureau présentera ses vœux, les orientations et les projets 2027 aux membres le samedi 2 janvier 2027, de 12 h à 17 h, salle Jacqueline Zatloukal. Une rencontre pour se mobiliser ensemble autour du programme annuel.",
   },
   {
     slug: "publication-journal-officiel",

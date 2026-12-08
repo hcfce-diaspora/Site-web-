@@ -189,7 +189,7 @@ export function useActualites() {
 export const REGLAGES_DEFAUT: Reglages = {
   slogan: SITE.slogan,
   email: SITE.email,
-  telephone: "",
+  telephone: "07 64 41 40 33",
   adresse_rue: SITE.siege.rue,
   adresse_ville: SITE.siege.ville,
   reseaux: [...SITE.reseaux],

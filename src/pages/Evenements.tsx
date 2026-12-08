@@ -14,6 +14,10 @@ export default function Evenements() {
       <PageHero eyebrow="Agenda" title="Nos rencontres et événements">
         Rencontres, ateliers et salons du réseau.
       </PageHero>
+      <div className="section prog-bandeau reveal">
+        <p><strong>Programme 2027</strong> · toutes les dates de l'année en un document.</p>
+        <a className="btn btn-plein" href="/docs/programme-2027-hcfced.pdf" target="_blank" rel="noopener noreferrer">Télécharger le programme (PDF)</a>
+      </div>
       <section className="section">
         <h2 className="reveal">À venir</h2>
         {aVenir.length ? (

@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
-import { AXES, HISTOIRE } from "../lib/content";
+import { DOCUMENTS, HISTOIRE, VALEURS } from "../lib/content";
 import { useReveal } from "../hooks/useReveal";
 import { SITE } from "../lib/site";
 
@@ -18,7 +18,8 @@ export default function APropos() {
         <div className="reveal">
           <p className="eyebrow">Notre raison d'être</p>
           <h2>Faire émerger une nouvelle génération de femmes leaders</h2>
-          <p className="lead">Entraide, visibilité et coopération entre femmes chefs d'entreprise.</p>
+          <p className="lead">Un espace de solidarité, de formation et de mise en réseau pour les femmes cheffes d'entreprise et porteuses de projet de la diaspora.</p>
+          <p className="muted">Partager nos expériences, renforcer nos compétences, gagner en visibilité et en influence.</p>
         </div>
         <blockquote className="quote reveal">
           « Donner à chaque femme entrepreneure les moyens de développer son potentiel et de prendre pleinement sa place. »
@@ -40,8 +41,8 @@ export default function APropos() {
 
       <section className="section">
         <h2 className="reveal">Nos valeurs</h2>
-        <div className="grid4">
-          {AXES.map((a, i) => (
+        <div className="valeurs">
+          {VALEURS.map((a, i) => (
             <article className="axis reveal" style={{ ["--accent" as string]: a.couleur, transitionDelay: `${i * 0.08}s` }} key={a.titre}>
               <span className="axis-dot" aria-hidden="true" />
               <h3>{a.titre}</h3>
@@ -71,6 +72,21 @@ export default function APropos() {
         </div>
       </section>
 
+      <section className="section" id="documents">
+        <h2 className="reveal">Documents à télécharger</h2>
+        <div className="docs">
+          {DOCUMENTS.map((d) => (
+            <a className="doc reveal" key={d.url} href={d.url} target="_blank" rel="noopener noreferrer">
+              <span className="doc-icone" aria-hidden="true">PDF</span>
+              <span className="doc-texte">
+                <strong>{d.titre}</strong>
+                <span>{d.texte}</span>
+                <em>Télécharger · {d.poids}</em>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
       <section className="section">
         <div className="panel facts reveal">
           <div>
