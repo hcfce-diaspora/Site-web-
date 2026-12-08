@@ -1301,7 +1301,7 @@ h1 em {
 .gallery .shot { display: block; width: 100%; break-inside: avoid; margin: 0 0 1.2rem; }
 .gallery .shot img { aspect-ratio: auto; height: auto; object-fit: initial; background: none; }
 .btn-don { display: inline-flex; align-items: center; gap: 0.45rem; }
-.btn-don svg { width: 15px; height: 15px; }
+.btn-don svg { width: 17px; height: 17px; }
 /* Barre de navigation : libellés sur une seule ligne ; devise masquée sur petit ordinateur pour laisser la place */
 @media (min-width: 1181px) {
   .nav a, .nav button, .nav .btn { white-space: nowrap; }
@@ -1309,4 +1309,36 @@ h1 em {
 @media (min-width: 1181px) and (max-width: 1399px) {
   .brand-slogan { display: none; }
   .nav { gap: 1.1rem; }
+}
+
+/* Bouton « Faire un don » : attire l'œil sans agresser
+   – dégradé magenta qui ondule, – halo qui se propage, – cœur qui bat, – reflet qui passe toutes les 4 s */
+.btn-don {
+  position: relative; isolation: isolate; overflow: visible;
+  color: #fff !important; border: 0 !important;
+  background: linear-gradient(110deg, #b03b8a, #d0559f, #8e2a6e, #b03b8a) !important;
+  background-size: 300% 100% !important;
+  animation: don-fond 6s ease-in-out infinite;
+  box-shadow: 0 8px 22px rgba(176, 59, 138, 0.35);
+}
+.btn-don::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+  box-shadow: 0 0 0 0 rgba(176, 59, 138, 0.55);
+  animation: don-halo 2.6s ease-out infinite;
+}
+.btn-don::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; overflow: hidden;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%; background-position: 150% 0;
+  animation: don-reflet 4s ease-in-out infinite; transform: none !important; z-index: 1;
+}
+.btn-don svg { animation: don-coeur 1.6s ease-in-out infinite; transform-origin: center; color: #ffe1f1; }
+.btn-don:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 14px 32px rgba(176, 59, 138, 0.5); }
+.btn-don:hover svg { animation-duration: 0.8s; }
+@keyframes don-fond { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes don-halo { 0% { box-shadow: 0 0 0 0 rgba(176, 59, 138, 0.55); } 70%, 100% { box-shadow: 0 0 0 14px rgba(176, 59, 138, 0); } }
+@keyframes don-reflet { 0%, 55% { background-position: 150% 0; } 85%, 100% { background-position: -60% 0; } }
+@keyframes don-coeur { 0%, 40%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 28% { transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) {
+  .btn-don, .btn-don::before, .btn-don::after, .btn-don svg { animation: none; }
 }
