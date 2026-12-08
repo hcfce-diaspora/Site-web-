@@ -28,6 +28,7 @@ const NAV: { to: string; label: string; sous?: [string, string][] }[] = [
     ],
   },
   { to: "/membres", label: "Annuaire" },
+  { to: "/adherer", label: "Adhérer" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -110,11 +111,10 @@ export default function Layout({ children }: { children: ReactNode }) {
               </NavLink>
             ),
           )}
-          <NavLink to="/faire-un-don" className="nav-don" style={{ ["--d" as string]: "0.35s" }}>
+          <NavLink to="/faire-un-don" className="btn btn-gold btn-don" style={{ ["--d" as string]: "0.4s" }}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor" /></svg>
             Faire un don
           </NavLink>
-          <NavLink to="/adherer" className="btn btn-gold" style={{ ["--d" as string]: "0.4s" }}>Adhérer</NavLink>
           <div className="nav-socials">
             {R.reseaux.map((r) => (
               <a key={r.nom} href={r.url} target="_blank" rel="noopener noreferrer" aria-label={r.nom}>

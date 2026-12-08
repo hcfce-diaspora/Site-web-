@@ -1300,3 +1300,13 @@ h1 em {
 .gallery { display: block; columns: 3 260px; column-gap: 1.2rem; }
 .gallery .shot { display: block; width: 100%; break-inside: avoid; margin: 0 0 1.2rem; }
 .gallery .shot img { aspect-ratio: auto; height: auto; object-fit: initial; background: none; }
+.btn-don { display: inline-flex; align-items: center; gap: 0.45rem; }
+.btn-don svg { width: 15px; height: 15px; }
+/* Barre de navigation : libellés sur une seule ligne ; devise masquée sur petit ordinateur pour laisser la place */
+@media (min-width: 1181px) {
+  .nav a, .nav button, .nav .btn { white-space: nowrap; }
+}
+@media (min-width: 1181px) and (max-width: 1399px) {
+  .brand-slogan { display: none; }
+  .nav { gap: 1.1rem; }
+}
