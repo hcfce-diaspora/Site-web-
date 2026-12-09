@@ -1432,3 +1432,76 @@ h1 em {
   .hp-hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hp-hint span { animation: none; } }
+
+/* ===================================================================
+   À propos : mise en page du dossier de présentation
+   =================================================================== */
+.apropos { padding-top: 78px; }
+.ap-couverture { display: grid; grid-template-columns: 1.6fr 1fr; gap: 0; align-items: stretch; max-width: 1280px; margin: 1.5rem auto 0; padding: 0 clamp(1rem, 3vw, 2rem); }
+.ap-couv-gauche { position: relative; border-radius: 22px 0 0 22px; overflow: hidden; min-height: 420px; background: linear-gradient(180deg, #eaf1fa, #d9e6f5); }
+.ap-couv-gauche img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.ap-couv-titre { position: absolute; left: 0; right: 0; top: 0; padding: 1.6rem 2rem 4rem; text-align: center; background: linear-gradient(180deg, rgba(234, 241, 250, 0.95), rgba(234, 241, 250, 0)); }
+.ap-couv-sur { margin: 0; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted, #6b6b70); }
+.ap-couv-titre h1, .ap-titre { font-family: "Poppins", sans-serif; font-weight: 800; text-transform: uppercase; color: #fff; text-shadow: 0 2px 3px rgba(43, 43, 46, 0.55), 0 0 18px rgba(43, 43, 46, 0.25); letter-spacing: 0.02em; }
+.ap-couv-titre h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0.2rem 0; }
+.ap-couv-titre p:last-child { margin: 0; font-weight: 600; color: #fff; text-shadow: 0 1px 4px rgba(43, 43, 46, 0.6); }
+.ap-piliers { list-style: none; margin: 0; padding: 0 0 0 1rem; display: grid; gap: 1rem; align-content: center; }
+.ap-piliers li {
+  background: var(--ac); color: #fff; font-family: "Poppins", sans-serif; font-weight: 700; font-size: clamp(1.3rem, 2.4vw, 2rem);
+  padding: 1rem 1.4rem; border-radius: 20px 0 0 20px; box-shadow: 0 10px 24px rgba(43, 43, 46, 0.12);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transform: translateX(30px); opacity: 0; animation: ap-entree 0.7s calc(var(--i) * 0.12s + 0.2s) cubic-bezier(.2,.7,.2,1) forwards;
+}
+@keyframes ap-entree { to { transform: none; opacity: 1; } }
+
+.ap-bloc {
+  position: relative; display: grid; grid-template-columns: minmax(220px, 26%) 1fr; max-width: 1280px; margin: 2rem auto;
+  background: linear-gradient(135deg, #f7f9fd, #eef3fa); border-radius: 22px; overflow: hidden; box-shadow: 0 18px 44px rgba(43, 43, 46, 0.08);
+}
+.ap-bloc::before { content: ""; position: absolute; top: -60px; right: -60px; width: 140px; height: 140px; border-radius: 50%; background: var(--ac); z-index: 0; }
+.ap-photo { margin: 0; min-height: 100%; }
+.ap-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; min-height: 420px; }
+.ap-contenu { position: relative; z-index: 1; padding: clamp(1.6rem, 3vw, 3rem) clamp(1.4rem, 4vw, 4rem) 4.5rem; font-size: 1.02rem; line-height: 1.65; }
+.ap-titre { display: flex; align-items: center; gap: 1rem; font-size: clamp(1.6rem, 3vw, 2.4rem); margin: 0 0 1.2rem; }
+.ap-titre::after { content: ""; flex: 0 1 140px; height: 4px; border-radius: 4px; background: var(--ac); }
+.ap-contenu ul { padding-left: 1.3rem; margin: 0.6rem 0 1rem; }
+.ap-contenu li { margin: 0.25rem 0; }
+.ap-aere li { margin: 0.9rem 0; }
+.ap-logo { position: absolute; right: 1.2rem; bottom: 1rem; width: 62px; height: auto; opacity: 0.95; z-index: 1; }
+.ap-sans-photo { grid-template-columns: 1fr; }
+.ap-programme { list-style: none; padding: 0 !important; display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 2.5rem; margin: 1.4rem 0 !important; }
+.ap-programme li { display: flex; align-items: center; gap: 0.8rem; font-weight: 600; }
+.ap-programme li span { flex: none; width: 2.2rem; text-align: center; font-size: 1.4rem; }
+.ap-affiches { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 1rem; margin: 1.2rem 0; }
+
+.ap-fin { display: grid; grid-template-columns: 1.6fr 1fr; max-width: 1280px; margin: 2rem auto; padding: 0 clamp(1rem, 3vw, 2rem); align-items: center; }
+.ap-fin-gauche { text-align: center; }
+.ap-fin-texte { max-width: 40rem; margin: 0 auto 1rem; }
+.ap-fin-tel { display: inline-flex; align-items: center; gap: 0.9rem; margin: 0 0 1rem; }
+.ap-fin-tel > span:first-child { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--magenta); color: #fff; font-size: 1.6rem; }
+.ap-fin-tel > span:last-child { display: grid; text-align: left; }
+.ap-fin-tel a { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 1.4rem; color: #fff; text-shadow: 0 2px 3px rgba(43, 43, 46, 0.55); text-decoration: none; }
+.ap-fin-gauche img { width: 100%; border-radius: 18px; display: block; }
+
+@media (max-width: 900px) {
+  .ap-couverture, .ap-fin { grid-template-columns: 1fr; }
+  .ap-couv-gauche { border-radius: 20px; min-height: 340px; }
+  .ap-piliers { padding: 1rem 0 0; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .ap-piliers li { border-radius: 14px; font-size: 1.1rem; padding: 0.8rem 1rem; text-align: center; }
+  .ap-bloc { grid-template-columns: 1fr; margin: 1.2rem clamp(0.8rem, 3vw, 1.5rem); }
+  .ap-photo img { min-height: 0; height: 360px; }
+  .ap-programme { grid-template-columns: 1fr; }
+}
+@media (max-width: 599px) {
+  .ap-titre { font-size: 1.45rem; }
+  .ap-titre::after { flex-basis: 60px; }
+  .ap-contenu { font-size: 0.98rem; }
+  .ap-fin-tel a { font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ap-piliers li { animation: none; transform: none; opacity: 1; } }
+/* À propos : lisibilité des titres blancs (contour doux) et hauteur des blocs dictée par le texte */
+.ap-couv-titre h1, .ap-titre, .ap-fin-tel a {
+  text-shadow: 1px 1px 0 rgba(43, 43, 46, 0.55), -1px -1px 0 rgba(43, 43, 46, 0.35), 1px -1px 0 rgba(43, 43, 46, 0.35), -1px 1px 0 rgba(43, 43, 46, 0.35), 0 3px 10px rgba(43, 43, 46, 0.35);
+}
+.ap-photo { position: relative; min-height: 440px; }
+.ap-photo img { position: absolute; inset: 0; min-height: 0; }
+@media (max-width: 900px) { .ap-photo { min-height: 360px; } .ap-photo img { height: 100%; } }
