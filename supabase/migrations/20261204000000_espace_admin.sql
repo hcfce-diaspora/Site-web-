@@ -753,3 +753,28 @@ set donnees = jsonb_set(donnees, '{chiffres}',
   (select jsonb_agg(case when e->>'libelle' = 'Départements' then jsonb_build_object('valeur', '11', 'libelle', 'Départements') else e end)
    from jsonb_array_elements(donnees->'chiffres') e))
 where id = 1 and donnees->'chiffres' @> '[{"libelle": "Départements"}]';
+
+-- 23. « Événementiel » fusionné dans « Culturel, événementiel & diaspora » (10 départements)
+insert into public.departement_membres (departement_id, membre_slug, role, ordre)
+select c.id, m.membre_slug, 'membre', m.ordre
+from public.departement_membres m
+join public.departements e on e.id = m.departement_id and e.slug = 'evenementiel'
+join public.departements c on c.slug = 'culture-evenementiel-diaspora'
+where not exists (select 1 from public.departement_membres x where x.departement_id = c.id and x.membre_slug = m.membre_slug);
+delete from public.departements where slug = 'evenementiel';
+update public.departements set numero = (80 + row_number)::text
+from (select id as rid, row_number() over (order by numero) from public.departements) r where id = r.rid;
+update public.departements d set numero = v.n
+from (values ('tresorerie','01'), ('actions-sociales-leadership-feminin','02'), ('entrepreneuriat-developpement-economique','03'),
+             ('formation-renforcement-capacites','04'), ('communication-relations-publiques','05'), ('culture-evenementiel-diaspora','06'),
+             ('commerce-international-achats-groupes','07'), ('jeunesse-entrepreneuriat-feminin','08'), ('numerique-innovation','09'),
+             ('voyages-mobilite-internationale','10'), ('02-partenariats-sponsors','99')) as v(slug, n)
+where d.slug = v.slug;
+update public.departements set image_url = '/img/departements/dept-04.webp',
+  description = 'Organisation des rencontres, galas, salons et marchés, et valorisation des richesses de la diaspora.'
+where slug = 'culture-evenementiel-diaspora';
+update public.parametres_site
+set donnees = jsonb_set(donnees, '{chiffres}',
+  (select jsonb_agg(case when e->>'libelle' = 'Départements' then jsonb_build_object('valeur', '10', 'libelle', 'Départements') else e end)
+   from jsonb_array_elements(donnees->'chiffres') e))
+where id = 1 and donnees->'chiffres' @> '[{"libelle": "Départements"}]';
