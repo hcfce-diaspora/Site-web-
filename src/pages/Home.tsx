@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { useReveal } from "../hooks/useReveal";
 import { useActivites, useActualites, useAnnuaire, useBureau, useEvenements, useReglages } from "../lib/data";
@@ -46,60 +46,30 @@ const PILIERS = [
  * Accueil immersif : la photo de groupe occupe l'écran à l'arrivée ; au défilement elle se range dans un cadre
  * (nette, simplement recadrée) et le texte apparaît en dessous. Le texte est présent dans la page dès le départ (Google).
  */
+/** Accueil : diaporama plein écran, texte blanc posé sur l'image (voile sombre en dégradé pour la lisibilité). */
 function HeroImmersif() {
   const R = useReglages();
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = ref.current!;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.style.setProperty("--p", "1");
-      el.style.setProperty("--t", "1");
-      return;
-    }
-    let raf = 0;
-    const maj = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const tot = el.offsetHeight - window.innerHeight;
-      const p = Math.min(1, Math.max(0, -r.top / tot));
-      el.style.setProperty("--p", p.toFixed(4));
-      el.style.setProperty("--t", Math.min(1, Math.max(0, (p - 0.45) / 0.45)).toFixed(4));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(maj);
-    };
-    maj();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
   return (
-    <section ref={ref} className="hero-imm" aria-labelledby="titre-accueil">
-      <div className="hi-sticky">
-        <div className="hi-cadre">
-          <Diaporama />
+    <section className="hero-plein" aria-labelledby="titre-accueil">
+      <Diaporama />
+      <div className="hp-voile" aria-hidden="true" />
+      <div className="hp-texte">
+        <p className="eyebrow">{R.accueil_surtitre}</p>
+        <h1 id="titre-accueil">
+          {R.accueil_titre}
+          <br />
+          <em>{R.accueil_titre_accent}</em>
+        </h1>
+        <span className="hi-filet" aria-hidden="true"><i /><i /><i /></span>
+        <p className="lead">{R.accueil_texte}</p>
+        <div className="actions">
+          <Link to="/adherer" className="btn btn-plein">Rejoindre le réseau</Link>
+          <Link to="/a-propos" className="btn hp-btn-clair">Qui nous sommes</Link>
         </div>
-        <div className="hi-texte">
-          <p className="eyebrow">{R.accueil_surtitre}</p>
-          <h1 id="titre-accueil">
-            {R.accueil_titre}
-            <br />
-            <em>{R.accueil_titre_accent}</em>
-          </h1>
-          <span className="hi-filet" aria-hidden="true"><i /><i /><i /></span>
-          <p className="lead">{R.accueil_texte}</p>
-          <div className="actions">
-            <Link to="/adherer" className="btn btn-plein">Rejoindre le réseau</Link>
-            <Link to="/a-propos" className="btn btn-ghost">Qui nous sommes</Link>
-          </div>
-        </div>
-        <span className="hi-hint" aria-hidden="true">Défiler</span>
       </div>
+      <a href="#suite" className="hp-hint" aria-label="Descendre vers la suite">
+        <span aria-hidden="true" />
+      </a>
     </section>
   );
 }
@@ -119,6 +89,7 @@ export default function Home() {
   return (
     <div ref={root} className="home">
       <HeroImmersif />
+      <div id="suite" />
 
       <section className="chiffres" aria-label="Chiffres clés">
         {R.chiffres.map(({ valeur, libelle: l }, i) => (
