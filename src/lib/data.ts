@@ -205,6 +205,7 @@ export const REGLAGES_DEFAUT: Reglages = {
     { valeur: "", libelle: "Membres" }, // vide = nombre de membres présentes sur le site, calculé automatiquement
   ],
   bandeau: "",
+  diaporama: [],
   don_lien: "",
   don_lien_5: "",
   adhesion_lien: "",
@@ -243,6 +244,18 @@ export function useReglages() {
         mot_presidente: typeof d.mot_presidente === "string" ? d.mot_presidente : "",
         chiffres: chiffres.length ? chiffres : REGLAGES_DEFAUT.chiffres,
         bandeau: typeof d.bandeau === "string" ? d.bandeau : "",
+        diaporama: Array.isArray(d.diaporama)
+          ? (d.diaporama as Record<string, unknown>[])
+              .filter((v) => v && (v.type === "photo" || v.type === "video") && typeof v.src === "string" && /^(https:\/\/|\/)/.test(v.src as string))
+              .slice(0, 12)
+              .map((v) => ({
+                type: v.type as "photo" | "video",
+                src: v.src as string,
+                alt: typeof v.alt === "string" ? (v.alt as string).slice(0, 200) : "",
+                position: typeof v.position === "string" && /^\d{1,3}% \d{1,3}%$/.test(v.position as string) ? (v.position as string) : "50% 30%",
+                poster: typeof v.poster === "string" && /^(https:\/\/|\/)/.test(v.poster as string) ? (v.poster as string) : undefined,
+              }))
+          : [],
         don_lien: lien("don_lien"),
         don_lien_5: lien("don_lien_5"),
         adhesion_lien: lien("adhesion_lien"),

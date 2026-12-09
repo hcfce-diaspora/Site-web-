@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { DIAPORAMA_DEFAUT } from "../lib/content";
+import { useReglages } from "../lib/data";
 
 /**
  * Diaporama de l'accueil : photos et vidéos qui se relaient en fondu.
@@ -11,30 +13,34 @@ type Vue =
   | { type: "photo"; src: string; srcset?: string; mobile?: string; alt: string; position?: string; duree?: number }
   | { type: "video"; src: string; poster: string; alt: string; position?: string; duree?: number };
 
-/** Une seule image (ou vidéo) à la fois, qui couvre tout le cadre. */
-const VUES: Vue[] = [
-  {
-    type: "photo",
-    src: "/img/accueil-groupe.webp",
-    srcset: "/img/accueil-groupe-1200.webp 1200w, /img/accueil-groupe.webp 2400w",
-    mobile: "/img/accueil-groupe-mobile.webp",
-    alt: "Les membres du HCFCED réunies, écharpe bleue aux couleurs du réseau",
-    position: "50% 12%",
-  },
-  { type: "photo", src: "/img/galerie/soiree-presidente.webp", alt: "La présidente avec une invitée devant le mur des partenaires", position: "50% 18%" },
-  { type: "video", src: "/videos/accueil-membres.mp4", poster: "/videos/accueil-membres.webp", alt: "Les membres du HCFCED en soirée (vidéo)", position: "50% 30%", duree: 12000 },
-  { type: "photo", src: "/img/groupe-qui-sommes-nous.webp", alt: "Femmes leaders du HCFCED : leadership, engagement, impact", position: "50% 30%" },
-  { type: "photo", src: "/img/galerie/soiree-membre-2.webp", alt: "Une entrepreneure du réseau lors d'une soirée", position: "50% 15%" },
-  { type: "photo", src: "/img/galerie/soiree-membre-1.webp", alt: "Moment de convivialité lors d'une rencontre", position: "50% 20%" },
-];
+/** Vues par défaut ; la première garde ses versions adaptées au téléphone. */
+const VUES_DEFAUT: Vue[] = DIAPORAMA_DEFAUT.map((v, n) =>
+  n === 0 && v.type === "photo"
+    ? { type: "photo", src: v.src, alt: v.alt, position: v.position, srcset: "/img/accueil-groupe-1200.webp 1200w, /img/accueil-groupe.webp 2400w", mobile: "/img/accueil-groupe-mobile.webp" }
+    : v.type === "video"
+      ? { type: "video", src: v.src, poster: v.poster ?? "", alt: v.alt, position: v.position, duree: 12000 }
+      : { type: "photo", src: v.src, alt: v.alt, position: v.position },
+);
 
 export default function Diaporama() {
+  const R = useReglages();
+  // Vues choisies dans le tableau de bord (Réglages › Diaporama), sinon celles par défaut
+  const VUES: Vue[] = useMemo(() => R.diaporama.length
+    ? R.diaporama.map((v) =>
+        v.type === "video"
+          ? { type: "video", src: v.src, poster: v.poster ?? "", alt: v.alt, position: v.position, duree: 12000 }
+          : v.src === "/img/accueil-groupe.webp"
+            ? { type: "photo", src: v.src, alt: v.alt, position: v.position, srcset: "/img/accueil-groupe-1200.webp 1200w, /img/accueil-groupe.webp 2400w", mobile: "/img/accueil-groupe-mobile.webp" }
+            : { type: "photo", src: v.src, alt: v.alt, position: v.position },
+      )
+    : VUES_DEFAUT, [R.diaporama]);
   const [i, setI] = useState(0);
   const [pause, setPause] = useState(false);
   const [survol, setSurvol] = useState(false);
   const [auto, setAuto] = useState(false);
   const [vues, setVues] = useState<Set<number>>(() => new Set([0]));
   const racine = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (i >= VUES.length) setI(0); }, [i, VUES.length]);
 
   // Défilement automatique seulement si l'appareil le permet
   useEffect(() => {
@@ -45,9 +51,9 @@ export default function Diaporama() {
 
   useEffect(() => {
     if (!auto || pause || survol) return;
-    const t = window.setTimeout(() => setI((n) => (n + 1) % VUES.length), VUES[i].duree ?? 6000);
+    const t = window.setTimeout(() => setI((n) => (n + 1) % VUES.length), VUES[i]?.duree ?? 6000);
     return () => window.clearTimeout(t);
-  }, [i, auto, pause, survol]);
+  }, [i, auto, pause, survol, VUES]);
 
   // Mémorise les vues déjà affichées (leurs médias restent chargés) et prépare la suivante
   useEffect(() => {

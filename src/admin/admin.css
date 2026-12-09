@@ -299,3 +299,10 @@ dd { margin: 0.15rem 0 0; font-weight: 500; word-break: break-word; }
 .a-diag li.ko { background: var(--rouge-doux); color: #8a2a1f; }
 .a-diag li.ko::before { content: "✗ "; font-weight: 700; }
 .a-diag small { display: block; margin-top: 0.2rem; }
+
+/* Diaporama de l'accueil */
+.a-diapo { display: grid; grid-template-columns: 140px 1fr auto; gap: 0.9rem; align-items: center; padding: 0.7rem; border: 1px solid var(--a-ligne, #e4e6ee); border-radius: 12px; margin-bottom: 0.6rem; background: #fff; }
+.a-diapo-vignette { width: 140px; height: 80px; object-fit: cover; border-radius: 8px; background: #eef0f5; display: block; }
+.a-diapo-champs { display: grid; gap: 0.4rem; min-width: 0; }
+.a-diapo-actions { display: flex; gap: 0.35rem; }
+@media (max-width: 700px) { .a-diapo { grid-template-columns: 1fr; } .a-diapo-vignette { width: 100%; height: 140px; } }

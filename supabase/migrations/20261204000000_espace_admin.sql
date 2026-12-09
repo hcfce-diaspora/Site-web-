@@ -778,3 +778,9 @@ set donnees = jsonb_set(donnees, '{chiffres}',
   (select jsonb_agg(case when e->>'libelle' = 'Départements' then jsonb_build_object('valeur', '10', 'libelle', 'Départements') else e end)
    from jsonb_array_elements(donnees->'chiffres') e))
 where id = 1 and donnees->'chiffres' @> '[{"libelle": "Départements"}]';
+
+-- 24. Diaporama de l'accueil : vidéos MP4 acceptées dans la médiathèque (20 Mo max)
+update storage.buckets
+set allowed_mime_types = array['image/webp', 'image/jpeg', 'image/png', 'application/pdf', 'video/mp4'],
+    file_size_limit = 20971520
+where id = 'medias';

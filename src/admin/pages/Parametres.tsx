@@ -1,8 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { client, erreurLisible, envoyerPdf } from "../lib";
+import { client, erreurLisible, envoyerImage, envoyerPdf, envoyerVideo } from "../lib";
 import { REGLAGES_DEFAUT } from "../../lib/data";
+import { DIAPORAMA_DEFAUT } from "../../lib/content";
 
-type P = Record<string, unknown> & { chiffres?: { valeur: string; libelle: string }[] };
+type Diapo = { type: "photo" | "video"; src: string; alt: string; position?: string; poster?: string };
+type P = Record<string, unknown> & { chiffres?: { valeur: string; libelle: string }[]; diaporama?: Diapo[] };
+const CADRAGES: [string, string][] = [["50% 10%", "Haut (visages en haut)"], ["50% 30%", "Haut-centre"], ["50% 50%", "Centre"], ["50% 80%", "Bas"]];
 
 const GROUPES: { titre: string; champs: [string, string, "texte" | "long" | "url" | "email"][] }[] = [
   {
@@ -56,6 +59,7 @@ export default function Parametres({ notifier }: { notifier: (m: string, ok?: bo
   const [p, setP] = useState<P | null>(null);
   const [occupe, setOccupe] = useState(false);
   const [pdfEnvoi, setPdfEnvoi] = useState(false);
+  const [diapoEnvoi, setDiapoEnvoi] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -63,7 +67,7 @@ export default function Parametres({ notifier }: { notifier: (m: string, ok?: bo
       if (error) notifier(erreurLisible(error), false);
       // Valeurs affichées sur le site quand un réglage n'a jamais été enregistré : on les montre pour les modifier
       const d = (data?.donnees as P) ?? {};
-      const defauts: P = { chiffres: REGLAGES_DEFAUT.chiffres };
+      const defauts: P = { chiffres: REGLAGES_DEFAUT.chiffres, diaporama: DIAPORAMA_DEFAUT };
       for (const [k, v] of Object.entries(REGLAGES_DEFAUT)) if (typeof v === "string") defauts[k] = v;
       for (const r of REGLAGES_DEFAUT.reseaux) defauts[r.nom.toLowerCase()] = r.url;
       const fusion: P = { ...defauts };
@@ -114,6 +118,62 @@ export default function Parametres({ notifier }: { notifier: (m: string, ok?: bo
           ))}
         </fieldset>
       ))}
+      <fieldset className="a-carte a-groupe">
+        <legend>Diaporama de l'accueil</legend>
+        <p className="a-aide">Les photos et vidéos qui défilent en plein écran sur l'accueil, dans cet ordre (12 au maximum). Photos : de préférence en format paysage. Vidéos : MP4 de 20 Mo maximum, sans le son à l'affichage. Pensez à « Enregistrer ».</p>
+        {(p.diaporama ?? []).map((v, i, liste) => {
+          const maj = (n: Partial<Diapo>) => setP({ ...p, diaporama: liste.map((x, j) => (j === i ? { ...x, ...n } : x)) });
+          const deplacer = (d: number) => {
+            const l = [...liste];
+            [l[i], l[i + d]] = [l[i + d], l[i]];
+            setP({ ...p, diaporama: l });
+          };
+          return (
+            <div className="a-diapo" key={v.src + i}>
+              {v.type === "video" ? (
+                <video src={v.src} poster={v.poster} muted playsInline preload="metadata" className="a-diapo-vignette" style={{ objectPosition: v.position }} />
+              ) : (
+                <img src={v.src} alt="" className="a-diapo-vignette" style={{ objectPosition: v.position }} />
+              )}
+              <div className="a-diapo-champs">
+                <span className="a-aide">{i + 1}. {v.type === "video" ? "Vidéo" : "Photo"}</span>
+                <input aria-label="Description (pour l'accessibilité)" placeholder="Description courte de l'image" maxLength={200} value={v.alt} onChange={(e) => maj({ alt: e.target.value })} />
+                <select aria-label="Cadrage" value={v.position ?? "50% 30%"} onChange={(e) => maj({ position: e.target.value })}>
+                  {CADRAGES.map(([val, lib]) => <option key={val} value={val}>{lib}</option>)}
+                </select>
+              </div>
+              <div className="a-diapo-actions">
+                <button type="button" className="a-btn a-petit" disabled={i === 0} onClick={() => deplacer(-1)} aria-label="Monter">↑</button>
+                <button type="button" className="a-btn a-petit" disabled={i === liste.length - 1} onClick={() => deplacer(1)} aria-label="Descendre">↓</button>
+                <button type="button" className="a-btn a-petit a-danger" onClick={() => setP({ ...p, diaporama: liste.filter((_, j) => j !== i) })}>Retirer</button>
+              </div>
+            </div>
+          );
+        })}
+        <div className="a-ligne">
+          {(["photo", "video"] as const).map((t) => (
+            <label className="a-btn a-petit" key={t} aria-disabled={diapoEnvoi || (p.diaporama ?? []).length >= 12}>
+              {diapoEnvoi ? "Envoi…" : t === "photo" ? "+ Ajouter une photo" : "+ Ajouter une vidéo"}
+              <input type="file" hidden accept={t === "photo" ? "image/jpeg,image/png,image/webp" : "video/mp4"} disabled={diapoEnvoi || (p.diaporama ?? []).length >= 12} onChange={async (e) => {
+                const f = e.target.files?.[0];
+                e.target.value = "";
+                if (!f) return;
+                setDiapoEnvoi(true);
+                try {
+                  const src = t === "photo" ? await envoyerImage(f, "diaporama") : await envoyerVideo(f, "diaporama");
+                  setP({ ...p, diaporama: [...(p.diaporama ?? []), { type: t, src, alt: "", position: "50% 30%" }] });
+                  notifier("Ajouté. Ajoutez une courte description, puis cliquez sur « Enregistrer ».");
+                } catch (err) {
+                  notifier(erreurLisible(err), false);
+                } finally {
+                  setDiapoEnvoi(false);
+                }
+              }} />
+            </label>
+          ))}
+          <button type="button" className="a-btn a-petit" onClick={() => setP({ ...p, diaporama: DIAPORAMA_DEFAUT })}>Revenir au diaporama d'origine</button>
+        </div>
+      </fieldset>
       <fieldset className="a-carte a-groupe">
         <legend>Règlement intérieur</legend>
         <p className="a-aide">PDF de 10 Mo maximum. Il est consultable et téléchargeable sur la page Adhésion ; les adhérentes cochent une case pour confirmer l'avoir lu et accepté. Pensez à « Enregistrer » après l'envoi.</p>

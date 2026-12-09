@@ -61,6 +61,17 @@ export async function envoyerImage(f: File, dossier: string): Promise<string> {
   return s.storage.from("medias").getPublicUrl(nom).data.publicUrl;
 }
 
+/** Envoi d'une vidéo MP4 (diaporama de l'accueil) ; renvoie son adresse publique. */
+export async function envoyerVideo(f: File, dossier: string): Promise<string> {
+  if (f.type !== "video/mp4") throw new Error("Format accepté : MP4.");
+  if (f.size > 20 * 1024 * 1024) throw new Error("Vidéo trop lourde (20 Mo maximum). Raccourcissez-la ou compressez-la.");
+  const s = await client();
+  const nom = `${dossier}/${new Date().toISOString().slice(0, 10)}-${crypto.randomUUID().slice(0, 8)}.mp4`;
+  const { error } = await s.storage.from("medias").upload(nom, f, { contentType: "video/mp4", upsert: false });
+  if (error) throw error;
+  return s.storage.from("medias").getPublicUrl(nom).data.publicUrl;
+}
+
 /** Envoi d'un PDF (règlement intérieur…) dans la médiathèque ; renvoie son adresse publique. */
 export async function envoyerPdf(f: File, dossier: string): Promise<string> {
   if (f.type !== "application/pdf") throw new Error("Format accepté : PDF.");

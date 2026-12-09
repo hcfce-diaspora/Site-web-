@@ -263,6 +263,8 @@ export type Reglages = {
   mot_presidente: string;
   chiffres: { valeur: string; libelle: string }[];
   bandeau: string;
+  /** Diaporama de l'accueil (vide = diaporama par défaut) */
+  diaporama: VueDiapo[];
   /** Paiements en ligne (liens HelloAsso ou autre plateforme) et règlement intérieur */
   don_lien: string;
   don_lien_5: string;
@@ -272,3 +274,15 @@ export type Reglages = {
   reglement_url: string;
   reglement_version: string;
 };
+
+/** Une vue du diaporama de l'accueil : une photo ou une vidéo plein écran. */
+export type VueDiapo = { type: "photo" | "video"; src: string; alt: string; position?: string; poster?: string };
+
+export const DIAPORAMA_DEFAUT: VueDiapo[] = [
+  { type: "photo", src: "/img/accueil-groupe.webp", alt: "Les membres du HCFCED réunies, écharpe bleue aux couleurs du réseau", position: "50% 12%" },
+  { type: "photo", src: "/img/galerie/soiree-presidente.webp", alt: "La présidente avec une invitée devant le mur des partenaires", position: "50% 18%" },
+  { type: "video", src: "/videos/accueil-membres.mp4", poster: "/videos/accueil-membres.webp", alt: "Les membres du HCFCED en soirée", position: "50% 30%" },
+  { type: "photo", src: "/img/groupe-qui-sommes-nous.webp", alt: "Femmes leaders du HCFCED : leadership, engagement, impact", position: "50% 30%" },
+  { type: "photo", src: "/img/galerie/soiree-membre-2.webp", alt: "Une entrepreneure du réseau lors d'une soirée", position: "50% 15%" },
+  { type: "photo", src: "/img/galerie/soiree-membre-1.webp", alt: "Moment de convivialité lors d'une rencontre", position: "50% 20%" },
+];
