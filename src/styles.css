@@ -1397,3 +1397,7 @@ h1 em {
   .nav > :first-child { margin-left: auto !important; }
   .nav > .btn-don { margin-left: auto !important; }
 }
+/* Diaporama : une seule image ou vidéo à la fois, plein cadre */
+.diapo-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.diapo-photo img, .diapo-video video { transform: scale(1.06); transition: transform 7s ease-out; }
+.diapo-photo.active img, .diapo-video.active video { transform: scale(1); }

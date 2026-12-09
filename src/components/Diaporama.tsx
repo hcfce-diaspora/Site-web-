@@ -9,8 +9,9 @@ import { useEffect, useRef, useState } from "react";
  */
 type Vue =
   | { type: "photo"; src: string; srcset?: string; mobile?: string; alt: string; position?: string; duree?: number }
-  | { type: "mosaique"; images: { src: string; alt: string; poster?: string }[]; duree?: number };
+  | { type: "video"; src: string; poster: string; alt: string; position?: string; duree?: number };
 
+/** Une seule image (ou vidéo) à la fois, qui couvre tout le cadre. */
 const VUES: Vue[] = [
   {
     type: "photo",
@@ -20,24 +21,11 @@ const VUES: Vue[] = [
     alt: "Les membres du HCFCED réunies, écharpe bleue aux couleurs du réseau",
     position: "50% 12%",
   },
-  {
-    type: "mosaique",
-    duree: 10000,
-    images: [
-      { src: "/img/galerie/soiree-membre-2-800.webp", alt: "Une entrepreneure du réseau lors d'une soirée" },
-      { src: "/videos/accueil-membres.mp4", poster: "/videos/accueil-membres.webp", alt: "Les membres du HCFCED en soirée (vidéo)" },
-      { src: "/img/galerie/soiree-membre-1-800.webp", alt: "Moment de convivialité lors d'une rencontre" },
-    ],
-  },
-  {
-    type: "mosaique",
-    images: [
-      { src: "/img/galerie/soiree-presidente-800.webp", alt: "La présidente avec une invitée devant le mur des partenaires" },
-      { src: "/img/galerie/soiree-membre-2-800.webp", alt: "Une entrepreneure du réseau lors d'une soirée" },
-      { src: "/img/galerie/soiree-membre-1-800.webp", alt: "Moment de convivialité lors d'une rencontre" },
-    ],
-  },
+  { type: "photo", src: "/img/galerie/soiree-presidente.webp", alt: "La présidente avec une invitée devant le mur des partenaires", position: "50% 18%" },
+  { type: "video", src: "/videos/accueil-membres.mp4", poster: "/videos/accueil-membres.webp", alt: "Les membres du HCFCED en soirée (vidéo)", position: "50% 30%", duree: 12000 },
   { type: "photo", src: "/img/groupe-qui-sommes-nous.webp", alt: "Femmes leaders du HCFCED : leadership, engagement, impact", position: "50% 30%" },
+  { type: "photo", src: "/img/galerie/soiree-membre-2.webp", alt: "Une entrepreneure du réseau lors d'une soirée", position: "50% 15%" },
+  { type: "photo", src: "/img/galerie/soiree-membre-1.webp", alt: "Moment de convivialité lors d'une rencontre", position: "50% 20%" },
 ];
 
 export default function Diaporama() {
@@ -92,16 +80,11 @@ export default function Diaporama() {
                 <img src={v.src} srcSet={v.srcset} sizes="100vw" alt={v.alt} style={{ objectPosition: v.position }} fetchPriority={n === 0 ? "high" : "auto"} />
               </picture>
             )}
-            {v.type === "mosaique" &&
-              v.images.map((m) =>
-                m.poster ? (
-                  <video key={m.src} data-vue={n} muted loop playsInline preload="none" poster={charge ? m.poster : undefined} aria-label={m.alt}>
-                    {charge && <source src={m.src} type="video/mp4" />}
-                  </video>
-                ) : (
-                  charge && <img key={m.src} src={m.src} alt={m.alt} loading="lazy" />
-                ),
-              )}
+            {v.type === "video" && (
+              <video data-vue={n} muted loop playsInline preload="none" poster={charge ? v.poster : undefined} aria-label={v.alt} style={{ objectPosition: v.position }}>
+                {charge && <source src={v.src} type="video/mp4" />}
+              </video>
+            )}
           </div>
         );
       })}
