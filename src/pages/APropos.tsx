@@ -12,7 +12,7 @@ export default function APropos() {
 
   return (
     <div ref={root}>
-      <PageHero eyebrow="À propos" title="Qui sommes-nous ?" image="/img/groupe-qui-sommes-nous.webp" />
+      <PageHero eyebrow="À propos" title="Qui nous sommes" image="/img/groupe-qui-sommes-nous.webp" />
 
       <section className="section split">
         <div className="reveal">

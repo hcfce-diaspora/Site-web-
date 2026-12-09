@@ -45,8 +45,8 @@ export const PAGES: PageSeo[] = [
   },
   {
     path: "/a-propos",
-    breadcrumb: "Qui sommes-nous",
-    title: "Qui sommes-nous ? Réseau de femmes entrepreneures | HCFCED",
+    breadcrumb: "Qui nous sommes",
+    title: "Qui nous sommes | Réseau de femmes entrepreneures | HCFCED",
     description: "Découvrez le HCFCED : association de femmes chefs d'entreprise de la diaspora qui connecte, accompagne et valorise l'entrepreneuriat féminin.",
     image: "/img/galerie/affiche-1.webp",
     jsonld: [{ "@context": "https://schema.org", "@type": "AboutPage", about: { "@id": ORG_ID } }],

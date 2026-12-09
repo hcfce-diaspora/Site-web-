@@ -95,7 +95,7 @@ function HeroImmersif() {
           <p className="lead">{R.accueil_texte}</p>
           <div className="actions">
             <Link to="/adherer" className="btn btn-plein">Rejoindre le réseau</Link>
-            <Link to="/a-propos" className="btn btn-ghost">Découvrir le HCFCED</Link>
+            <Link to="/a-propos" className="btn btn-ghost">Qui nous sommes</Link>
           </div>
         </div>
         <span className="hi-hint" aria-hidden="true">Défiler</span>

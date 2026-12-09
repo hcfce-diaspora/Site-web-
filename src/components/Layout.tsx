@@ -7,11 +7,12 @@ import JoinTransition from "./JoinTransition";
 
 /** Menu principal ; « À propos » regroupe tout ce qui présente l'association (comme sur les sites de réseaux comparables). */
 const NAV: { to: string; label: string; sous?: [string, string][] }[] = [
+  { to: "/", label: "Accueil" },
   {
     to: "/a-propos",
     label: "À propos",
     sous: [
-      ["/a-propos", "Qui sommes-nous"],
+      ["/a-propos", "Qui nous sommes"],
       ["/a-propos#bureau", "Le bureau"],
       ["/departements", "Les départements"],
       ["/partenaires", "Nos partenaires"],
@@ -106,7 +107,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 </div>
               </div>
             ) : (
-              <NavLink key={n.to} to={n.to} style={{ ["--d" as string]: `${0.05 + i * 0.05}s` }}>
+              <NavLink key={n.to} to={n.to} end={n.to === "/"} style={{ ["--d" as string]: `${0.05 + i * 0.05}s` }}>
                 {n.label}
               </NavLink>
             ),
@@ -146,7 +147,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
           <nav className="footer-col" aria-label="L'association">
             <h2>L'association</h2>
-            <Link to="/a-propos">Qui sommes-nous</Link>
+            <Link to="/a-propos">Qui nous sommes</Link>
             <Link to="/a-propos#bureau">Le bureau</Link>
             <Link to="/departements">Les départements</Link>
             <Link to="/partenaires">Nos partenaires</Link>

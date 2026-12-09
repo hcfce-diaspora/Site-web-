@@ -57,12 +57,17 @@ export type Departement = {
 
 const resp = (slug: string): MembreDept[] => [{ slug, role: "responsable" }];
 export const DEPARTEMENTS: Departement[] = [
-  { n: "01", slug: "01-entrepreneuriat-developpement-economique", image: "/img/departements/dept-01.webp", titre: "Entrepreneuriat & développement économique", texte: "Accompagnement, mentorat et création d'opportunités économiques.", couleur: "var(--blue-light)", actions: [], equipe: [] },
-  { n: "02", slug: "02-partenariats-sponsors", image: "/img/departements/dept-02.webp", titre: "Partenariats & sponsors", texte: "Coopérations avec les institutions, entreprises et réseaux internationaux.", couleur: "var(--green)", actions: [], equipe: resp("nebre-chantal") },
-  { n: "03", slug: "03-formation-renforcement-capacites", image: "/img/departements/dept-03.webp", titre: "Formation & renforcement des capacités", texte: "Ateliers pratiques, partage d'expertise et montée en compétences.", couleur: "var(--magenta)", actions: [], equipe: resp("manuela-pokou") },
-  { n: "04", slug: "04-culture-evenementiel", image: "/img/departements/dept-04.webp", titre: "Culture & événementiel", texte: "Rencontres inspirantes, événements professionnels et rayonnement culturel.", couleur: "var(--yellow)", actions: [], equipe: resp("saly-keita") },
-  { n: "05", slug: "05-actions-sociales-leadership-feminin", image: "/img/departements/dept-05.webp", titre: "Actions sociales & leadership féminin", texte: "Initiatives solidaires et programmes dédiés à l'autonomie des femmes.", couleur: "var(--magenta)", actions: [], equipe: [] },
-  { n: "06", slug: "06-commerce-international", image: "/img/departements/dept-06.webp", titre: "Commerce international", texte: "Mise en réseau, achats groupés et ouverture vers de nouveaux marchés.", couleur: "var(--blue-light)", actions: [], equipe: resp("manuela-pokou") },
+  { n: "01", slug: "tresorerie", image: "/img/activites/projets-2.webp", titre: "Trésorerie", texte: "Gestion des finances, des cotisations et du budget de l'association.", couleur: "var(--green)", actions: [], equipe: [] },
+  { n: "02", slug: "evenementiel", image: "/img/departements/dept-04.webp", titre: "Événementiel", texte: "Organisation des rencontres, galas, salons et marchés du Haut Conseil.", couleur: "var(--magenta)", actions: [], equipe: [] },
+  { n: "03", slug: "actions-sociales-leadership-feminin", image: "/img/departements/dept-05.webp", titre: "Commission actions sociales & leadership féminin", texte: "Initiatives solidaires et programmes dédiés à l'autonomie des femmes.", couleur: "var(--yellow)", actions: [], equipe: [] },
+  { n: "04", slug: "entrepreneuriat-developpement-economique", image: "/img/departements/dept-01.webp", titre: "Entrepreneuriat & développement économique", texte: "Accompagnement, mentorat et création d'opportunités économiques.", couleur: "var(--blue-light)", actions: [], equipe: [] },
+  { n: "05", slug: "formation-renforcement-capacites", image: "/img/departements/dept-03.webp", titre: "Formation & renforcement des capacités", texte: "Ateliers pratiques, partage d'expertise et montée en compétences.", couleur: "var(--green)", actions: [], equipe: resp("manuela-pokou") },
+  { n: "06", slug: "communication-relations-publiques", image: "/img/activites/visibilite-2.webp", titre: "Communication & relations publiques", texte: "Image du Haut Conseil, réseaux sociaux, presse et relations publiques.", couleur: "var(--magenta)", actions: [], equipe: [] },
+  { n: "07", slug: "culture-evenementiel-diaspora", image: "/img/evenements/marche-de-noel-2026.webp", titre: "Culturel, événementiel & diaspora", texte: "Rencontres culturelles et valorisation des richesses de la diaspora.", couleur: "var(--yellow)", actions: [], equipe: resp("saly-keita") },
+  { n: "08", slug: "commerce-international-achats-groupes", image: "/img/departements/dept-06.webp", titre: "Commerce international & achats groupés", texte: "Import, groupage, achats groupés et ouverture vers de nouveaux marchés.", couleur: "var(--blue-light)", actions: [], equipe: resp("manuela-pokou") },
+  { n: "09", slug: "jeunesse-entrepreneuriat-feminin", image: "/img/activites/formation-2.webp", titre: "Commission jeunesse & entrepreneuriat féminin", texte: "Accompagner les jeunes femmes vers l'entrepreneuriat.", couleur: "var(--green)", actions: [], equipe: [] },
+  { n: "10", slug: "numerique-innovation", image: "/img/departements/dept-02.webp", titre: "Numérique & innovation", texte: "Outils digitaux, présence en ligne et innovation au service des membres.", couleur: "var(--magenta)", actions: [], equipe: [] },
+  { n: "11", slug: "voyages-mobilite-internationale", image: "/img/activites/international-2.webp", titre: "Voyages & mobilité internationale", texte: "Missions, voyages d'affaires et sorties entre femmes entrepreneures.", couleur: "var(--yellow)", actions: [], equipe: [] },
 ];
 
 /** Agenda : « debut » et « fin » au format AAAA-MM-JJ ; le statut (à venir, en cours, passé) est calculé automatiquement. */
@@ -88,7 +93,7 @@ export const EVENEMENTS: Evenement[] = [
   { slug: "journee-portes-ouvertes-2026", image: "/img/evenements/journee-portes-ouvertes-2026.webp", titre: "Journée portes ouvertes", debut: "2026-10-17", fin: "2026-10-17", lieu: "", horaires: "14 h – 20 h", texte: "Rencontre, présentation des départements et échanges avec les membres.", photos: [] },
   { slug: "marche-de-noel-2026", image: "/img/evenements/marche-de-noel-2026.webp", titre: "Marché de Noël — 3 jours d'exception", debut: "2026-12-04", fin: "2026-12-06", lieu: "Paris Bastille", texte: "Mode, beauté, artisanat, gastronomie, décoration et idées cadeaux.", photos: [] },
   { slug: "diner-gala-2026", image: "/img/departements/dept-04.webp", titre: "Dîner gala de fin d'année", debut: "2026-12-12", fin: "2026-12-12", lieu: "", texte: "Célébrer les réalisations de l'année et récompenser l'engagement des membres, dans l'élégance et la convivialité.", photos: [] },
-  { slug: "presentation-des-voeux-2027", image: "/img/evenements/presentation-des-voeux-2027.webp", titre: "Présentation des vœux et des activités", debut: "2027-01-02", fin: "2027-01-02", lieu: "Salle Jacqueline Zatloukal", horaires: "12 h – 17 h", texte: "Les orientations et projets 2027 présentés aux membres, pour se mobiliser autour du programme annuel.", photos: [] },
+  { slug: "presentation-des-voeux-2027", image: "/img/evenements/presentation-des-voeux-2027.webp", titre: "Fête des vœux 2027", debut: "2027-01-02", fin: "2027-01-02", lieu: "Noisy-le-Grand", horaires: "9 h – 17 h", tarif: "Dress code : tenue de soirée", texte: "Une journée de partage, de solidarité et de convivialité, avec la présentation des projets 2027.", photos: [] },
   { slug: "galette-2027", image: "/img/activites/reseau-2.webp", titre: "La galette du Haut Conseil", debut: "2027-01-30", fin: "2027-01-30", lieu: "Salle Jacqueline Zatloukal", horaires: "Horaires à définir", tarif: "Participation : 10 €", texte: "Un moment convivial entre membres autour de la galette.", photos: [] },
   { slug: "gala-remise-de-prix-2027", image: "/img/departements/dept-04.webp", titre: "Cérémonie de remise de prix & Gala des Femmes Entrepreneures", debut: "2027-03-20", fin: "2027-03-20", lieu: "Paris 15e", horaires: "19 h – 1 h", adresse: "18–20 rue du Colonel Pierre Avia, 75015 Paris", texte: "Mettre à l'honneur les femmes entrepreneures, valoriser leurs parcours et réunir acteurs économiques et associatifs.", photos: [] },
   { slug: "formation-montage-floral-2027", image: "/img/activites/formation-2.webp", titre: "Formation : montage floral pour événements et maison", debut: "2027-04-24", fin: "2027-04-24", lieu: "Salle Jacqueline Zatloukal", horaires: "12 h – 18 h", texte: "Des compétences pratiques et de nouvelles perspectives d'activité dans l'art floral.", photos: [] },
@@ -214,7 +219,7 @@ export const ACTUALITES: Actualite[] = [
     titre: "Découvrez le programme 2027",
     date: "2026-12-09",
     resume: "Formations, rencontres, gala et marché de Noël : toute l'année du Haut Conseil.",
-    contenu: "Le programme 2027 du HCFCED est en ligne. Au rendez-vous : la présentation des vœux le 2 janvier, la galette le 30 janvier, la cérémonie de remise de prix et le gala des femmes entrepreneures le 20 mars, des formations (art floral, développement d'activité, import, vente et communication), un atelier bien-être, le brunch des femmes entrepreneures, une sortie de trois jours en juillet, le Village rose en octobre et le marché de Noël du 3 au 5 décembre. Retrouvez chaque date dans l'agenda et téléchargez le programme complet en PDF.",
+    contenu: "Le programme 2027 du HCFCED est en ligne. Au rendez-vous : la fête des vœux le 2 janvier, la galette le 30 janvier, la cérémonie de remise de prix et le gala des femmes entrepreneures le 20 mars, des formations (art floral, développement d'activité, import, vente et communication), un atelier bien-être, le brunch des femmes entrepreneures, une sortie de trois jours en juillet, le Village rose en octobre et le marché de Noël du 3 au 5 décembre. Retrouvez chaque date dans l'agenda et téléchargez le programme complet en PDF.",
   },
   {
     slug: "marche-de-noel-paris-bastille",
@@ -228,10 +233,10 @@ export const ACTUALITES: Actualite[] = [
   {
     slug: "presentation-des-voeux-2027",
     image: "/img/actualites/voeux.webp",
-    titre: "Présentation des vœux le 2 janvier",
+    titre: "Fête des vœux le 2 janvier",
     date: "2026-12-03",
-    resume: "Les orientations et projets 2027 présentés aux membres, salle Jacqueline Zatloukal.",
-    contenu: "Le bureau présentera ses vœux, les orientations et les projets 2027 aux membres le samedi 2 janvier 2027, de 12 h à 17 h, salle Jacqueline Zatloukal. Une rencontre pour se mobiliser ensemble autour du programme annuel.",
+    resume: "Une journée de partage, de solidarité et de convivialité à Noisy-le-Grand.",
+    contenu: "La présidente, Mme Ange Boua, et le Haut Conseil vous convient à la Fête des vœux 2027, le samedi 2 janvier 2027, de 9 h à 17 h, à Noisy-le-Grand. Dress code : tenue de soirée. Une journée de partage, de solidarité et de convivialité, avec la présentation des projets de l'année.",
   },
   {
     slug: "publication-journal-officiel",

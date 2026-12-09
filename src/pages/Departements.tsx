@@ -9,7 +9,7 @@ export default function Departements() {
   return (
     <>
       <PageHero eyebrow="Nos départements" title="Des pôles au service de l'action">
-        Six pôles pour agir ensemble. Choisissez-en un pour découvrir son équipe.
+        Onze pôles pour agir ensemble. Choisissez-en un pour découvrir son équipe.
       </PageHero>
       <section className="section">
         <div className="grid3 dept-liste">

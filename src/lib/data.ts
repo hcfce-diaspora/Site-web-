@@ -201,7 +201,7 @@ export const REGLAGES_DEFAUT: Reglages = {
   chiffres: [
     { valeur: "2025", libelle: "Création" },
     { valeur: "6", libelle: "Activités" },
-    { valeur: "6", libelle: "Départements" },
+    { valeur: "11", libelle: "Départements" },
     { valeur: "", libelle: "Membres" }, // vide = nombre de membres présentes sur le site, calculé automatiquement
   ],
   bandeau: "",

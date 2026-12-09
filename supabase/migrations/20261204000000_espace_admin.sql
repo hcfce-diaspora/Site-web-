@@ -705,3 +705,51 @@ insert into public.evenements (slug, titre, debut, fin, description, horaires, i
 select 'journee-octobre-rose-2026', 'Journée Octobre rose', '2026-10-24', '2026-10-24',
   'Ensemble contre le cancer du sein : prévenir, sensibiliser, soutenir.', '13 h – 18 h', '/videos/octobre-rose-2026.webp'
 where not exists (select 1 from public.evenements where slug = 'journee-octobre-rose-2026');
+
+-- 22. Départements (liste validée le 09/12/2026) et Fête des vœux 2027
+update public.departements set publie = false where slug = '02-partenariats-sponsors';
+-- libère les numéros avant renumérotation
+update public.departements set numero = (80 + row_number)::text from (select id as rid, row_number() over (order by numero) from public.departements) r where id = r.rid;
+insert into public.departements (numero, slug, titre, description, couleur, image_url)
+select '01', 'tresorerie', 'Trésorerie', 'Gestion des finances, des cotisations et du budget de l''association.', 'var(--green)', '/img/activites/projets-2.webp'
+where not exists (select 1 from public.departements where slug = 'tresorerie');
+insert into public.departements (numero, slug, titre, description, couleur, image_url)
+select '02', 'evenementiel', 'Événementiel', 'Organisation des rencontres, galas, salons et marchés du Haut Conseil.', 'var(--magenta)', '/img/departements/dept-04.webp'
+where not exists (select 1 from public.departements where slug = 'evenementiel');
+update public.departements set numero = '03', slug = 'actions-sociales-leadership-feminin', titre = 'Commission actions sociales & leadership féminin', description = 'Initiatives solidaires et programmes dédiés à l''autonomie des femmes.', couleur = 'var(--yellow)', image_url = '/img/departements/dept-05.webp', publie = true where slug in ('05-actions-sociales-leadership-feminin', 'actions-sociales-leadership-feminin');
+update public.departements set numero = '04', slug = 'entrepreneuriat-developpement-economique', titre = 'Entrepreneuriat & développement économique', description = 'Accompagnement, mentorat et création d''opportunités économiques.', couleur = 'var(--blue-light)', image_url = '/img/departements/dept-01.webp', publie = true where slug in ('01-entrepreneuriat-developpement-economique', 'entrepreneuriat-developpement-economique');
+update public.departements set numero = '05', slug = 'formation-renforcement-capacites', titre = 'Formation & renforcement des capacités', description = 'Ateliers pratiques, partage d''expertise et montée en compétences.', couleur = 'var(--green)', image_url = '/img/departements/dept-03.webp', publie = true where slug in ('03-formation-renforcement-capacites', 'formation-renforcement-capacites');
+insert into public.departements (numero, slug, titre, description, couleur, image_url)
+select '06', 'communication-relations-publiques', 'Communication & relations publiques', 'Image du Haut Conseil, réseaux sociaux, presse et relations publiques.', 'var(--magenta)', '/img/activites/visibilite-2.webp'
+where not exists (select 1 from public.departements where slug = 'communication-relations-publiques');
+update public.departements set numero = '07', slug = 'culture-evenementiel-diaspora', titre = 'Culturel, événementiel & diaspora', description = 'Rencontres culturelles et valorisation des richesses de la diaspora.', couleur = 'var(--yellow)', image_url = '/img/evenements/marche-de-noel-2026.webp', publie = true where slug in ('04-culture-evenementiel', 'culture-evenementiel-diaspora');
+update public.departements set numero = '08', slug = 'commerce-international-achats-groupes', titre = 'Commerce international & achats groupés', description = 'Import, groupage, achats groupés et ouverture vers de nouveaux marchés.', couleur = 'var(--blue-light)', image_url = '/img/departements/dept-06.webp', publie = true where slug in ('06-commerce-international', 'commerce-international-achats-groupes');
+insert into public.departements (numero, slug, titre, description, couleur, image_url)
+select '09', 'jeunesse-entrepreneuriat-feminin', 'Commission jeunesse & entrepreneuriat féminin', 'Accompagner les jeunes femmes vers l''entrepreneuriat.', 'var(--green)', '/img/activites/formation-2.webp'
+where not exists (select 1 from public.departements where slug = 'jeunesse-entrepreneuriat-feminin');
+insert into public.departements (numero, slug, titre, description, couleur, image_url)
+select '10', 'numerique-innovation', 'Numérique & innovation', 'Outils digitaux, présence en ligne et innovation au service des membres.', 'var(--magenta)', '/img/departements/dept-02.webp'
+where not exists (select 1 from public.departements where slug = 'numerique-innovation');
+insert into public.departements (numero, slug, titre, description, couleur, image_url)
+select '11', 'voyages-mobilite-internationale', 'Voyages & mobilité internationale', 'Missions, voyages d''affaires et sorties entre femmes entrepreneures.', 'var(--yellow)', '/img/activites/international-2.webp'
+where not exists (select 1 from public.departements where slug = 'voyages-mobilite-internationale');
+update public.departements set numero = '01' where slug = 'tresorerie';
+update public.departements set numero = '02' where slug = 'evenementiel';
+update public.departements set numero = '06' where slug = 'communication-relations-publiques';
+update public.departements set numero = '09' where slug = 'jeunesse-entrepreneuriat-feminin';
+update public.departements set numero = '10' where slug = 'numerique-innovation';
+update public.departements set numero = '11' where slug = 'voyages-mobilite-internationale';
+update public.departements set numero = '99' where slug = '02-partenariats-sponsors';
+update public.evenements set titre = 'Fête des vœux 2027', lieu = 'Noisy-le-Grand', horaires = '9 h – 17 h',
+  tarif = 'Dress code : tenue de soirée',
+  description = 'Une journée de partage, de solidarité et de convivialité, avec la présentation des projets 2027.'
+where slug = 'presentation-des-voeux-2027';
+update public.actualites set titre = 'Fête des vœux le 2 janvier',
+  resume = 'Une journée de partage, de solidarité et de convivialité à Noisy-le-Grand.',
+  contenu = 'La présidente, Mme Ange Boua, et le Haut Conseil vous convient à la Fête des vœux 2027, le samedi 2 janvier 2027, de 9 h à 17 h, à Noisy-le-Grand. Dress code : tenue de soirée. Une journée de partage, de solidarité et de convivialité, avec la présentation des projets de l''année.'
+where slug = 'presentation-des-voeux-2027';
+update public.parametres_site
+set donnees = jsonb_set(donnees, '{chiffres}',
+  (select jsonb_agg(case when e->>'libelle' = 'Départements' then jsonb_build_object('valeur', '11', 'libelle', 'Départements') else e end)
+   from jsonb_array_elements(donnees->'chiffres') e))
+where id = 1 and donnees->'chiffres' @> '[{"libelle": "Départements"}]';
