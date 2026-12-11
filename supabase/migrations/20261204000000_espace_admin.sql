@@ -839,3 +839,4 @@ where slug = 'numerique-innovation'
   and not exists (select 1 from public.departement_membres m where m.departement_id = d.id and m.role = 'responsable')
 on conflict (departement_id, membre_slug) do nothing;
 update public.annuaire_membres set ville = 'Vitry-sur-Seine', pays = 'Île-de-France' where slug = 'carole-tchany' and ville is null;
+update public.annuaire_membres set email_pro = 'equipe@tropinutri.fr' where slug = 'carole-tchany' and email_pro is null;
