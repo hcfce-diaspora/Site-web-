@@ -843,3 +843,4 @@ update public.annuaire_membres set email_pro = 'equipe@tropinutri.fr' where slug
 update public.annuaire_membres set reseaux = '[{"nom": "TikTok", "libelle": "@tropinutri", "url": "https://www.tiktok.com/@tropinutri"}, {"nom": "Instagram", "libelle": "@tropinutri", "url": "https://www.instagram.com/tropinutri/"}, {"nom": "Facebook", "libelle": "tropinutri", "url": "https://www.facebook.com/tropinutri"}]'::jsonb where slug = 'carole-tchany' and reseaux = '[]'::jsonb;
 update public.annuaire_membres set whatsapp = '07 45 00 09 78' where slug = 'carole-tchany' and whatsapp is null;
 update public.annuaire_membres set statut = 'Micro-entreprise · Depuis juillet 2026' where slug = 'carole-tchany' and statut = 'Ingénieure informatique';
+update public.annuaire_membres set origine = 'Franco-camerounaise' where slug = 'carole-tchany' and origine is null;
