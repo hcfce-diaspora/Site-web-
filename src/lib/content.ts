@@ -272,6 +272,11 @@ export type Reglages = {
   cotisation_lien: string;
   adhesion_tarif: string;
   reglement_url: string;
+  /** Virement bancaire (saisis dans le tableau de bord, jamais dans le code) */
+  virement_titulaire: string;
+  virement_iban: string;
+  virement_bic: string;
+  virement_banque: string;
   reglement_version: string;
 };
 

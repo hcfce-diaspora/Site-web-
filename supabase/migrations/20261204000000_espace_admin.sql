@@ -795,3 +795,25 @@ where question = 'Combien coûte l''adhésion ?';
 update public.parametres_site set donnees = jsonb_set(donnees, '{adhesion_tarif}',
   '"Adhésion : 100 € · Contribution : 20 € par mois, soit 240 € par an (du 1er janvier au 31 décembre 2027)."')
 where id = 1 and coalesce(donnees->>'adhesion_tarif', '') in ('', 'Cotisation : 10 € par mois pour les événements.');
+
+-- 26. Paiement par virement : la candidate joint la capture de son virement, l'équipe la vérifie
+alter table public.demandes_adhesion add column if not exists justificatif text
+  check (justificatif is null or justificatif ~ '^demandes/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-f0-9-]{8,36}\.(jpg|jpeg|png|webp|pdf)$');
+alter table public.demandes_adhesion add column if not exists paiement text not null default 'a_verifier'
+  check (paiement in ('a_verifier', 'valide', 'refuse'));
+-- Coffre PRIVÉ pour les justificatifs (jamais lisible publiquement)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('justificatifs', 'justificatifs', false, 5242880, array['image/jpeg', 'image/png', 'image/webp', 'application/pdf'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+-- Les visiteuses peuvent seulement DÉPOSER un fichier dans « demandes/ » (ni lire, ni modifier, ni supprimer)
+drop policy if exists justificatifs_depot on storage.objects;
+create policy justificatifs_depot on storage.objects for insert to anon, authenticated
+  with check (bucket_id = 'justificatifs' and name ~ '^demandes/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-f0-9-]{8,36}\.(jpg|jpeg|png|webp|pdf)$');
+-- Seule l'équipe qui traite les adhésions peut les consulter
+drop policy if exists justificatifs_lecture on storage.objects;
+create policy justificatifs_lecture on storage.objects for select to authenticated
+  using (bucket_id = 'justificatifs' and public.a_le_role(array['super_admin', 'bureau', 'secretariat']));
+-- Une candidate ne peut pas se déclarer elle-même « paiement validé »
+drop policy if exists envoi_public on public.demandes_adhesion;
+create policy envoi_public on public.demandes_adhesion for insert to anon, authenticated
+  with check (statut = 'nouvelle' and note_interne is null and traitee_par is null and paiement = 'a_verifier');

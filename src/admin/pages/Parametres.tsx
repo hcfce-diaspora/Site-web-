@@ -40,6 +40,10 @@ const GROUPES: { titre: string; champs: [string, string, "texte" | "long" | "url
       ["adhesion_lien", "Lien de paiement de l'adhésion", "url"],
       ["cotisation_lien", "Lien de paiement de la cotisation", "url"],
       ["adhesion_tarif", "Phrase sur les tarifs (page Adhésion)", "texte"],
+      ["virement_titulaire", "Virement : titulaire du compte", "texte"],
+      ["virement_iban", "Virement : IBAN", "texte"],
+      ["virement_bic", "Virement : BIC", "texte"],
+      ["virement_banque", "Virement : banque (nom et adresse)", "texte"],
     ],
   },
   {

@@ -212,6 +212,10 @@ export const REGLAGES_DEFAUT: Reglages = {
   cotisation_lien: "",
   adhesion_tarif: "Adhésion : 100 € · Contribution : 20 € par mois, soit 240 € par an (du 1er janvier au 31 décembre 2027).",
   reglement_url: "",
+  virement_titulaire: "",
+  virement_iban: "",
+  virement_bic: "",
+  virement_banque: "",
   reglement_version: "",
 };
 
@@ -262,6 +266,10 @@ export function useReglages() {
         cotisation_lien: lien("cotisation_lien"),
         adhesion_tarif: txt("adhesion_tarif"),
         reglement_url: lien("reglement_url"),
+        virement_titulaire: txt("virement_titulaire").slice(0, 80),
+        virement_iban: txt("virement_iban").replace(/[^A-Za-z0-9 ]/g, "").slice(0, 42),
+        virement_bic: txt("virement_bic").replace(/[^A-Za-z0-9]/g, "").slice(0, 11),
+        virement_banque: txt("virement_banque").slice(0, 160),
         reglement_version: typeof d.reglement_version === "string" ? d.reglement_version : "",
       };
     })),

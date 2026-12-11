@@ -5,7 +5,7 @@ import { getSupabase, supabaseActif } from "../lib/supabase";
 export type Field = {
   name: string;
   label: string;
-  type?: "text" | "email" | "tel" | "url" | "textarea" | "select" | "date" | "radio" | "checkboxes";
+  type?: "text" | "email" | "tel" | "url" | "textarea" | "select" | "date" | "radio" | "checkboxes" | "file";
   required?: boolean;
   options?: string[];
   autoComplete?: string;
@@ -15,6 +15,8 @@ export type Field = {
   extra?: boolean;
   /** Titre de partie affiché avant ce champ */
   partie?: string;
+  /** Contenu affiché avant le champ (ex. coordonnées bancaires) */
+  avant?: ReactNode;
 };
 
 /**
@@ -34,6 +36,14 @@ export default function MailForm({ fields, subject, submitLabel, notice, table, 
     const data = Object.fromEntries(fd) as Record<string, string>;
     // Cases à cocher multiples : toutes les valeurs, séparées par des virgules
     fields.filter((f) => f.type === "checkboxes").forEach((f) => (data[f.name] = fd.getAll(f.name).join(", ")));
+    // Fichiers joints (capture du virement) : vérifiés ici, envoyés dans le coffre privé au moment de l'envoi
+    const fichiers = fields.filter((f) => f.type === "file").map((f) => ({ f, fichier: fd.get(f.name) as File | null }));
+    for (const { f, fichier } of fichiers) {
+      if (fichier && fichier.size > 0) {
+        if (!/^(image\/(jpeg|png|webp)|application\/pdf)$/.test(fichier.type)) { alert(`${f.label} : formats acceptés JPG, PNG, WEBP ou PDF.`); return; }
+        if (fichier.size > 5 * 1024 * 1024) { alert(`${f.label} : 5 Mo maximum.`); return; }
+      }
+    }
     // Robot détecté (champ piège rempli ou envoi en moins de 3 secondes) : on fait comme si tout allait bien.
     if (data.site_internet || Date.now() - debut.current < 3000) {
       setEtat("ok");
@@ -51,7 +61,17 @@ export default function MailForm({ fields, subject, submitLabel, notice, table, 
     try {
       const ligne: Record<string, unknown> = { consentement: data.consentement === "on" };
       const reponses: Record<string, string> = {};
+      const sb0 = await getSupabase();
+      for (const { f, fichier } of fichiers) {
+        if (!fichier || fichier.size === 0) continue;
+        const ext = fichier.type === "application/pdf" ? "pdf" : fichier.type.split("/")[1].replace("jpeg", "jpg");
+        const chemin = `demandes/${new Date().toISOString().slice(0, 10)}-${crypto.randomUUID()}.${ext}`;
+        const { error: e2 } = await sb0.storage.from("justificatifs").upload(chemin, fichier, { contentType: fichier.type, upsert: false });
+        if (e2) throw e2;
+        ligne[f.name] = chemin;
+      }
       fields.forEach((f) => {
+        if (f.type === "file") return;
         const v = data[f.name]?.trim() || "";
         if (f.extra) {
           if (v) reponses[f.label.replace(/\s*:?\s*$/, "")] = v.slice(0, 2000);
@@ -94,6 +114,16 @@ export default function MailForm({ fields, subject, submitLabel, notice, table, 
         );
         const partie = f.partie ? <h3 className="form-partie full" key={`p-${f.name}`}>{f.partie}</h3> : null;
         // Choix unique ou multiple : un groupe de cases, sur toute la largeur
+        if (f.type === "file") {
+          return [
+            partie,
+            f.avant ? <div className="full" key={`a-${f.name}`}>{f.avant}</div> : null,
+            <label key={f.name} className="full fichier">
+              {titre}
+              <input name={f.name} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required={f.required} />
+            </label>,
+          ];
+        }
         if (f.type === "radio" || f.type === "checkboxes") {
           return [
             partie,

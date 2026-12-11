@@ -47,6 +47,18 @@ export default function Demandes({ role, notifier }: { role: Role; notifier: (m:
     void charger();
   }
 
+  /** Ouvre la capture du virement via un lien temporaire (10 min) : le coffre reste privé. */
+  async function voirJustificatif(chemin: string) {
+    const fenetre = window.open("", "_blank");
+    const { data, error } = await (await client()).storage.from("justificatifs").createSignedUrl(chemin, 600);
+    if (error || !data) {
+      fenetre?.close();
+      return notifier(erreurLisible(error), false);
+    }
+    if (fenetre) fenetre.location.href = data.signedUrl;
+    else window.location.href = data.signedUrl;
+  }
+
   async function supprimer(d: D) {
     if (!window.confirm(`Supprimer définitivement la demande de ${d.prenom} ${d.nom} ? (droit à l'effacement RGPD)`)) return;
     const { error } = await (await client()).from("demandes_adhesion").delete().eq("id", d.id);
@@ -86,6 +98,7 @@ export default function Demandes({ role, notifier }: { role: Role; notifier: (m:
                 <strong>{d.prenom} {d.nom}</strong>
                 <span>{d.entreprise} · {d.ville}</span>
                 <span className={`a-statut s-${d.statut}`}>{STATUTS[String(d.statut)]}</span>
+                {d.justificatif && d.paiement === "a_verifier" ? <span className="a-statut p-a_verifier">Paiement à vérifier</span> : null}
                 <small>{dateHeure(String(d.created_at))}</small>
               </button>
               {ouverte === d.id && (
@@ -100,6 +113,21 @@ export default function Demandes({ role, notifier }: { role: Role; notifier: (m:
                       Object.entries(d.reponses as Record<string, string>).map(([q, r]) => (
                         <div key={q}><dt>{q}</dt><dd>{r}</dd></div>
                       ))}
+                    <div>
+                      <dt>Paiement</dt>
+                      <dd>
+                        {d.justificatif ? (
+                          <>
+                            <span className={`a-statut p-${d.paiement}`}>{d.paiement === "valide" ? "Validé" : d.paiement === "refuse" ? "Refusé" : "À vérifier"}</span>{" "}
+                            <button className="a-btn a-petit" onClick={() => voirJustificatif(String(d.justificatif))}>Voir la capture</button>{" "}
+                            {d.paiement !== "valide" && <button className="a-btn a-petit a-btn-plein" onClick={() => maj(d, { paiement: "valide" }, "Paiement validé.")}>Valider le paiement</button>}{" "}
+                            {d.paiement !== "refuse" && <button className="a-btn a-petit" onClick={() => maj(d, { paiement: "refuse" }, "Paiement refusé.")}>Refuser</button>}
+                          </>
+                        ) : (
+                          "Aucun justificatif joint"
+                        )}
+                      </dd>
+                    </div>
                     <div><dt>Règlement intérieur</dt><dd>{d.reglement_accepte ? `Lu et accepté${d.reglement_version ? ` (${d.reglement_version})` : ""}` : "—"}</dd></div>
                   </dl>
                   {d.message && <p className="a-message">{d.message}</p>}
