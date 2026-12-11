@@ -24,7 +24,9 @@ export type Field = {
  * Protections : case de consentement obligatoire (RGPD), champ piège invisible contre les robots,
  * délai minimal de saisie. Si la base n'est pas joignable, propose l'envoi par e-mail.
  */
-export default function MailForm({ fields, subject, submitLabel, notice, table, reglement }: { fields: Field[]; subject: (v: Record<string, string>) => string; submitLabel: string; notice?: ReactNode; table: "demandes_adhesion" | "messages_contact"; reglement?: { url: string; version: string } }) {
+export default function MailForm({ fields, subject, submitLabel, notice, table, reglement, etapes }: { fields: Field[]; subject: (v: Record<string, string>) => string; submitLabel: string; notice?: ReactNode; table: "demandes_adhesion" | "messages_contact"; reglement?: { url: string; version: string }; /** Sur téléphone : une partie à la fois */ etapes?: boolean }) {
+  const [etape, setEtape] = useState(0);
+  const formRef = useRef<HTMLFormElement>(null);
   const [etat, setEtat] = useState<"idle" | "envoi" | "ok" | "erreur">("idle");
   const [mailto, setMailto] = useState("");
   const debut = useRef(Date.now());
@@ -102,9 +104,7 @@ export default function MailForm({ fields, subject, submitLabel, notice, table, 
     );
   }
 
-  return (
-    <form className="form" onSubmit={onSubmit} noValidate={false}>
-      {fields.map((f) => {
+  const rendre = (f: Field) => {
         const titre = (
           <span>
             {f.label}
@@ -112,7 +112,7 @@ export default function MailForm({ fields, subject, submitLabel, notice, table, 
             {f.aide && <small className="form-aide">{f.aide}</small>}
           </span>
         );
-        const partie = f.partie ? <h3 className="form-partie full" key={`p-${f.name}`}>{f.partie}</h3> : null;
+        const partie = null;
         // Choix unique ou multiple : un groupe de cases, sur toute la largeur
         if (f.type === "file") {
           return [
@@ -158,12 +158,52 @@ export default function MailForm({ fields, subject, submitLabel, notice, table, 
             )}
           </label>,
         ];
-      })}
+      };
+
+  // Parties du formulaire (un titre « partie » ouvre une nouvelle étape)
+  const groupes: { titre?: string; champs: Field[] }[] = [];
+  fields.forEach((f) => {
+    if (f.partie || !groupes.length) groupes.push({ titre: f.partie, champs: [] });
+    groupes[groupes.length - 1].champs.push(f);
+  });
+  const derniere = groupes.length - 1;
+  const aller = (n: number) => {
+    if (n > etape) {
+      // vérifie les champs de l'étape en cours avant d'avancer
+      const bloc = formRef.current?.querySelector(`[data-etape="${etape}"]`);
+      const champs = Array.from(bloc?.querySelectorAll<HTMLInputElement>("input, select, textarea") ?? []);
+      for (const c of champs) if (!c.reportValidity()) return;
+    }
+    setEtape(n);
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return (
+    <form ref={formRef} className={`form${etapes ? " form-etapes" : ""}`} data-derniere={etape === derniere} onSubmit={onSubmit} noValidate={false}>
+      {etapes && groupes.length > 1 && (
+        <div className="etapes-barre full" aria-hidden="true">
+          <span>Étape {etape + 1} sur {groupes.length}{groupes[etape].titre ? ` · ${groupes[etape].titre}` : ""}</span>
+          <i><b style={{ width: `${((etape + 1) / groupes.length) * 100}%` }} /></i>
+        </div>
+      )}
+      {groupes.map((g, k) => (
+        <div key={k} className={`etape${k === etape ? " active" : ""}`} data-etape={k}>
+          {g.titre && <h3 className="form-partie full">{g.titre}</h3>}
+          {g.champs.map(rendre)}
+        </div>
+      ))}
       {/* Champ piège : invisible pour les personnes, rempli par les robots */}
       <label className="hp" aria-hidden="true">
         Site internet
         <input name="site_internet" tabIndex={-1} autoComplete="off" />
       </label>
+      {etapes && groupes.length > 1 && (
+        <div className="etapes-nav full">
+          {etape > 0 && <button type="button" className="btn btn-ghost" onClick={() => aller(etape - 1)}>← Précédent</button>}
+          {etape < derniere && <button type="button" className="btn btn-plein" onClick={() => aller(etape + 1)}>Suivant →</button>}
+        </div>
+      )}
+      <div className="fin full">
       {reglement && (
         <label className="consent full">
           <input type="checkbox" name="reglement" required />
@@ -187,6 +227,7 @@ export default function MailForm({ fields, subject, submitLabel, notice, table, 
             L'envoi n'a pas abouti. Réessayez dans un instant ou <a href={mailto}>envoyez-nous un e-mail</a>.
           </p>
         )}
+      </div>
       </div>
     </form>
   );

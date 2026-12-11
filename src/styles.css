@@ -1531,3 +1531,23 @@ h1 em {
 .form .fichier input[type="file"]:hover { border-color: var(--magenta); }
 .form .virement { margin: 0; box-shadow: none; background: #f8f9fd; }
 .form .copier { width: auto; min-height: 0; padding: 0.15rem 0.7rem; font-size: 0.8rem; font-weight: 500; border: 1px solid var(--line); background: #fff; color: var(--text); box-shadow: none; }
+
+/* Formulaire en étapes : sur ordinateur tout est visible ; sur téléphone, une partie à la fois */
+.form .etape, .form .fin { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.etapes-barre, .etapes-nav { display: none; }
+@media (max-width: 760px) {
+  .form { grid-template-columns: 1fr; }
+  .form .etape, .form .fin { grid-template-columns: 1fr; }
+  .form-etapes .etape:not(.active) { display: none; }
+  .form-etapes[data-derniere="false"] .fin { display: none; }
+  .form-etapes .etapes-barre { display: grid; gap: 0.45rem; font-size: 0.9rem; font-weight: 600; color: var(--magenta); }
+  .etapes-barre i { display: block; height: 6px; border-radius: 6px; background: #eceef4; overflow: hidden; }
+  .etapes-barre b { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--green), var(--magenta)); transition: width 0.4s ease; }
+  .form-etapes .etapes-nav { display: flex; justify-content: space-between; gap: 0.8rem; }
+  .etapes-nav .btn { flex: 1; justify-content: center; }
+  .form-etapes .form-partie { border-top: 0; padding-top: 0; margin-top: 0; }
+}
+/* Page Adhésion : le formulaire en avant */
+.adh-form { padding-top: 1.5rem !important; }
+.form-etapes { scroll-margin-top: 96px; }
+.etapes-nav .btn { white-space: nowrap; display: inline-flex; align-items: center; }
