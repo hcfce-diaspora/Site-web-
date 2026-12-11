@@ -1505,3 +1505,17 @@ h1 em {
 .ap-photo { position: relative; min-height: 440px; }
 .ap-photo img { position: absolute; inset: 0; min-height: 0; }
 @media (max-width: 900px) { .ap-photo { min-height: 360px; } .ap-photo img { height: 100%; } }
+/* Questionnaire d'adhésion */
+.form-partie { margin: 1.2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 1.15rem; color: var(--magenta); }
+.form-partie:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.form-aide { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted, #6b6b70); margin-top: 0.15rem; }
+.form-choix { border: 0; padding: 0; margin: 0; }
+.form-choix legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
+.form-choix > div { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.form-choix label { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; font-weight: 500; }
+.form-choix label:has(input:checked) { border-color: var(--magenta); background: rgba(176, 59, 138, 0.07); }
+.form-choix input { accent-color: var(--magenta); margin: 0; }
+.paiement-prix { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; color: var(--magenta); margin: 0 0 0.4rem !important; line-height: 1; }
+.form .form-choix label { display: inline-flex; flex-direction: row; align-items: center; gap: 0.45rem; white-space: nowrap; width: auto; }
+.form .form-choix input { width: auto; min-height: 0; height: auto; padding: 0; flex: none; }
+@media (max-width: 599px) { .form .form-choix label { white-space: normal; } }

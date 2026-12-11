@@ -2,7 +2,20 @@ import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { SITE } from "../lib/site";
 import { getSupabase, supabaseActif } from "../lib/supabase";
 
-export type Field = { name: string; label: string; type?: "text" | "email" | "tel" | "url" | "textarea" | "select"; required?: boolean; options?: string[]; autoComplete?: string };
+export type Field = {
+  name: string;
+  label: string;
+  type?: "text" | "email" | "tel" | "url" | "textarea" | "select" | "date" | "radio" | "checkboxes";
+  required?: boolean;
+  options?: string[];
+  autoComplete?: string;
+  /** Aide affichée sous le libellé */
+  aide?: string;
+  /** Réponse rangée dans la colonne « reponses » (questionnaire d'adhésion) plutôt que dans une colonne dédiée */
+  extra?: boolean;
+  /** Titre de partie affiché avant ce champ */
+  partie?: string;
+};
 
 /**
  * Formulaire du site : enregistre la demande dans la base Supabase (table indiquée).
@@ -17,7 +30,10 @@ export default function MailForm({ fields, subject, submitLabel, notice, table, 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const fd = new FormData(form);
+    const data = Object.fromEntries(fd) as Record<string, string>;
+    // Cases à cocher multiples : toutes les valeurs, séparées par des virgules
+    fields.filter((f) => f.type === "checkboxes").forEach((f) => (data[f.name] = fd.getAll(f.name).join(", ")));
     // Robot détecté (champ piège rempli ou envoi en moins de 3 secondes) : on fait comme si tout allait bien.
     if (data.site_internet || Date.now() - debut.current < 3000) {
       setEtat("ok");
@@ -33,8 +49,15 @@ export default function MailForm({ fields, subject, submitLabel, notice, table, 
     }
     setEtat("envoi");
     try {
-      const ligne: Record<string, string | boolean | null> = { consentement: data.consentement === "on" };
-      fields.forEach((f) => (ligne[f.name] = data[f.name]?.trim() || null));
+      const ligne: Record<string, unknown> = { consentement: data.consentement === "on" };
+      const reponses: Record<string, string> = {};
+      fields.forEach((f) => {
+        const v = data[f.name]?.trim() || "";
+        if (f.extra) {
+          if (v) reponses[f.label.replace(/\s*:?\s*$/, "")] = v.slice(0, 2000);
+        } else ligne[f.name] = v || null;
+      });
+      if (Object.keys(reponses).length) ligne.reponses = reponses;
       if (reglement) {
         ligne.reglement_accepte = data.reglement === "on";
         ligne.reglement_version = reglement.version || null;
@@ -61,26 +84,51 @@ export default function MailForm({ fields, subject, submitLabel, notice, table, 
 
   return (
     <form className="form" onSubmit={onSubmit} noValidate={false}>
-      {fields.map((f) => (
-        <label key={f.name} className={f.type === "textarea" ? "full" : undefined}>
+      {fields.map((f) => {
+        const titre = (
           <span>
             {f.label}
             {f.required && <em aria-hidden="true"> *</em>}
+            {f.aide && <small className="form-aide">{f.aide}</small>}
           </span>
-          {f.type === "textarea" ? (
-            <textarea name={f.name} required={f.required} rows={5} maxLength={3000} />
-          ) : f.type === "select" ? (
-            <select name={f.name} required={f.required} defaultValue="">
-              <option value="" disabled>Choisir…</option>
-              {f.options!.map((o) => (
-                <option key={o}>{o}</option>
-              ))}
-            </select>
-          ) : (
-            <input name={f.name} type={f.type ?? "text"} required={f.required} autoComplete={f.autoComplete} maxLength={f.type === "url" ? 300 : 200} />
-          )}
-        </label>
-      ))}
+        );
+        const partie = f.partie ? <h3 className="form-partie full" key={`p-${f.name}`}>{f.partie}</h3> : null;
+        // Choix unique ou multiple : un groupe de cases, sur toute la largeur
+        if (f.type === "radio" || f.type === "checkboxes") {
+          return [
+            partie,
+            <fieldset key={f.name} className="form-choix full">
+              <legend>{titre}</legend>
+              <div>
+                {f.options!.map((o, k) => (
+                  <label key={o}>
+                    <input type={f.type === "radio" ? "radio" : "checkbox"} name={f.name} value={o} required={f.type === "radio" && f.required && k === 0} />
+                    <span>{o}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>,
+          ];
+        }
+        return [
+          partie,
+          <label key={f.name} className={f.type === "textarea" ? "full" : undefined}>
+            {titre}
+            {f.type === "textarea" ? (
+              <textarea name={f.name} required={f.required} rows={4} maxLength={2000} />
+            ) : f.type === "select" ? (
+              <select name={f.name} required={f.required} defaultValue="">
+                <option value="" disabled>Choisir…</option>
+                {f.options!.map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            ) : (
+              <input name={f.name} type={f.type ?? "text"} required={f.required} autoComplete={f.autoComplete} maxLength={f.type === "url" ? 300 : 200} />
+            )}
+          </label>,
+        ];
+      })}
       {/* Champ piège : invisible pour les personnes, rempli par les robots */}
       <label className="hp" aria-hidden="true">
         Site internet

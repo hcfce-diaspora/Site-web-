@@ -210,7 +210,7 @@ export const REGLAGES_DEFAUT: Reglages = {
   don_lien_5: "",
   adhesion_lien: "",
   cotisation_lien: "",
-  adhesion_tarif: "Cotisation : 10 € par mois pour les événements.",
+  adhesion_tarif: "Adhésion : 100 € · Contribution : 20 € par mois, soit 240 € par an (du 1er janvier au 31 décembre 2027).",
   reglement_url: "",
   reglement_version: "",
 };

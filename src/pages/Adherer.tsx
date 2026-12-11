@@ -10,15 +10,15 @@ const AVANTAGES = [
   { t: "Des opportunités", d: "Partenariats et nouveaux marchés." },
 ];
 
-const ETAPES = ["Vous envoyez votre demande", "Le bureau l'étudie et vous contacte", "Vous réglez en ligne", "Bienvenue dans le réseau !"];
+const ETAPES = ["Vous remplissez le questionnaire", "Le bureau étudie votre candidature", "Vous recevez les modalités de paiement", "Bienvenue dans le réseau !"];
 
 /** Adhésion et paiement : avantages, étapes, paiement en ligne, règlement intérieur, FAQ, demande d'adhésion. */
 export default function Adherer() {
   const FAQ = useFaq();
   const R = useReglages();
   const paiements = [
-    { t: "Adhésion", d: "Pour devenir membre du réseau.", lien: R.adhesion_lien, btn: "Régler mon adhésion" },
-    { t: "Cotisation", d: "Pour participer aux événements.", lien: R.cotisation_lien, btn: "Régler ma cotisation" },
+    { t: "Adhésion", prix: "100 €", d: "Une seule fois. Comprend l'écharpe, le couvre-chef et la carte de membre.", lien: R.adhesion_lien, btn: "Régler mon adhésion" },
+    { t: "Contribution", prix: "20 € / mois", d: "Soit 240 € par an, payable en 1, 2, 3 ou 4 fois. Période : du 1er janvier au 31 décembre 2027.", lien: R.cotisation_lien, btn: "Régler ma contribution" },
   ];
   return (
     <>
@@ -51,6 +51,7 @@ export default function Adherer() {
           {paiements.map((p) => (
             <article className="paiement reveal" key={p.t}>
               <h3>{p.t}</h3>
+              <p className="paiement-prix">{p.prix}</p>
               <p>{p.d}</p>
               {p.lien ? (
                 <a className="btn btn-plein" href={p.lien} target="_blank" rel="noopener noreferrer">{p.btn}</a>
@@ -90,23 +91,32 @@ export default function Adherer() {
       </section>
       <section className="section" id="demande">
         <div className="panel reveal">
-          <h2>Votre demande d'adhésion</h2>
+          <h2>Questionnaire d'adhésion</h2>
+          <p className="muted">Le HCFCED œuvre pour la promotion du leadership féminin et de l'entrepreneuriat. Après examen de votre candidature, les modalités de paiement vous seront communiquées.</p>
           <MailForm
             subject={(v) => `Demande d'adhésion — ${v.prenom ?? ""} ${v.nom ?? ""}`.trim()}
             table="demandes_adhesion"
-            submitLabel="Envoyer ma demande"
+            submitLabel="Envoyer ma candidature"
             reglement={R.reglement_url ? { url: R.reglement_url, version: R.reglement_version } : undefined}
             fields={[
-              { name: "prenom", label: "Prénom", required: true, autoComplete: "given-name" },
+              { name: "prenom", label: "Prénom(s)", required: true, autoComplete: "given-name", partie: "Vous" },
               { name: "nom", label: "Nom", required: true, autoComplete: "family-name" },
-              { name: "email", label: "E-mail", type: "email", required: true, autoComplete: "email" },
-              { name: "telephone", label: "Téléphone", type: "tel", autoComplete: "tel" },
-              { name: "entreprise", label: "Entreprise ou projet", required: true, autoComplete: "organization" },
-              { name: "secteur", label: "Secteur d'activité", required: true },
-              { name: "ville", label: "Ville et pays d'activité", required: true },
-              { name: "attentes", label: "Vos attentes", type: "select", required: true, options: ["Réseau", "Accompagnement", "Événements", "Visibilité", "Tout cela à la fois"] },
-              { name: "site_web", label: "Site professionnel (facultatif)", type: "url" },
-              { name: "message", label: "Quelques mots sur vous", type: "textarea" },
+              { name: "date_naissance", label: "Date de naissance", type: "date", required: true, extra: true },
+              { name: "nationalite", label: "Nationalité", required: true, extra: true },
+              { name: "pays", label: "Pays de résidence", required: true, autoComplete: "country-name", extra: true },
+              { name: "ville", label: "Ville de résidence", required: true, autoComplete: "address-level2" },
+              { name: "email", label: "Adresse e-mail", type: "email", required: true, autoComplete: "email" },
+              { name: "telephone", label: "Numéro de téléphone (WhatsApp)", type: "tel", required: true, autoComplete: "tel" },
+              { name: "profession", label: "Profession / fonction actuelle", required: true, autoComplete: "organization-title", extra: true, partie: "Votre activité" },
+              { name: "entreprise", label: "Nom de votre entreprise / organisation", required: true, autoComplete: "organization" },
+              { name: "secteur", label: "Secteur d'activité", type: "select", required: true, options: ["Commerce", "Entrepreneuriat", "Immobilier", "Beauté / Mode", "Technologie", "Formation / Coaching", "Santé", "Finance", "Autre"] },
+              { name: "anciennete", label: "Depuis combien d'années êtes-vous entrepreneure ?", type: "radio", options: ["Moins de 1 an", "1 à 3 ans", "3 à 5 ans", "Plus de 5 ans"], extra: true },
+              { name: "message", label: "Pourquoi souhaitez-vous rejoindre le HCFCED ?", type: "textarea", required: true, partie: "Votre projet" },
+              { name: "projet", label: "Êtes-vous débutante ou souhaitez-vous vous lancer en entrepreneuriat ?", aide: "Si oui, exposez-nous votre idée.", type: "textarea", extra: true },
+              { name: "attentes", label: "Quelles sont vos attentes en rejoignant le réseau ?", type: "textarea", required: true },
+              { name: "activites", label: "Seriez-vous intéressée par les activités suivantes ?", type: "checkboxes", options: ["Conférences", "Événements de networking", "Panels et formations", "Projets entrepreneuriaux", "Représentation internationale", "Actions solidaires", "Mentorat"], extra: true },
+              { name: "frais_lus", label: "Avez-vous pris connaissance des frais d'adhésion ?", aide: "Adhésion 100 € · contribution 20 € par mois, soit 240 € par an.", type: "radio", required: true, options: ["Oui", "Non"], extra: true, partie: "Engagement" },
+              { name: "confirmation", label: "Je confirme ma volonté de rejoindre le Haut Conseil des Femmes Cheffes d'Entreprise de la Diaspora (HCFCED).", type: "radio", required: true, options: ["Oui"], extra: true },
             ]}
             notice={<>Vos informations servent uniquement à traiter votre demande. Voir la <Link to="/confidentialite">politique de confidentialité</Link>.</>}
           />

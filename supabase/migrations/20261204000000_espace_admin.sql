@@ -784,3 +784,14 @@ update storage.buckets
 set allowed_mime_types = array['image/webp', 'image/jpeg', 'image/png', 'application/pdf', 'video/mp4'],
     file_size_limit = 20971520
 where id = 'medias';
+
+-- 25. Questionnaire d'adhésion (reprend le formulaire Google) : réponses complémentaires, attentes en texte libre, nouveaux tarifs
+alter table public.demandes_adhesion add column if not exists reponses jsonb
+  check (reponses is null or (jsonb_typeof(reponses) = 'object' and pg_column_size(reponses) <= 16000));
+alter table public.demandes_adhesion drop constraint if exists demandes_adhesion_attentes_check;
+alter table public.demandes_adhesion add constraint demandes_adhesion_attentes_check check (char_length(attentes) <= 2000);
+update public.faq set reponse = 'L''adhésion coûte 100 € une seule fois (écharpe, couvre-chef et carte de membre). La contribution est de 20 € par mois, soit 240 € par an, payable en 1, 2, 3 ou 4 fois.'
+where question = 'Combien coûte l''adhésion ?';
+update public.parametres_site set donnees = jsonb_set(donnees, '{adhesion_tarif}',
+  '"Adhésion : 100 € · Contribution : 20 € par mois, soit 240 € par an (du 1er janvier au 31 décembre 2027)."')
+where id = 1 and coalesce(donnees->>'adhesion_tarif', '') in ('', 'Cotisation : 10 € par mois pour les événements.');

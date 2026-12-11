@@ -127,7 +127,7 @@ export const VIDEOS = [
 /** Questions fréquentes (page Adhérer) : répondent aux recherches courantes sur Google. */
 export const FAQ = [
   { q: "Qui peut adhérer ?", r: "Les femmes chefs d'entreprise et porteuses de projet, de tout secteur." },
-  { q: "Combien coûte l'adhésion ?", r: "10 € par mois pour les événements. La cotisation annuelle est fixée par l'assemblée générale." },
+  { q: "Combien coûte l'adhésion ?", r: "L'adhésion coûte 100 € une seule fois (écharpe, couvre-chef et carte de membre). La contribution est de 20 € par mois, soit 240 € par an, payable en 1, 2, 3 ou 4 fois." },
   { q: "Le réseau est-il réservé à un pays ?", r: "Non. Le réseau est ouvert aux femmes entrepreneures de toute la diaspora, où qu'elles vivent." },
 ];
 
