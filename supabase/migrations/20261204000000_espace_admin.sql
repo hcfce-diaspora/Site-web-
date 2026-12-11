@@ -840,3 +840,4 @@ where slug = 'numerique-innovation'
 on conflict (departement_id, membre_slug) do nothing;
 update public.annuaire_membres set ville = 'Vitry-sur-Seine', pays = 'Île-de-France' where slug = 'carole-tchany' and ville is null;
 update public.annuaire_membres set email_pro = 'equipe@tropinutri.fr' where slug = 'carole-tchany' and email_pro is null;
+update public.annuaire_membres set reseaux = '[{"nom": "TikTok", "libelle": "@tropinutri", "url": "https://www.tiktok.com/@tropinutri"}, {"nom": "Instagram", "libelle": "@tropinutri", "url": "https://www.instagram.com/tropinutri/"}, {"nom": "Facebook", "libelle": "tropinutri", "url": "https://www.facebook.com/tropinutri"}]'::jsonb where slug = 'carole-tchany' and reseaux = '[]'::jsonb;

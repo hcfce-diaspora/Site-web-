@@ -275,7 +275,23 @@
     "telephone": "",
     "whatsapp": "",
     "email": "equipe@tropinutri.fr",
-    "reseaux": [],
+    "reseaux": [
+      {
+        "nom": "TikTok",
+        "libelle": "@tropinutri",
+        "url": "https://www.tiktok.com/@tropinutri"
+      },
+      {
+        "nom": "Instagram",
+        "libelle": "@tropinutri",
+        "url": "https://www.instagram.com/tropinutri/"
+      },
+      {
+        "nom": "Facebook",
+        "libelle": "tropinutri",
+        "url": "https://www.facebook.com/tropinutri"
+      }
+    ],
     "photo": "/img/membres/carole-tchany.webp",
     "galerie": [
       "/img/membres/carole-tchany/1.webp"
