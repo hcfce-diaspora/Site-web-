@@ -817,3 +817,24 @@ create policy justificatifs_lecture on storage.objects for select to authenticat
 drop policy if exists envoi_public on public.demandes_adhesion;
 create policy envoi_public on public.demandes_adhesion for insert to anon, authenticated
   with check (statut = 'nouvelle' and note_interne is null and traitee_par is null and paiement = 'a_verifier');
+
+-- 27. Nouvelle membre : Carole Tchany (TropiNutri), responsable du département Numérique & innovation
+insert into public.annuaire_membres
+  (slug, nom, photo_url, titre, entreprise, secteur, categorie, ville, pays, origine, statut, resume, bio, activites, services,
+   site_url, reseaux, galerie, consentement, publie, ordre)
+values ('carole-tchany', 'Carole Tchany', '/img/membres/carole-tchany.webp', 'Fondatrice de TropiNutri · Responsable Information et Transformation Numérique', 'TropiNutri', 'Nutrition & innovation numérique', 'Restauration & alimentation',
+  null, null, null, 'Ingénieure informatique', 'Plateforme de nutrition africaine et antillaise : plus de 1 000 recettes équilibrées, conseils et accompagnement, au service du bien-être.', 'Carole Tchany, ingénieure informatique de formation et entrepreneure engagée, place l''innovation numérique, la nutrition et la valorisation du patrimoine culinaire africain et antillais au cœur de ses projets.
+
+À travers ses engagements associatifs et entrepreneuriaux, elle œuvre pour faire du numérique un levier de transformation, promouvoir une alimentation plus équilibrée et préserver les richesses culinaires et culturelles. Deux engagements complémentaires, une même vision : innover, transmettre et contribuer au bien-être des populations.
+
+Ses ambitions : faire de TropiNutri un acteur de référence de la nutrition africaine et antillaise à l''échelle internationale, développer des partenariats avec les écoles, associations, institutions et professionnels de santé, organiser des ateliers de sensibilisation auprès des familles et des jeunes générations, et rapprocher nutrition, culture et bien-être par des solutions innovantes.
+
+Sa conviction : nous ne devrions jamais avoir à choisir entre notre culture et notre santé. Préserver nos traditions culinaires et adopter une alimentation équilibrée sont deux ambitions parfaitement compatibles.',
+  '[{"nom": "TropiNutri", "statut": "Nutrition africaine et antillaise & innovation digitale", "description": "Une plateforme dédiée à la nutrition africaine et antillaise, pour mieux manger sans renoncer aux saveurs, aux traditions et à l''identité de sa cuisine : plus de 1 000 recettes revisitées pour une alimentation plus équilibrée, des conseils pratiques de cuisson et des visuels pour composer des assiettes adaptées à ses objectifs. Vision : faire rayonner TropiNutri à l''international et rendre l''alimentation équilibrée accessible à tous, dans le respect des cultures culinaires.", "services": ["Recettes africaines et antillaises équilibrées", "Conseils nutritionnels et alimentaires", "Accompagnement vers de meilleures habitudes alimentaires", "Objectifs de perte de poids et de prise de masse musculaire", "Sensibilisation à l''équilibre alimentaire", "Ateliers pédagogiques et actions de prévention", "Solutions numériques dédiées à la nutrition", "Partenariats autour de plats équilibrés"], "zone": "France et international, en ligne", "contact": "www.tropinutri.fr"}, {"nom": "HCFCE Diaspora", "statut": "Engagement associatif & transformation numérique", "description": "Responsable du département Information et Transformation Numérique : elle contribue à la réflexion et au développement des initiatives numériques de l''association, pour favoriser l''innovation, la modernisation et le rayonnement de ses actions.", "services": ["Information et communication numérique", "Transformation digitale", "Innovation et développement de projets", "Accompagnement des initiatives associatives", "Valorisation des outils numériques", "Rayonnement des actions du HCFCE"], "zone": "", "contact": ""}]'::jsonb, array['Recettes africaines et antillaises équilibrées', 'Conseils nutritionnels et alimentaires', 'Accompagnement vers de meilleures habitudes alimentaires', 'Objectifs de perte de poids et de prise de masse musculaire', 'Transformation digitale', 'Innovation numérique']::text[], 'https://www.tropinutri.fr', '[]'::jsonb,
+  array['/img/membres/carole-tchany/1.webp']::text[], true, true, 17)
+on conflict (slug) do nothing;
+insert into public.departement_membres (departement_id, membre_slug, role, ordre)
+select id, 'carole-tchany', 'responsable', 0 from public.departements d
+where slug = 'numerique-innovation'
+  and not exists (select 1 from public.departement_membres m where m.departement_id = d.id and m.role = 'responsable')
+on conflict (departement_id, membre_slug) do nothing;

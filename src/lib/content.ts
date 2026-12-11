@@ -65,7 +65,7 @@ export const DEPARTEMENTS: Departement[] = [
   { n: "06", slug: "culture-evenementiel-diaspora", image: "/img/departements/dept-04.webp", titre: "Culturel, événementiel & diaspora", texte: "Organisation des rencontres, galas, salons et marchés, et valorisation des richesses de la diaspora.", couleur: "var(--yellow)", actions: [], equipe: resp("saly-keita") },
   { n: "07", slug: "commerce-international-achats-groupes", image: "/img/departements/dept-06.webp", titre: "Commerce international & achats groupés", texte: "Import, groupage, achats groupés et ouverture vers de nouveaux marchés.", couleur: "var(--blue-light)", actions: [], equipe: resp("manuela-pokou") },
   { n: "08", slug: "jeunesse-entrepreneuriat-feminin", image: "/img/activites/formation-2.webp", titre: "Commission jeunesse & entrepreneuriat féminin", texte: "Accompagner les jeunes femmes vers l'entrepreneuriat.", couleur: "var(--green)", actions: [], equipe: [] },
-  { n: "09", slug: "numerique-innovation", image: "/img/departements/dept-02.webp", titre: "Numérique & innovation", texte: "Outils digitaux, présence en ligne et innovation au service des membres.", couleur: "var(--magenta)", actions: [], equipe: [] },
+  { n: "09", slug: "numerique-innovation", image: "/img/departements/dept-02.webp", titre: "Numérique & innovation", texte: "Outils digitaux, présence en ligne et innovation au service des membres.", couleur: "var(--magenta)", actions: [], equipe: resp("carole-tchany") },
   { n: "10", slug: "voyages-mobilite-internationale", image: "/img/activites/international-2.webp", titre: "Voyages & mobilité internationale", texte: "Missions, voyages d'affaires et sorties entre femmes entrepreneures.", couleur: "var(--yellow)", actions: [], equipe: [] },
 ];
 
