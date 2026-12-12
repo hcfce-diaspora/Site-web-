@@ -47,9 +47,7 @@ export default function Departement() {
                 <Link to={`/membres/${rp.slug}`} className="btn btn-ghost">Voir sa page</Link>
               </div>
             </article>
-          ) : (
-            <p className="panel muted reveal">La responsable de ce département sera bientôt annoncée.</p>
-          )}
+          ) : null}
         </div>
         <div className="dept-colonne">
           {d.mission && (

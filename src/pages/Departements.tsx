@@ -28,6 +28,7 @@ export default function Departements() {
                 {!d.image && <span className="num">{d.n}</span>}
                 <h3>{d.titre}</h3>
                 <p>{d.texte}</p>
+                {resp && (
                 <div className="dept-resp">
                   {resp ? (
                     <>
@@ -37,10 +38,9 @@ export default function Departements() {
                         <strong>{resp.nom}</strong>
                       </span>
                     </>
-                  ) : (
-                    <span>Responsable à venir</span>
-                  )}
+                  ) : null}
                 </div>
+                )}
                 <span className="dept-plus">
                   {n > 0 ? `${n} membre${n > 1 ? "s" : ""} · ` : ""}Voir le département →
                 </span>

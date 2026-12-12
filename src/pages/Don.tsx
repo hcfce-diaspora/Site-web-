@@ -47,7 +47,7 @@ export default function Don() {
             </>
           ) : (
             <>
-              <p>Le don en ligne ouvre très prochainement. En attendant, écrivez-nous pour soutenir nos actions.</p>
+              <p>Pour soutenir nos actions, écrivez-nous : nous vous indiquerons comment faire un don.</p>
               <Link className="btn btn-plein don-btn" to="/contact">Je soutiens le HCFCED</Link>
             </>
           )}

@@ -8,6 +8,8 @@ const EMPLACEMENTS = 6;
 export default function Partners({ titre = "Ils nous accompagnent", cta = true }: { titre?: string; cta?: boolean }) {
   const PARTENAIRES = usePartenaires();
   const vides = PARTENAIRES.length === 0;
+  // Aucun partenaire publié : la section ne s'affiche pas (pas d'emplacements vides)
+  if (vides) return null;
   const items: Partenaire[] = vides ? Array.from({ length: EMPLACEMENTS }, (_, i) => ({ nom: `Emplacement ${i + 1}`, categorie: "partenaire" as const })) : PARTENAIRES;
   // Grille fixe, sans défilement : tous les logos visibles d'un coup d'œil.
   const piste = items;

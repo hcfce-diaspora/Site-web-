@@ -28,7 +28,6 @@ export default function Galerie() {
             </button>
           ))}
         </div>
-        <p className="muted center-text">Les photos des prochains événements seront ajoutées ici.</p>
       </section>
       <section className="section">
         <h2 className="reveal">En vidéo</h2>

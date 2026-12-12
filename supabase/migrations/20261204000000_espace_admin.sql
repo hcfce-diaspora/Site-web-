@@ -844,3 +844,6 @@ update public.annuaire_membres set reseaux = '[{"nom": "TikTok", "libelle": "@tr
 update public.annuaire_membres set whatsapp = '07 45 00 09 78' where slug = 'carole-tchany' and whatsapp is null;
 update public.annuaire_membres set statut = 'Micro-entreprise · Depuis juillet 2026' where slug = 'carole-tchany' and statut = 'Ingénieure informatique';
 update public.annuaire_membres set origine = 'Franco-camerounaise' where slug = 'carole-tchany' and origine is null;
+-- 28. Plus de textes d'attente sur le site (« Lieu à venir », « Horaires à définir »…)
+update public.evenements set lieu = null where lieu in ('Lieu à venir', 'Lieu à préciser', 'Lieu à définir');
+update public.evenements set horaires = null where horaires in ('Horaires à venir', 'Horaires à préciser', 'Horaires à définir');
