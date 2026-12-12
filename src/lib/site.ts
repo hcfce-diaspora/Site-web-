@@ -4,8 +4,8 @@
  * Pour modifier une coordonnée ou un lien, il suffit de changer la valeur ici.
  */
 export const SITE = {
-  /** Adresse définitive du site (à ajuster au branchement du nom de domaine). */
-  url: "https://hcfced.org",
+  /** Adresse définitive du site (nom de domaine acheté chez LWS, relié à Vercel). */
+  url: "https://hcfce-diaspora.fr",
   /**
    * Indexation Google : false pendant le développement (le site n'apparaît pas dans Google).
    * Passer à true le jour de la mise en ligne sur le vrai nom de domaine.

@@ -16,7 +16,7 @@ function telechargerIcs(e: { slug: string; titre: string; debut: string; fin: st
   const esc = (t: string) => t.replace(/[\;,]/g, (c) => `\\${c}`).replace(/\n/g, "\\n");
   const ics = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//HCFCED//Agenda//FR", "BEGIN:VEVENT",
-    `UID:${e.slug}@hcfced.org`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+    `UID:${e.slug}@hcfce-diaspora.fr`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
     `DTSTART;VALUE=DATE:${j(e.debut)}`, `DTEND;VALUE=DATE:${j(lendemain(e.fin))}`,
     `SUMMARY:${esc(e.titre)}`, `DESCRIPTION:${esc(e.texte)}`, `LOCATION:${esc(e.adresse || e.lieu)}`,
     `URL:${SITE.url}/evenements/${e.slug}`, "END:VEVENT", "END:VCALENDAR",
