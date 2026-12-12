@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import { useReglages } from "../lib/data";
+import Virement from "../components/Virement";
 
 const UTILITE = [
   { t: "Former", d: "Des ateliers accessibles à toutes." },
@@ -36,11 +37,25 @@ export default function Don() {
               <a className="btn btn-plein don-btn" href={libre} target="_blank" rel="noopener noreferrer">Je soutiens le HCFCED</a>
               <p className="muted">Paiement sécurisé sur une plateforme dédiée aux associations. Vous recevez une confirmation par e-mail.</p>
             </>
+          ) : R.virement_iban ? (
+            <>
+              <div className="don-montants">
+                <div className="don-choix"><strong>5 €</strong><span>Un geste simple</span></div>
+                <div className="don-choix"><strong>Libre</strong><span>Le montant de votre choix</span></div>
+              </div>
+              <a className="btn btn-plein don-btn" href="#virement-don">Je soutiens le HCFCED</a>
+            </>
           ) : (
             <>
               <p>Le don en ligne ouvre très prochainement. En attendant, écrivez-nous pour soutenir nos actions.</p>
               <Link className="btn btn-plein don-btn" to="/contact">Je soutiens le HCFCED</Link>
             </>
+          )}
+          {R.virement_iban && (
+            <div id="virement-don" className="don-virement">
+              <Virement titre="Faire un don par virement" montants="5 € ou le montant de votre choix." libelle="« Don HCFCED », suivi de votre nom" />
+              <p className="muted">Merci ! Pour recevoir un mot de remerciement, envoyez-nous la capture de votre virement par la page <Link to="/contact">Contact</Link>.</p>
+            </div>
           )}
         </div>
       </section>

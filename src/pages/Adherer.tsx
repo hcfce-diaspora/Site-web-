@@ -3,26 +3,10 @@ import PageHero from "../components/PageHero";
 import MailForm from "../components/MailForm";
 import { useFaq, useReglages } from "../lib/data";
 import { CHARTE } from "../lib/content";
+import Virement from "../components/Virement";
 
 
 /** Adhésion et paiement : avantages, étapes, paiement en ligne, règlement intérieur, FAQ, demande d'adhésion. */
-/** Coordonnées de virement (saisies dans le tableau de bord). */
-function Virement({ R }: { R: ReturnType<typeof useReglages> }) {
-  return (
-    <div className="paiement virement">
-      <h3>Coordonnées pour le virement</h3>
-      <p className="muted">Adhésion 100 € · contribution 20 € par mois, soit 240 € par an (en 1, 2, 3 ou 4 fois).</p>
-      <dl>
-        <div><dt>Bénéficiaire</dt><dd>{R.virement_titulaire}</dd></div>
-        <div><dt>IBAN</dt><dd><code>{R.virement_iban}</code> <button type="button" className="copier" onClick={() => navigator.clipboard?.writeText(R.virement_iban.replace(/\s/g, ""))}>Copier</button></dd></div>
-        {R.virement_bic && <div><dt>BIC</dt><dd><code>{R.virement_bic}</code></dd></div>}
-        {R.virement_banque && <div><dt>Banque</dt><dd>{R.virement_banque}</dd></div>}
-      </dl>
-      <p className="muted">Libellé : « Adhésion HCFCED » ou « Contribution HCFCED », suivi de votre nom et prénom.</p>
-    </div>
-  );
-}
-
 export default function Adherer() {
   const FAQ = useFaq();
   const R = useReglages();
@@ -61,7 +45,7 @@ export default function Adherer() {
               { name: "frais_lus", label: "Avez-vous pris connaissance des frais d'adhésion ?", aide: "Adhésion 100 € · contribution 20 € par mois, soit 240 € par an.", type: "radio", required: true, options: ["Oui", "Non"], extra: true, partie: "Engagement" },
               { name: "confirmation", label: "Je confirme ma volonté de rejoindre le Haut Conseil des Femmes Cheffes d'Entreprise de la Diaspora (HCFCED).", type: "radio", required: true, options: ["Oui"], extra: true },
               ...(R.virement_iban
-                ? [{ name: "justificatif", label: "Capture ou reçu de votre virement", aide: "Photo d'écran, JPG, PNG ou PDF, 5 Mo maximum.", type: "file" as const, required: true, partie: "Paiement", avant: <Virement R={R} /> }]
+                ? [{ name: "justificatif", label: "Capture ou reçu de votre virement", aide: "Photo d'écran, JPG, PNG ou PDF, 5 Mo maximum.", type: "file" as const, required: true, partie: "Paiement", avant: <Virement montants="Adhésion 100 € · contribution 20 € par mois, soit 240 € par an (en 1, 2, 3 ou 4 fois)." libelle="« Adhésion HCFCED » ou « Contribution HCFCED », suivi de votre nom et prénom" /> }]
                 : []),
             ]}
             notice={<>Vos informations servent uniquement à traiter votre demande. Voir la <Link to="/confidentialite">politique de confidentialité</Link>.</>}

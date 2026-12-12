@@ -1563,3 +1563,6 @@ h1 em {
 .charte p { margin: 0.7rem 0 0; }
 .charte-retenir { padding: 0.6rem 0.8rem; border-left: 3px solid var(--green); background: #f4faf2; border-radius: 0 8px 8px 0; font-size: 0.95rem; }
 @media (max-width: 760px) { .charte { grid-template-columns: 1fr; } }
+.don-virement { margin-top: 1.4rem; text-align: left; scroll-margin-top: 96px; }
+.don-virement .virement { box-shadow: none; background: #f8f9fd; }
+div.don-choix { cursor: default; }
