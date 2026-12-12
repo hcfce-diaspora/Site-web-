@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import MailForm from "../components/MailForm";
 import { useFaq, useReglages } from "../lib/data";
+import { CHARTE } from "../lib/content";
 
 
 /** Adhésion et paiement : avantages, étapes, paiement en ligne, règlement intérieur, FAQ, demande d'adhésion. */
@@ -69,18 +70,22 @@ export default function Adherer() {
       </section>
       <section className="section" id="reglement">
         <h2 className="reveal">Règlement intérieur</h2>
-        {R.reglement_url ? (
-          <div className="reglement reveal">
-            <iframe src={`${R.reglement_url}#view=FitH`} title="Règlement intérieur du HCFCED" loading="lazy" />
-            <div className="reglement-actions">
-              <a className="btn btn-ghost" href={R.reglement_url} target="_blank" rel="noopener noreferrer">Ouvrir en plein écran</a>
-              <a className="btn btn-plein" href={`${R.reglement_url}?download=reglement-interieur-HCFCED.pdf`}>Télécharger (PDF)</a>
-              {R.reglement_version && <span className="muted">{R.reglement_version}</span>}
-            </div>
-          </div>
-        ) : (
-          <p className="muted reveal">Le règlement intérieur sera bientôt consultable ici. Il vous est remis avec votre adhésion.</p>
-        )}
+        <p className="lead reveal">La charte de comportement crée un cadre bienveillant, respectueux et sécurisant pour toutes les femmes de l'association. Lisez chacun des 12 principes avant de cocher votre engagement dans le questionnaire.</p>
+        <ol className="charte">
+          {CHARTE.map((c, i) => (
+            <li key={c.titre} className="reveal">
+              <details>
+                <summary><span className="charte-num">{i + 1}</span>{c.titre}</summary>
+                <p>{c.texte}</p>
+                <p className="charte-retenir"><strong>À retenir :</strong> {c.retenir}</p>
+              </details>
+            </li>
+          ))}
+        </ol>
+        <div className="reglement-actions reveal">
+          <a className="btn btn-plein" href={R.reglement_url} target="_blank" rel="noopener noreferrer" download={R.reglement_url.startsWith("/") ? "charte-de-comportement-HCFCED.pdf" : undefined}>Télécharger le règlement (PDF)</a>
+          {R.reglement_version && <span className="muted">{R.reglement_version}</span>}
+        </div>
       </section>
       <section className="section">
         <h2 className="reveal">Questions fréquentes</h2>

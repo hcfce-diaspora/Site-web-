@@ -209,7 +209,7 @@ export default function MailForm({ fields, subject, submitLabel, notice, table, 
           <input type="checkbox" name="reglement" required />
           <span>
             J'ai lu et j'accepte le{" "}
-            <a href={reglement.url} target="_blank" rel="noopener noreferrer">règlement intérieur</a> du HCFCED. *
+            <a href={reglement.url} target="_blank" rel="noopener noreferrer">règlement intérieur (charte de comportement)</a> du HCFCED et je m'engage à en respecter les principes. *
           </span>
         </label>
       )}

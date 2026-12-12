@@ -35,6 +35,7 @@ export const VALEURS = [
 
 /** Documents à télécharger. */
 export const DOCUMENTS = [
+  { titre: "Règlement intérieur (charte de comportement)", texte: "Les 12 principes que chaque membre s'engage à respecter.", url: "/docs/charte-de-comportement-hcfced.pdf", poids: "120 Ko" },
   { titre: "Dossier de présentation", texte: "L'association, sa mission, ses valeurs et sa gouvernance.", url: "/docs/dossier-presentation-hcfced.pdf", poids: "2 Mo" },
   { titre: "Programme annuel 2027", texte: "Toutes les dates de l'année 2027.", url: "/docs/programme-2027-hcfced.pdf", poids: "1,4 Mo" },
   { titre: "Programme annuel 2026", texte: "Les rendez-vous de l'année 2026.", url: "/docs/programme-2026-hcfced.pdf", poids: "2,3 Mo" },
@@ -290,4 +291,20 @@ export const DIAPORAMA_DEFAUT: VueDiapo[] = [
   { type: "photo", src: "/img/groupe-qui-sommes-nous.webp", alt: "Femmes leaders du HCFCED : leadership, engagement, impact", position: "50% 30%" },
   { type: "photo", src: "/img/galerie/soiree-membre-2.webp", alt: "Une entrepreneure du réseau lors d'une soirée", position: "50% 15%" },
   { type: "photo", src: "/img/galerie/soiree-membre-1.webp", alt: "Moment de convivialité lors d'une rencontre", position: "50% 20%" },
+];
+
+/** Règlement intérieur : charte de comportement du HCFCED (12 principes). */
+export const CHARTE: { titre: string; texte: string; retenir: string }[] = [
+  { titre: "Respect et bienveillance", texte: "Chaque femme s'engage à respecter les autres membres, leurs histoires, leurs opinions, leurs différences, leurs croyances, leurs choix de vie et leurs limites personnelles.", retenir: "Les échanges doivent se faire avec écoute, douceur et considération, même en cas de désaccord." },
+  { titre: "Confidentialité", texte: "Ce qui est partagé dans le cadre de l'association reste dans l'association.", retenir: "Chaque membre s'engage à ne pas répéter à l'extérieur les informations personnelles ou les confidences d'une autre femme, sauf en cas de danger grave." },
+  { titre: "Écoute sans jugement", texte: "L'association est un espace où chacune peut s'exprimer librement, sans peur d'être critiquée, humiliée ou jugée.", retenir: "Chaque membre s'engage à écouter avec attention, à éviter les interruptions et à ne pas imposer son avis aux autres." },
+  { titre: "Solidarité et entraide", texte: "L'association encourage le soutien mutuel entre femmes.", retenir: "Chaque membre est invitée à contribuer à un climat d'encouragement, de coopération et d'entraide, dans la mesure de ses possibilités." },
+  { titre: "Non-discrimination", texte: "Aucune forme de discrimination ne sera acceptée, qu'elle soit liée à l'origine, la couleur de peau, la religion, l'âge, le handicap, la situation familiale, sociale, financière, l'orientation sexuelle, l'apparence physique ou toute autre différence.", retenir: "Chaque femme doit pouvoir se sentir accueillie, respectée et à sa place." },
+  { titre: "Communication respectueuse", texte: "Les paroles blessantes, moqueries, insultes, menaces, humiliations, agressivité, harcèlement ou comportements intimidants ne sont pas acceptés.", retenir: "En cas de tension ou de conflit, les membres sont encouragées à communiquer calmement et à demander l'aide d'une responsable si nécessaire." },
+  { titre: "Respect des limites personnelles", texte: "Chaque membre a le droit de participer à son rythme, de dire non, de ne pas répondre à une question ou de ne pas partager une expérience personnelle.", retenir: "Aucune pression ne doit être exercée sur une autre femme pour parler, participer ou se confier." },
+  { titre: "Participation responsable", texte: "Chaque membre s'engage à participer aux activités avec sérieux, ponctualité et respect du cadre proposé.", retenir: "Si une personne ne peut pas assister à une activité prévue, elle est encouragée à prévenir l'association dès que possible." },
+  { titre: "Utilisation des réseaux sociaux", texte: "Aucune photo, vidéo, témoignage ou information concernant une autre membre ne doit être publié sur les réseaux sociaux sans son accord clair et explicite.", retenir: "L'image et la vie privée de chaque femme doivent être protégées en toutes circonstances." },
+  { titre: "Gestion des désaccords", texte: "Les désaccords peuvent exister, mais ils doivent être exprimés avec respect.", retenir: "En cas de conflit, l'association privilégiera le dialogue, la médiation et la recherche d'une solution juste et apaisée." },
+  { titre: "Sécurité et protection", texte: "Toute situation de violence, d'abus, de harcèlement ou de danger doit être signalée à une responsable de l'association.", retenir: "L'association s'engage à prendre au sérieux toute parole de souffrance ou de mise en danger." },
+  { titre: "Engagement personnel", texte: "Chaque membre est responsable de son comportement et de l'impact de ses paroles ou de ses actes sur les autres.", retenir: "En cas de non-respect répété ou grave de cette charte, l'association pourra prendre des mesures allant jusqu'à l'exclusion temporaire ou définitive." },
 ];
