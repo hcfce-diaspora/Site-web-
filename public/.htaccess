@@ -1,0 +1,26 @@
+# Hébergement Apache (ex. LWS) : mêmes règles que vercel.json
+Options -MultiViews
+RewriteEngine On
+# Toujours en https
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Tableau de bord : toutes les adresses /admin/... servent admin.html
+RewriteRule ^admin(/.*)?$ /admin.html [L]
+# Adresses sans .html (pages pré-rendues : /adherer -> adherer.html)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+# Anciennes adresses
+RewriteRule ^bureau/?$ /a-propos#bureau [R=301,NE,L]
+RewriteRule ^le-hcfced/?$ /a-propos [R=301,L]
+# Tout le reste : application du site
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.html [L]
+# Le tableau de bord n'est jamais indexé ni mis en cache
+<IfModule mod_headers.c>
+  <FilesMatch "^admin\.html$">
+    Header set X-Robots-Tag "noindex, nofollow"
+    Header set Cache-Control "no-store"
+  </FilesMatch>
+</IfModule>
