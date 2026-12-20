@@ -26,7 +26,18 @@ export function FicheCarte({ m }: { m: FicheMembre; lien?: boolean; onOpen?: () 
   return (
     <Link className="fiche-carte" to={`/membres/${m.slug}`}>
       <div className="fc-photo">
-        <img src={m.photo.replace(".webp", "-400.webp")} alt={`Portrait de ${m.nom}`} width="400" height="500" loading="lazy" />
+        <img
+          // Version allégée seulement pour les photos livrées avec le site ; une photo envoyée depuis le tableau de bord est utilisée telle quelle
+          src={/^\/img\/membres\/[a-z0-9-]+\.webp$/.test(m.photo) ? m.photo.replace(/\.webp$/, "-400.webp") : m.photo}
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (img.src !== new URL(m.photo, location.href).href) img.src = m.photo;
+          }}
+          alt={`Portrait de ${m.nom}`}
+          width="400"
+          height="500"
+          loading="lazy"
+        />
         {m.logo && <LogoEntreprise m={m} taille={52} />}
         {m.fonction && <span className={/^présidente$/i.test(m.fonction) ? "fc-bureau presidente" : "fc-bureau"}>{/^présidente$/i.test(m.fonction) ? "Présidente" : "Bureau"}</span>}
       </div>
