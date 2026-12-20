@@ -32,7 +32,7 @@ export default function Departements() {
                 <div className="dept-resp">
                   {resp ? (
                     <>
-                      <img src={resp.photo.replace(".webp", "-400.webp")} alt="" width="46" height="46" loading="lazy" />
+                      <img src={/^\/img\/membres\/[a-z0-9-]+\.webp$/.test(resp.photo) ? resp.photo.replace(/\.webp$/, "-400.webp") : resp.photo} alt="" width="46" height="46" loading="lazy" />
                       <span>
                         Responsable
                         <strong>{resp.nom}</strong>
